@@ -4,3 +4,5 @@
 __pycache__/
 *.pyc
 tmp_*
+_train_data/
+src/sparrow_v9
