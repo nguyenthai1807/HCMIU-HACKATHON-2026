@@ -8,7 +8,7 @@ id,file,n,n_upper,wa,util,min_gap,solver_ms,grid,valid,version
 257,set_000257.json,16,20,1925144.06,78.61,1.3293,16188.8,1mm+pair,True,v6.1
 258,set_000258.json,29,36,1906661.14,78.81,1.4306,19469.8,2mm+pair,True,v6.1
 259,set_000259.json,14,19,2383846.93,73.51,1.3671,7452.9,2mm+pair,True,v6.1
-260,set_000260.json,24,31,2154639.38,76.06,1.7487,7924.7,2mm+pair,True,v6.1
+260,set_000260.json,25,31,1869416.02,79.23,1.0030,51167.8,v9-36+compact,True,v9-sparrow
 261,set_000261.json,18,23,2031250.53,77.43,1.4468,14465.0,2mm,True,v6.1
 262,set_000262.json,21,26,1959618.59,78.23,1.5811,13363.4,2mm+pair,True,v6.1
 263,set_000263.json,22,27,1825014.65,79.72,1.5378,16760.4,1mm+pair,True,v6.1
@@ -20,7 +20,7 @@ id,file,n,n_upper,wa,util,min_gap,solver_ms,grid,valid,version
 269,set_000269.json,21,28,2266337.18,74.82,1.7015,27013.4,lns16+gls,True,v7-sparrow
 270,set_000270.json,10,13,2380957.92,73.54,1.3811,8235.9,2mm+pair,True,v6.1
 271,set_000271.json,7,9,2084033.83,76.84,1.0040,34030.1,lns16+compact,True,v7-sparrow
-272,set_000272.json,14,18,2228668.26,75.24,1.3827,8700.5,2mm,True,v6.1
+272,set_000272.json,15,18,1745001.71,80.61,1.0031,52315.8,v9-cross36+cmp,True,v9-sparrow
 273,set_000273.json,15,18,1606639.75,82.15,1.2485,17946.3,1mm+pair,True,v6.1
 274,set_000274.json,23,31,2414269.98,73.17,1.4219,14432.6,2mm+pair,True,v6.1
 275,set_000275.json,13,17,2191549.58,75.65,1.0040,39699.8,lns16+compact,True,v7-sparrow
@@ -32,7 +32,7 @@ id,file,n,n_upper,wa,util,min_gap,solver_ms,grid,valid,version
 281,set_000281.json,13,16,1893219.56,78.96,1.3345,10418.0,2mm+pair,True,v6.1
 282,set_000282.json,27,33,1638297.44,81.8,1.1748,14769.8,1mm+pair,True,v6.1
 283,set_000283.json,15,19,2216428.34,75.37,1.13,13716.5,1mm+pair,True,v6.1
-284,set_000284.json,21,28,2447621.23,72.8,1.51,12925.4,2mm+pair,True,v6.1
+284,set_000284.json,22,28,2135603.20,76.27,1.6160,69302.6,v9-1mm36+gls,True,v9-sparrow
 285,set_000285.json,9,12,2502317.18,72.2,1.2767,11718.4,2mm+pair,True,v6.1
 286,set_000286.json,26,32,1857624.9,79.36,1.005,23766.3,2mm+compact,True,v6.1
 287,set_000287.json,11,14,2073145.27,76.97,1.0030,18595.2,v8-1mm24+compact,True,v8-sparrow
