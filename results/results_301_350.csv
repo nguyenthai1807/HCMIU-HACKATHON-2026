@@ -1,8 +1,8 @@
 id,file,n,n_upper,wa,util,min_gap,solver_ms,grid,valid,version
 301,set_000301.json,26,32,1805379.55,79.94,1.005,25106.0,2mm+compact,True,v6.1
-302,set_000302.json,10,14,2917990.62,67.58,1.7125,8029.4,2mm+pair,True,v6.1
+302,set_000302.json,11,14,2309789.68,74.34,1.0030,18719.4,v8-1mm24+compact,True,v8-sparrow
 303,set_000303.json,17,21,1839264.58,79.56,1.3636,23749.6,1mm+hull,True,v6.1
-304,set_000304.json,14,19,2497497.09,72.25,1.4382,12815.1,2mm+pair,True,v6.1
+304,set_000304.json,15,19,2033032.60,77.41,1.0032,20920.2,v8-1mm24+compact,True,v8-sparrow
 305,set_000305.json,19,24,1919263.51,78.67,1.0751,21235.8,1mm+pair,True,v6.1
 306,set_000306.json,22,26,1652726.76,81.64,1.171,17026.4,1mm+pair,True,v6.1
 307,set_000307.json,14,18,2274566.9,74.73,1.3905,17335.3,2mm+pair,True,v6.1
@@ -13,7 +13,7 @@ id,file,n,n_upper,wa,util,min_gap,solver_ms,grid,valid,version
 312,set_000312.json,19,22,1483688.55,83.51,1.3036,20883.9,1mm+pair,True,v6.1
 313,set_000313.json,34,41,1557856.5,82.69,1.1401,25939.7,1mm,True,v6.1
 314,set_000314.json,15,19,1977869.84,78.02,1.6221,8730.7,2mm+pair,True,v6.1
-315,set_000315.json,15,20,2370029.3,73.67,1.3388,10367.4,2mm+pair,True,v6.1
+315,set_000315.json,16,20,1928031.25,78.58,1.0031,18722.0,v8-1mm24+compact,True,v8-sparrow
 316,set_000316.json,19,24,2040220.14,77.33,1.4286,12056.0,2mm+pair,True,v6.1
 317,set_000317.json,30,39,2149897.15,76.11,1.6423,15358.5,lns16+gls,True,v7-sparrow
 318,set_000318.json,16,21,2440284.21,72.89,1.3418,14154.7,2mm+hull,True,v6.1
@@ -24,7 +24,7 @@ id,file,n,n_upper,wa,util,min_gap,solver_ms,grid,valid,version
 323,set_000323.json,14,17,1986492.84,77.93,1.3023,13403.7,2mm+pair,True,v6.1
 324,set_000324.json,16,21,2251166.93,74.99,1.21,11547.9,1mm+pair,True,v6.1
 325,set_000325.json,18,23,2185025.21,75.72,1.6934,13284.5,2mm+pair,True,v6.1
-326,set_000326.json,32,43,2337011.14,74.03,1.4834,20461.9,2mm+pair,True,v6.1
+326,set_000326.json,33,43,2128792.74,76.35,1.2053,19324.2,v8-1mm24+gls,True,v8-sparrow
 327,set_000327.json,27,32,1577686.92,82.47,1.0040,23933.7,lns16+compact,True,v7-sparrow
 328,set_000328.json,12,15,2238443.89,75.13,1.6744,10131.1,2mm+pair,True,v6.1
 329,set_000329.json,33,43,2128820.92,76.35,1.9454,15188.8,lns16+gls,True,v7-sparrow
@@ -33,7 +33,7 @@ id,file,n,n_upper,wa,util,min_gap,solver_ms,grid,valid,version
 332,set_000332.json,14,17,1942683.42,78.41,1.1213,15780.5,1mm+pair,True,v6.1
 333,set_000333.json,23,29,1992847.12,77.86,1.461,16314.1,2mm+pair,True,v6.1
 334,set_000334.json,14,17,1990746.51,77.88,1.3113,14219.6,2mm+pair,True,v6.1
-335,set_000335.json,30,39,2123573.05,76.4,1.4501,21117.4,2mm+pair,True,v6.1
+335,set_000335.json,31,39,1894358.82,78.95,1.2393,19403.8,v8-1mm24+gls,True,v8-sparrow
 336,set_000336.json,12,15,2172401.12,75.86,1.005,20375.3,2mm+compact,True,v6.1
 337,set_000337.json,12,15,2149341.13,76.12,1.3126,12633.3,2mm+pair,True,v6.1
 338,set_000338.json,23,28,1792923.25,80.08,1.0040,17170.8,lns16+compact,True,v7-sparrow
