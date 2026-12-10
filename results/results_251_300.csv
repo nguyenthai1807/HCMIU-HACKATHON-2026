@@ -16,7 +16,7 @@ id,file,n,n_upper,wa,util,min_gap,solver_ms,grid,valid,version
 265,set_000265.json,20,27,2425552.4,73.05,1.4488,11273.7,2mm+pair,True,v6.1
 266,set_000266.json,17,20,1682695.28,81.3,1.4236,11750.3,2mm+pair,True,v6.1
 267,set_000267.json,12,14,1708255.97,81.02,1.2094,13080.1,2mm+pair,True,v6.1
-268,set_000268.json,13,19,2935878.82,67.38,1.3002,12792.2,2mm+pair,True,v6.1
+268,set_000268.json,14,19,2469407.96,72.56,1.3747,13104.5,pair+contact-blf,True,v10-opt-p4
 269,set_000269.json,21,28,2266337.18,74.82,1.7015,27013.4,lns16+gls,True,v7-sparrow
 270,set_000270.json,10,13,2380957.92,73.54,1.3811,8235.9,2mm+pair,True,v6.1
 271,set_000271.json,7,9,2084033.83,76.84,1.0040,34030.1,lns16+compact,True,v7-sparrow

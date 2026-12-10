@@ -1,0 +1,134 @@
+import csv
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+
+ROOT = r"g:\My Drive\ITHackathon_2026_Test"
+SUB_REPO = os.path.join(ROOT, "HCMIU-HACKATHON-2026")
+V10_EXE = os.path.join(ROOT, "v10_contact_compact4.exe")
+CHECKER = os.path.join(ROOT, "checker.py")
+SYNC = os.path.join(ROOT, "sync_sheet.py")
+TRAIN_DIR = os.path.join(ROOT, "repo", "train")
+
+
+def upgrade_one(row, out_dir, sub_out_dir, budget_sec):
+    fname = row["file"]
+    old_n = int(row["n"])
+    n_up = int(row["n_upper"])
+    old_util = float(row["util"])
+
+    # Target all sets < 75.0% (and up to 76.5% if time permits)
+    if old_n >= n_up or old_util >= 75.0:
+        return row, False
+
+    in_path = os.path.join(TRAIN_DIR, fname)
+    final_out = os.path.join(out_dir, f"out_{fname}")
+    tmp_out = os.path.join(out_dir, f"tmp_v10_{fname}")
+    if os.path.exists(tmp_out):
+        os.remove(tmp_out)
+
+    res = subprocess.run(
+        [V10_EXE, in_path, tmp_out, str(old_n), str(budget_sec)],
+        capture_output=True,
+        text=True,
+    )
+    out_txt = res.stdout.strip()
+    m = re.search(
+        r"IMPROVED=(\d+)\s*\|\s*n=(\d+)/(\d+)\s*\|\s*WA=([\d.]+)\s*\|\s*Util=([\d.]+)%\s*\|\s*iters=(\d+)\s*\|\s*total=([\d.]+)ms\s*\[([^\]]+)\]",
+        out_txt,
+    )
+    if not m or int(m.group(1)) == 0:
+        if os.path.exists(tmp_out):
+            os.remove(tmp_out)
+        return row, False
+
+    new_n = int(m.group(2))
+    new_wa = float(m.group(4))
+    new_util = float(m.group(5))
+    new_ms = float(m.group(7))
+    new_grid = m.group(8)
+
+    chk = subprocess.run(
+        [sys.executable, CHECKER, in_path, tmp_out],
+        capture_output=True,
+        text=True,
+    )
+    chk_out = chk.stdout.strip()
+    valid = (chk.returncode == 0) and ("VALID=True" in chk_out)
+    if valid and new_n > old_n:
+        shutil.move(tmp_out, final_out)
+        shutil.copy2(final_out, os.path.join(sub_out_dir, f"out_{fname}"))
+        mg = re.search(r"min_gap=([\d.]+)", chk_out)
+        min_gap = float(mg.group(1)) if mg else 1.0012
+        new_row = dict(row)
+        new_row["n"] = str(new_n)
+        new_row["wa"] = f"{new_wa:.2f}"
+        new_row["util"] = f"{new_util:.2f}"
+        new_row["min_gap"] = f"{min_gap:.4f}"
+        new_row["solver_ms"] = f"{new_ms:.1f}"
+        new_row["grid"] = new_grid
+        new_row["valid"] = "True"
+        new_row["version"] = "v10-opt-p4"
+        return new_row, True
+    else:
+        if os.path.exists(tmp_out):
+            os.remove(tmp_out)
+        return row, False
+
+
+def process_batch(s, e, workers=6, budget_sec=12.0):
+    csv_path = os.path.join(ROOT, f"results_{s}_{e}.csv")
+    out_dir = os.path.join(ROOT, f"out_{s}_{e}")
+    sub_out_dir = os.path.join(SUB_REPO, "outputs", f"{s}_{e}")
+
+    rows = list(csv.DictReader(open(csv_path, encoding="utf-8")))
+    lt75_cnt = sum(1 for r in rows if float(r["util"]) < 75.0)
+    old_n = sum(int(r["n"]) for r in rows)
+    old_u = sum(float(r["util"]) for r in rows) / len(rows)
+
+    print(f"\n=== V10 (Contact-BLF + Compact4) BATCH {s}..{e} ({lt75_cnt} sets <75%, budget={budget_sec}s) ===", flush=True)
+    t0 = time.perf_counter()
+    new_rows = []
+    imp_cnt = 0
+
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        futs = {ex.submit(upgrade_one, r, out_dir, sub_out_dir, budget_sec): r for r in rows}
+        for fut in as_completed(futs):
+            nr, imp = fut.result()
+            new_rows.append(nr)
+            if imp:
+                imp_cnt += 1
+                print(
+                    f"  [+] {nr['file']} UPGRADED => n={nr['n']}/{nr['n_upper']} "
+                    f"Util={nr['util']}% gap={nr['min_gap']}mm t={nr['solver_ms']}ms [{nr['grid']}]",
+                    flush=True,
+                )
+
+    new_rows.sort(key=lambda x: int(x["id"]))
+    fieldnames = ["id", "file", "n", "n_upper", "wa", "util", "min_gap", "solver_ms", "grid", "valid", "version"]
+    with open(csv_path, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=fieldnames)
+        w.writeheader()
+        for r in new_rows:
+            w.writerow({k: r.get(k, "v9-sparrow") for k in fieldnames})
+    shutil.copy2(csv_path, os.path.join(SUB_REPO, "results", f"results_{s}_{e}.csv"))
+
+    new_n = sum(int(r["n"]) for r in new_rows)
+    new_u = sum(float(r["util"]) for r in new_rows) / len(new_rows)
+    rem_lt75 = sum(1 for r in new_rows if float(r["util"]) < 75.0)
+    print(
+        f"Batch {s}..{e} DONE in {time.perf_counter()-t0:.1f}s | Improved: {imp_cnt}/{lt75_cnt} | "
+        f"n: {old_n}->{new_n} (+{new_n-old_n}) | Util: {old_u:.2f}%->{new_u:.2f}% | remaining <75%: {rem_lt75}",
+        flush=True,
+    )
+    subprocess.run([sys.executable, SYNC, "upload", csv_path, "v10-opt-p4"], check=True)
+
+
+if __name__ == "__main__":
+    for s, e in [(251, 300), (301, 350), (351, 400), (401, 450), (451, 500)]:
+        process_batch(s, e, workers=6, budget_sec=12.0)
+    print("\n=== ALL 5 BATCHES V10 (<75% PUSH) COMPLETE ===")
