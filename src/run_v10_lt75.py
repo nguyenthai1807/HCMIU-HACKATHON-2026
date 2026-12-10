@@ -15,14 +15,13 @@ SYNC = os.path.join(ROOT, "sync_sheet.py")
 TRAIN_DIR = os.path.join(ROOT, "repo", "train")
 
 
-def upgrade_one(row, out_dir, sub_out_dir, budget_sec):
+def upgrade_one(row, out_dir, sub_out_dir, budget_sec, min_u, max_u):
     fname = row["file"]
     old_n = int(row["n"])
     n_up = int(row["n_upper"])
     old_util = float(row["util"])
 
-    # Target all sets < 75.0% (and up to 76.5% if time permits)
-    if old_n >= n_up or old_util >= 75.0:
+    if old_n >= n_up or old_util < min_u or old_util >= max_u:
         return row, False
 
     in_path = os.path.join(TRAIN_DIR, fname)
@@ -80,23 +79,23 @@ def upgrade_one(row, out_dir, sub_out_dir, budget_sec):
         return row, False
 
 
-def process_batch(s, e, workers=6, budget_sec=12.0):
+def process_batch(s, e, workers=6, budget_sec=12.0, min_u=0.0, max_u=75.0):
     csv_path = os.path.join(ROOT, f"results_{s}_{e}.csv")
     out_dir = os.path.join(ROOT, f"out_{s}_{e}")
     sub_out_dir = os.path.join(SUB_REPO, "outputs", f"{s}_{e}")
 
     rows = list(csv.DictReader(open(csv_path, encoding="utf-8")))
-    lt75_cnt = sum(1 for r in rows if float(r["util"]) < 75.0)
+    target_cnt = sum(1 for r in rows if min_u <= float(r["util"]) < max_u and int(r["n"]) < int(r["n_upper"]))
     old_n = sum(int(r["n"]) for r in rows)
     old_u = sum(float(r["util"]) for r in rows) / len(rows)
 
-    print(f"\n=== V10 (Contact-BLF + Compact4) BATCH {s}..{e} ({lt75_cnt} sets <75%, budget={budget_sec}s) ===", flush=True)
+    print(f"\n=== V10 (Contact-BLF + Compact4) BATCH {s}..{e} ({target_cnt} sets in [{min_u},{max_u})%, budget={budget_sec}s) ===", flush=True)
     t0 = time.perf_counter()
     new_rows = []
     imp_cnt = 0
 
     with ThreadPoolExecutor(max_workers=workers) as ex:
-        futs = {ex.submit(upgrade_one, r, out_dir, sub_out_dir, budget_sec): r for r in rows}
+        futs = {ex.submit(upgrade_one, r, out_dir, sub_out_dir, budget_sec, min_u, max_u): r for r in rows}
         for fut in as_completed(futs):
             nr, imp = fut.result()
             new_rows.append(nr)
@@ -121,14 +120,18 @@ def process_batch(s, e, workers=6, budget_sec=12.0):
     new_u = sum(float(r["util"]) for r in new_rows) / len(new_rows)
     rem_lt75 = sum(1 for r in new_rows if float(r["util"]) < 75.0)
     print(
-        f"Batch {s}..{e} DONE in {time.perf_counter()-t0:.1f}s | Improved: {imp_cnt}/{lt75_cnt} | "
+        f"Batch {s}..{e} DONE in {time.perf_counter()-t0:.1f}s | Improved: {imp_cnt}/{target_cnt} | "
         f"n: {old_n}->{new_n} (+{new_n-old_n}) | Util: {old_u:.2f}%->{new_u:.2f}% | remaining <75%: {rem_lt75}",
         flush=True,
     )
-    subprocess.run([sys.executable, SYNC, "upload", csv_path, "v10-opt-p4"], check=True)
+    if imp_cnt > 0:
+        subprocess.run([sys.executable, SYNC, "upload", csv_path, "v10-opt-p4"], check=True)
 
 
 if __name__ == "__main__":
+    min_u = float(sys.argv[1]) if len(sys.argv) > 1 else 0.0
+    max_u = float(sys.argv[2]) if len(sys.argv) > 2 else 75.0
+    budget = float(sys.argv[3]) if len(sys.argv) > 3 else 12.0
     for s, e in [(251, 300), (301, 350), (351, 400), (401, 450), (451, 500)]:
-        process_batch(s, e, workers=6, budget_sec=12.0)
-    print("\n=== ALL 5 BATCHES V10 (<75% PUSH) COMPLETE ===")
+        process_batch(s, e, workers=6, budget_sec=budget, min_u=min_u, max_u=max_u)
+    print("\n=== ALL 5 BATCHES V10 PUSH COMPLETE ===")

@@ -1,6 +1,6 @@
 id,file,n,n_upper,wa,util,min_gap,solver_ms,grid,valid,version
 251,set_000251.json,25,31,1796882.45,80.03,1.5314,9219.7,2mm,True,v6.1
-252,set_000252.json,13,16,2026427.12,77.48,1.3713,9126.1,2mm+pair,True,v6.1
+252,set_000252.json,14,16,1489998.44,83.44,1.0012,12712.7,pair+contact-blf+compact4,True,v10-opt-p4
 253,set_000253.json,21,28,2449966.33,72.78,1.3811,23921.4,v8-1mm24+gls,True,v8-sparrow
 254,set_000254.json,14,18,2233927.06,75.18,1.9702,6933.1,2mm+pair,True,v6.1
 255,set_000255.json,22,28,2033490.8,77.41,1.8156,8825.1,2mm+pair,True,v6.1
@@ -25,7 +25,7 @@ id,file,n,n_upper,wa,util,min_gap,solver_ms,grid,valid,version
 274,set_000274.json,23,31,2414269.98,73.17,1.4219,14432.6,2mm+pair,True,v6.1
 275,set_000275.json,13,17,2191549.58,75.65,1.0040,39699.8,lns16+compact,True,v7-sparrow
 276,set_000276.json,18,22,1911446.96,78.76,1.0030,18975.2,v8-1mm24+compact,True,v8-sparrow
-277,set_000277.json,20,26,2201859.8,75.53,1.5989,13539.6,2mm+pair,True,v6.1
+277,set_000277.json,21,26,1861952.79,79.31,1.0012,13074.6,pair+contact-blf+compact4,True,v10-opt-p4
 278,set_000278.json,18,21,1634255.88,81.84,1.279,17269.6,1mm+pair,True,v6.1
 279,set_000279.json,19,23,1785122.51,80.17,1.4496,13069.0,2mm+pair,True,v6.1
 280,set_000280.json,11,15,2419041.85,73.12,1.3866,8205.4,2mm,True,v6.1
@@ -37,10 +37,10 @@ id,file,n,n_upper,wa,util,min_gap,solver_ms,grid,valid,version
 286,set_000286.json,26,32,1857624.9,79.36,1.005,23766.3,2mm+compact,True,v6.1
 287,set_000287.json,11,14,2073145.27,76.97,1.0030,18595.2,v8-1mm24+compact,True,v8-sparrow
 288,set_000288.json,23,28,1846618.44,79.48,1.3304,14872.6,lns16+gls,True,v7-sparrow
-289,set_000289.json,15,20,2263726.99,74.85,1.3966,11374.7,2mm,True,v6.1
+289,set_000289.json,16,20,1814642.12,79.84,1.2532,1550.8,v11-pair+contact,True,v11-lns
 290,set_000290.json,17,22,2188423.79,75.68,1.2892,32341.3,1mm+pair,True,v6.1
-291,set_000291.json,18,23,1991933.53,77.87,1.4048,14252.2,2mm+pair,True,v6.1
-292,set_000292.json,13,16,2093285.16,76.74,1.6839,12240.7,2mm+pair,True,v6.1
+291,set_000291.json,19,23,1602596.50,82.19,1.4941,17981.6,pair+contact-blf,True,v10-opt-p4
+292,set_000292.json,14,16,1561999.40,82.64,1.0012,16730.4,pair+contact-blf+compact4,True,v10-opt-p4
 293,set_000293.json,12,15,2207083.88,75.48,1.2263,14115.2,2mm+pair,True,v6.1
 294,set_000294.json,8,9,1781198.10,80.21,1.0030,18696.6,v8-1mm24+compact,True,v8-sparrow
 295,set_000295.json,31,36,1317154.38,85.36,1.0973,28760.2,1mm+pair,True,v6.1
