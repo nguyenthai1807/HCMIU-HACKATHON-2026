@@ -48,4 +48,4 @@ id,file,n,n_upper,wa,util,min_gap,solver_ms,grid,valid,version
 497,set_000497.json,19,23,1752052.74,80.53,1.391,13583.8,2mm,True,v6.1
 498,set_000498.json,12,16,2475450.53,72.49,1.5577,14300.4,2mm+pair,True,v6.1
 499,set_000499.json,6,8,2606135.37,71.04,1.5222,12068.5,2mm+pair,True,v6.1
-500,set_000500.json,9,12,2700476.18,69.99,1.2656,7883.9,2mm+pair,True,v6.1
+500,set_000500.json,10,12,2000529.09,77.77,1.0205,9700.0,sparrow-continuous,True,sparrow-sota
