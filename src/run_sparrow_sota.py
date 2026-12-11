@@ -201,16 +201,94 @@ def run_mode(sid, mode, seconds, workers):
     return sid, mode, "; ".join(messages)
 
 
+def warm_source(sid, threshold):
+    """Pick the closest unaccepted n+1 Sparrow result for a second pass."""
+    current = int(get_row(sid)["n"])
+    choices = []
+    for run_dir in WORK.glob(f"s{sid}_n*_*/*"):
+        if run_dir.name != "output":
+            continue
+        match = re.fullmatch(r"s\d+_n(\d+)_(mabr16|continuous)", run_dir.parent.name)
+        if not match or int(match[1]) != current + 1:
+            continue
+        source = run_dir / f"final_{run_dir.parent.name}.json"
+        if not source.exists():
+            continue
+        try:
+            width = float(json.loads(source.read_text(encoding="utf-8"))["solution"]["strip_width"])
+        except (KeyError, ValueError, json.JSONDecodeError):
+            continue
+        if 6000 < width <= threshold:
+            choices.append((width, source, int(match[1]), match[2]))
+    return min(choices, default=None)
+
+
+def run_warm(sid, source, n, mode, seconds, workers):
+    run_dir = WORK / f"warm_s{sid}_n{n}_{mode}"
+    run_dir.mkdir(parents=True, exist_ok=True)
+    start = time.perf_counter()
+    proc = subprocess.run([str(SPARROW), "--input", str(source),
+                           "--global-time", str(seconds), "--workers", str(workers)],
+                          cwd=run_dir, capture_output=True, text=True)
+    elapsed_ms = round((time.perf_counter() - start) * 1000, 1)
+    (run_dir / "sparrow.log").write_text(proc.stdout + "\n" + proc.stderr, encoding="utf-8")
+    final = run_dir / "output" / source.name
+    if proc.returncode != 0 or not final.exists():
+        return sid, mode, f"warm solver exit={proc.returncode}"
+    solution = json.loads(final.read_text(encoding="utf-8"))["solution"]
+    width = float(solution["strip_width"])
+    if width > 6000.0 + 1e-6:
+        return sid, mode, f"warm width={width:.1f}"
+    original = json.loads((TRAIN / f"set_{sid:06d}.json").read_text(encoding="utf-8"))
+    candidate = run_dir / "candidate.json"
+    candidate.write_text(json.dumps(convert(original, solution["layout"]["placed_items"])), encoding="utf-8")
+    checked = subprocess.run([sys.executable, str(CHECKER),
+                              str(TRAIN / f"set_{sid:06d}.json"), str(candidate)],
+                             capture_output=True, text=True)
+    report = CHECK.search(checked.stdout)
+    if (checked.returncode != 0 or not report or report[1] != "True" or
+            int(report[2]) != n or int(report[6]) != 0 or float(report[5]) < 1.0005):
+        return sid, mode, checked.stdout.strip()[-300:]
+    prior_sec = float(json.loads(source.read_text(encoding="utf-8"))["solution"].get("run_time_sec", 0))
+    result = {"n": n, "wa": float(report[3]), "util": float(report[4]),
+              "min_gap": float(report[5]), "solver_ms": round(prior_sec * 1000 + elapsed_ms, 1),
+              "grid": f"sparrow-{mode}-warm", "valid": "True", "version": "sparrow-sota",
+              "candidate": candidate}
+    saved = save_if_better(sid, result)
+    return sid, mode, f"warm n={n} PASS{' SAVED' if saved else ' already better'}"
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--stage", choices=["low", "mid"], required=True)
+    parser.add_argument("--stage", choices=["low", "mid", "warm"], required=True)
     parser.add_argument("--batch", type=int, choices=[251, 301, 351, 401, 451])
     parser.add_argument("--seconds", type=int, default=60)
     parser.add_argument("--processes", type=int, default=4)
     parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--threshold", type=float, default=6300.0)
     args = parser.parse_args()
     assert args.processes * args.workers <= 16
     assert TRAIN.is_dir() and SPARROW.is_file()
+    if args.stage == "warm":
+        jobs = []
+        for sid in range(251, 501):
+            if args.batch is not None and not args.batch <= sid < args.batch + 50:
+                continue
+            source = warm_source(sid, args.threshold)
+            if source:
+                width, path, n, mode = source
+                jobs.append((sid, path, n, mode, width))
+        print(f"STAGE=warm BATCH={args.batch} JOBS={len(jobs)}", flush=True)
+        with ThreadPoolExecutor(max_workers=args.processes) as pool:
+            futures = [pool.submit(run_warm, sid, path, n, mode, args.seconds, args.workers)
+                       for sid, path, n, mode, width in jobs]
+            for future in as_completed(futures):
+                try:
+                    sid, mode, message = future.result()
+                    print(f"set_{sid:06d} {mode}: {message}", flush=True)
+                except Exception as exc:
+                    print(f"ERROR {type(exc).__name__}: {exc}", flush=True)
+        return
     targets = []
     for sid in range(251, 501):
         if args.batch is not None and not args.batch <= sid < args.batch + 50:

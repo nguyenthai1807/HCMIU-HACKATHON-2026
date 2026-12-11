@@ -7,7 +7,7 @@ id,file,n,n_upper,wa,util,min_gap,solver_ms,grid,valid,version
 256,set_000256.json,11,14,1958374.47,78.24,1.0030,18962.1,v8-1mm24+compact,True,v8-sparrow
 257,set_000257.json,16,20,1925144.06,78.61,1.3293,16188.8,1mm+pair,True,v6.1
 258,set_000258.json,29,36,1906661.14,78.81,1.4306,19469.8,2mm+pair,True,v6.1
-259,set_000259.json,14,19,2383846.93,73.51,1.3671,7452.9,2mm+pair,True,v6.1
+259,set_000259.json,15,19,1911264.57,78.76,1.0059,61934.8,sparrow-continuous,True,sparrow-sota
 260,set_000260.json,25,31,1869416.02,79.23,1.0030,51167.8,v9-36+compact,True,v9-sparrow
 261,set_000261.json,18,23,2031250.53,77.43,1.4468,14465.0,2mm,True,v6.1
 262,set_000262.json,21,26,1959618.59,78.23,1.5811,13363.4,2mm+pair,True,v6.1
@@ -22,7 +22,7 @@ id,file,n,n_upper,wa,util,min_gap,solver_ms,grid,valid,version
 271,set_000271.json,7,9,2084033.83,76.84,1.0040,34030.1,lns16+compact,True,v7-sparrow
 272,set_000272.json,15,18,1745001.71,80.61,1.0031,52315.8,v9-cross36+cmp,True,v9-sparrow
 273,set_000273.json,15,18,1606639.75,82.15,1.2485,17946.3,1mm+pair,True,v6.1
-274,set_000274.json,23,31,2414269.98,73.17,1.4219,14432.6,2mm+pair,True,v6.1
+274,set_000274.json,24,31,2127933.89,76.36,1.0057,95000.0,sparrow-continuous-warm,True,sparrow-sota
 275,set_000275.json,13,17,2191549.58,75.65,1.0040,39699.8,lns16+compact,True,v7-sparrow
 276,set_000276.json,18,22,1911446.96,78.76,1.0030,18975.2,v8-1mm24+compact,True,v8-sparrow
 277,set_000277.json,21,26,1861952.79,79.31,1.0012,13074.6,pair+contact-blf+compact4,True,v10-opt-p4
@@ -45,7 +45,7 @@ id,file,n,n_upper,wa,util,min_gap,solver_ms,grid,valid,version
 294,set_000294.json,8,9,1781198.10,80.21,1.0030,18696.6,v8-1mm24+compact,True,v8-sparrow
 295,set_000295.json,31,36,1317154.38,85.36,1.0973,28760.2,1mm+pair,True,v6.1
 296,set_000296.json,18,23,2081120.3,76.88,1.1215,13335.0,2mm+pair,True,v6.1
-297,set_000297.json,16,21,2311574.12,74.32,1.287,10609.6,2mm,True,v6.1
+297,set_000297.json,17,21,1893547.5,78.96,1.0057,67397.2,sparrow-continuous,True,sparrow-sota
 298,set_000298.json,15,19,2015869.05,77.6,1.4017,9267.6,2mm+pair,True,v6.1
 299,set_000299.json,11,13,1784024.72,80.18,1.4707,12444.1,2mm+pair,True,v6.1
 300,set_000300.json,17,21,2009074.4,77.68,1.4116,14237.9,2mm+pair,True,v6.1
