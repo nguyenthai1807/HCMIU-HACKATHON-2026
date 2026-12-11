@@ -32,7 +32,7 @@ id,file,n,n_upper,wa,util,min_gap,solver_ms,grid,valid,version
 381,set_000381.json,13,16,2078025.0,76.91,1.3028,10867.5,2mm+pair,True,v6.1
 382,set_000382.json,35,44,1847645.95,79.47,1.2127,24150.2,1mm+pair,True,v6.1
 383,set_000383.json,6,8,2691502.62,70.09,1.3809,10855.2,2mm+pair,True,v6.1
-384,set_000384.json,16,22,2619378.89,70.9,1.1454,9226.0,2mm+pair,True,v6.1
+384,set_000384.json,17,22,2220590.07,75.33,1.0057,62710.1,sparrow-continuous,True,sparrow-sota
 385,set_000385.json,12,16,2488276.15,72.35,1.4544,15257.7,2mm+pair,True,v6.1
 386,set_000386.json,20,25,1943375.23,78.41,1.1320,19325.0,v8-1mm24+gls,True,v8-sparrow
 387,set_000387.json,14,18,2203013.31,75.52,1.7627,10885.0,2mm+pair,True,v6.1
