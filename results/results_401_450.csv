@@ -11,7 +11,7 @@ id,file,n,n_upper,wa,util,min_gap,solver_ms,grid,valid,version
 410,set_000410.json,15,17,1485868.23,83.49,1.0016,22563.7,colfit_ortho_bot,True,v29x_substrip
 411,set_000411.json,15,18,1682381.21,81.31,1.0040,23774.0,lns16+compact,True,v7-sparrow
 412,set_000412.json,20,25,1867701.55,79.25,1.0041,26504.4,lns16+compact,True,v7-sparrow
-413,set_000413.json,33,41,1880720.15,79.1,1.1938,33575.7,1mm+pair,True,v6.1
+413,set_000413.json,35,41,1449248.65,83.90,1.0015,29727.4,colfit_ortho_bot,True,v29x_wsl
 414,set_000414.json,25,31,1780536.35,80.22,1.0015,30700.2,colfit_ortho_bot,True,v29x_substrip
 415,set_000415.json,10,12,1868022.5,79.24,1.172,18261.6,1mm+pair,True,v6.1
 416,set_000416.json,26,30,1355566.87,84.94,1.0015,20669.3,colfit_ortho_bot,True,v29x_substrip
@@ -21,7 +21,7 @@ id,file,n,n_upper,wa,util,min_gap,solver_ms,grid,valid,version
 420,set_000420.json,10,13,2257667.9,74.91,1.269,15008.0,1mm+pair,True,v6.1
 421,set_000421.json,30,35,1304949.47,85.50,1.0015,25895.3,colfit_ortho_bot,True,v29x_substrip
 422,set_000422.json,13,16,1690025.29,81.22,1.0015,30703.2,colfit_ortho_bot,True,v29x_substrip
-423,set_000423.json,27,34,1854900.83,79.39,1.2672,26862.8,1mm+pair,True,v6.1
+423,set_000423.json,28,34,1590267.53,82.33,1.0015,35615.7,grouped_horiz_ortho_bot,True,v29x_wsl
 424,set_000424.json,28,32,1347378.76,85.03,1.0015,22778.7,colfit_ortho_bot,True,v29x_substrip
 425,set_000425.json,22,27,1696097.75,81.15,1.2469,12144.9,1mm+pair,True,v6.1
 426,set_000426.json,10,12,1954550.05,78.28,1.1362,16317.1,1mm+pair,True,v6.1

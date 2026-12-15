@@ -26,10 +26,10 @@ id,file,n,n_upper,wa,util,min_gap,solver_ms,grid,valid,version
 475,set_000475.json,32,38,1588220.01,82.35,1.0015,30813.7,grouped_horiz_ortho_bot,True,v29x_substrip
 476,set_000476.json,10,12,1541601.66,82.87,1.0015,22258.0,colfit_ortho_bot,True,v29x_substrip
 477,set_000477.json,15,18,1805846.57,79.94,1.0016,30809.0,colfit_ortho_bot,True,v29x_substrip
-478,set_000478.json,10,13,2397002.08,73.37,1.7151,8008.5,2mm,True,v6.1
+478,set_000478.json,11,13,1736702.29,80.70,1.0016,60642.5,colbest_ortho_bot,True,v29x_fine
 479,set_000479.json,29,33,1262408.30,85.97,1.0016,27824.0,grouped_horiz_ortho_bot,True,v29x_substrip
 480,set_000480.json,8,10,2057989.08,77.13,1.5456,9529.3,2mm+pair,True,v6.1
-481,set_000481.json,14,18,2070790.73,76.99,1.0015,26882.9,colfit_ortho_bot,True,v29x_substrip
+481,set_000481.json,15,18,1575847.21,82.49,1.0015,26424.3,grouped_lock_horiz_bot,True,v29x_wsl
 482,set_000482.json,30,35,1431095.23,84.10,1.0015,22377.5,colfit_ortho_bot,True,v29x_substrip
 483,set_000483.json,22,26,1654556.03,81.62,1.0015,15665.3,colfit_ortho_bot,True,v29x_substrip
 484,set_000484.json,31,37,1533307.29,82.96,1.0015,21299.7,colfit_ortho_bot,True,v29x_substrip

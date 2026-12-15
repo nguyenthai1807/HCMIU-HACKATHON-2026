@@ -24,14 +24,14 @@ id,file,n,n_upper,wa,util,min_gap,solver_ms,grid,valid,version
 323,set_000323.json,15,17,1485528.04,83.49,1.0015,23088.3,colfit_ortho_bot,True,v29x_substrip
 324,set_000324.json,17,21,1829364.86,79.67,1.0016,24816.4,grouped_horiz_ortho_bot,True,v29x_substrip
 325,set_000325.json,19,23,1806415.50,79.93,1.0012,13056.3,pair+contact-blf+compact4,True,v10-opt-p4
-326,set_000326.json,33,43,2128792.74,76.35,1.2053,19324.2,v8-1mm24+gls,True,v8-sparrow
+326,set_000326.json,35,43,1712355.94,80.97,1.0015,31496.2,grouped_horiz_ortho_bot,True,v29x_wsl
 327,set_000327.json,27,32,1577686.92,82.47,1.0040,23933.7,lns16+compact,True,v7-sparrow
 328,set_000328.json,13,15,1674980.88,81.39,1.0016,28387.2,colfit_ortho_bot,True,v29x_substrip
 329,set_000329.json,35,43,1712385.83,80.97,1.0015,22503.8,colfit_ortho_bot,True,v29x_substrip
 330,set_000330.json,31,36,1359780.98,84.89,1.0015,23200.3,colfit_ortho_bot,True,v29x_substrip
 331,set_000331.json,27,32,1471333.69,83.65,1.0015,30231.0,colfit_ortho_bot,True,v29x_substrip
 332,set_000332.json,14,17,1942683.42,78.41,1.1213,15780.5,1mm+pair,True,v6.1
-333,set_000333.json,23,29,1992847.12,77.86,1.461,16314.1,2mm+pair,True,v6.1
+333,set_000333.json,25,29,1383529.48,84.63,1.0015,35281.8,sandwich_topoff_ortho_bot,True,v29x_wsl
 334,set_000334.json,15,17,1490085.55,83.44,1.0015,30306.6,sandwich_topoff_ortho_bot,True,v29x_substrip
 335,set_000335.json,34,39,1206716.12,86.59,1.0015,24433.9,colfit_ortho_bot,True,v29x_substrip
 336,set_000336.json,13,15,1603434.55,82.18,1.0015,30601.7,sandwich_topoff_ortho_bot,True,v29x_substrip
