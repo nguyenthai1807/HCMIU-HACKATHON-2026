@@ -1,0 +1,1001 @@
+id,file,n,n_upper,wa,util,min_gap,solver_ms,grid,valid,version
+0,set_000000.json,31,35,1221222.36,86.43,1.0015,11740.0,"v29[a16,s3] (v29=31, core=skip-util, via=T10:colfit_cross_ortho_bot(evo))",True,race5 (v29x+core)
+1,set_000001.json,24,28,1328038.6,85.24,1.0015,7840.0,"v29[a16,s3] (v29=24, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+2,set_000002.json,28,32,1148470.51,87.24,1.0015,10500.0,"v29[a16,s3] (v29=28, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+3,set_000003.json,17,20,1552578.9,82.75,1.0015,22080.0,"v29[a16,s3] (v29=17, core=0, via=T6:sandwich_lock_horiz_bot)",True,race5 (v29x+core)
+4,set_000004.json,14,17,1729175.88,80.79,1.0015,21220.0,"v29[a16,s3] (v29=14, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+5,set_000005.json,22,26,1451139.65,83.88,1.0017,8210.0,"v29[a16,s3] (v29=22, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+6,set_000006.json,16,20,1854906.11,79.39,1.0015,19670.0,"v29[a16,s3] (v29=16, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+7,set_000007.json,15,18,1657211.79,81.59,1.0015,19010.0,"v29[a16,s3] (v29=15, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+8,set_000008.json,10,13,2149982.12,76.11,1.0015,23980.0,"v29[a16,s3] (v29=10, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+9,set_000009.json,27,31,1364234.04,84.84,1.0015,10650.0,"v29[a16,s3] (v29=27, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+10,set_000010.json,23,26,1268890.99,85.9,1.0016,15180.0,"v29[a16,s3] (v29=23, core=skip-util, via=T0:colfit_cross_ortho_bot(fine))",True,race5 (v29x+core)
+11,set_000011.json,9,11,1846437.99,79.48,1.0015,9290.0,"v29[a16,s3] (v29=9, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+12,set_000012.json,24,29,1579863.08,82.45,1.0018,22930.0,"v29[a16,s3] (v29=24, core=0, via=T7:grouped_topoff_ortho_wall)",True,race5 (v29x+core)
+13,set_000013.json,29,33,1288777.75,85.68,1.0015,12220.0,"v29[a16,s3] (v29=29, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+14,set_000014.json,21,24,1384584.68,84.62,1.0015,15350.0,"v29[a16,s3] (v29=21, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+15,set_000015.json,10,12,1941544.37,78.43,1.0016,18910.0,"v29[a16,s3] (v29=10, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+16,set_000016.json,17,20,1484113.62,83.51,1.0015,24670.0,"v29[a16,s3] (v29=17, core=skip-util, via=T7:colbest_ortho_bot)",True,race5 (v29x+core)
+17,set_000017.json,14,17,1738527.42,80.68,1.0015,30430.0,"v29[a16,s3] (v29=14, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+18,set_000018.json,16,19,1528073.58,83.02,1.0015,6950.0,"v29[a16,s3] (v29=16, core=skip-util, via=T4:colbest_ortho_bot)",True,race5 (v29x+core)
+19,set_000019.json,21,25,1547757.85,82.8,1.0015,21800.0,"v29[a16,s3] (v29=21, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+20,set_000020.json,35,42,1587471.51,82.36,1.0015,30960.0,"v29[a16,s3] (v29=35, core=0, via=T6:colbest_ortho_bot(evo))",True,race5 (v29x+core)
+21,set_000021.json,20,24,1709360.47,81.01,1.0015,21990.0,"v29[a16,s3] (v29=20, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+22,set_000022.json,24,28,1519745.32,83.11,1.0015,19220.0,"v29[a16,s3] (v29=24, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+23,set_000023.json,24,28,1464177.24,83.73,1.0016,13360.0,"v29[a16,s3] (v29=24, core=skip-util, via=T7:grouped_topoff_ortho_wall)",True,race5 (v29x+core)
+24,set_000024.json,10,12,1987244.02,77.92,1.0015,56390.0,"v29[a16,s3] (v29=10, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+25,set_000025.json,14,17,1853886.26,79.4,1.0017,24250.0,"v29[a16,s3] (v29=14, core=0, via=T6:sandwich_lock_horiz_bot)",True,race5 (v29x+core)
+26,set_000026.json,29,33,1308154.72,85.46,1.0015,11410.0,"v29[a16,s3] (v29=29, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+27,set_000027.json,13,15,1645520.93,81.72,1.0015,11930.0,"v29[a16,s3] (v29=13, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+28,set_000028.json,19,22,1536218.38,82.93,1.0015,21740.0,"v29[a16,s3] (v29=19, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+29,set_000029.json,11,13,1540392.57,82.88,1.0017,9370.0,"v29[a16,s3] (v29=11, core=skip-util, via=T4:colbest_ortho_bot)",True,race5 (v29x+core)
+30,set_000030.json,11,14,2165323.11,75.94,1.0015,46560.0,"v29[a16,s3] (v29=11, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+31,set_000031.json,14,17,1675633.5,81.38,1.0015,30760.0,"v29[a16,s3] (v29=14, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+32,set_000032.json,17,20,1668124.92,81.47,1.0015,21180.0,"v29[a16,s3] (v29=17, core=0, via=T1:grouped_horiz_ortho_bot)",True,race5 (v29x+core)
+33,set_000033.json,8,9,1510361.53,83.22,1.0015,6910.0,"v29[a16,s3] (v29=8, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+34,set_000034.json,19,22,1527241.36,83.03,1.0015,19480.0,"v29[a16,s3] (v29=19, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+35,set_000035.json,15,18,1808430.44,79.91,1.0016,23000.0,"v29[a16,s3] (v29=15, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+36,set_000036.json,24,28,1524685.92,83.06,1.0015,24530.0,"v29[a16,s3] (v29=24, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+37,set_000037.json,28,34,1630802.62,81.88,1.0017,26990.0,"v29[a16,s3] (v29=28, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+38,set_000038.json,14,17,1998804.39,77.79,1.0016,43020.0,"v29[a16,s3] (v29=14, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+39,set_000039.json,15,19,1908360.15,78.8,1.0015,21830.0,"v29[a16,s3] (v29=15, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+40,set_000040.json,7,9,2123468.43,76.41,1.0015,17020.0,"v29[a16,s3] (v29=7, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+41,set_000041.json,27,32,1439535.07,84.01,1.0015,11930.0,"v29[a16,s3] (v29=27, core=skip-util, via=T1:grouped_horiz_ortho_bot)",True,race5 (v29x+core)
+42,set_000042.json,36,43,1473939.69,83.62,1.0015,21790.0,"v29[a16,s3] (v29=36, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+43,set_000043.json,24,29,1606321.54,82.15,1.0017,35110.0,"v29[a16,s3] (v29=24, core=0, via=T2:grouped_topoff_ortho_wall(evo))",True,race5 (v29x+core)
+44,set_000044.json,8,10,2223903.81,75.29,1.0015,19320.0,"v29[a16,s3] (v29=8, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+45,set_000045.json,23,28,1719267.7,80.9,1.0015,19960.0,"v29[a16,s3] (v29=23, core=0, via=T4:colbest_ortho_bot)",True,race5 (v29x+core)
+46,set_000046.json,18,21,1439380.84,84.01,1.0015,10600.0,"v29[a16,s3] (v29=18, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+47,set_000047.json,9,11,2186953.58,75.7,1.0017,17760.0,"v29[a16,s3] (v29=9, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+48,set_000048.json,8,10,1947450.2,78.36,1.0017,4990.0,"v29[a16,s3] (v29=8, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+49,set_000049.json,8,10,2031607.94,77.43,1.0015,18800.0,"v29[a16,s3] (v29=8, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+50,set_000050.json,19,23,1738643.49,80.68,1.0015,24810.0,"v29[a16,s3] (v29=19, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+51,set_000051.json,10,12,1980825.95,77.99,1.0016,17360.0,"v29[a16,s3] (v29=10, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+52,set_000052.json,14,16,1349867.84,85.0,1.0016,10330.0,"v29[a16,s3] (v29=14, core=skip-util, via=T3:sandwich_topoff_ortho_bot)",True,race5 (v29x+core)
+53,set_000053.json,13,15,1561585.84,82.65,1.0015,8600.0,"v29[a16,s3] (v29=13, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+54,set_000054.json,23,27,1494474.97,83.39,1.0015,21430.0,"v29[a16,s3] (v29=23, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+55,set_000055.json,15,18,1835954.41,79.6,1.0015,22050.0,"v29[a16,s3] (v29=15, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+56,set_000056.json,7,9,2013826.66,77.62,1.0015,10680.0,"v29[a16,s3] (v29=7, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+57,set_000057.json,9,11,2103080.35,76.63,1.0016,27370.0,"v29[a16,s3] (v29=9, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+58,set_000058.json,18,21,1465589.73,83.72,1.0015,8050.0,"v29[a16,s3] (v29=18, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+59,set_000059.json,13,15,1617749.91,82.03,1.0015,7980.0,"v29[a16,s3] (v29=13, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+60,set_000060.json,19,22,1381827.25,84.65,1.0015,9440.0,"v29[a16,s3] (v29=19, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+61,set_000061.json,13,16,2022736.54,77.53,1.0016,18360.0,"v29[a16,s3] (v29=13, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+62,set_000062.json,28,34,1677484.42,81.36,1.0015,19820.0,"v29[a16,s3] (v29=28, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+63,set_000063.json,15,17,1262939.29,85.97,1.0015,16420.0,"v29[a16,s3] (v29=15, core=skip-util, via=T3:colfit_cross_ortho_bot)",True,race5 (v29x+core)
+64,set_000064.json,12,15,1858550.05,79.35,1.0015,19120.0,"v29[a16,s3] (v29=12, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+65,set_000065.json,14,17,1877941.07,79.13,1.0015,15800.0,"v29[a16,s3] (v29=14, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+66,set_000066.json,14,17,1594542.93,82.28,1.0015,11680.0,"v29[a16,s3] (v29=14, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+67,set_000067.json,10,12,1902135.65,78.87,1.0015,22840.0,"v29[a16,s3] (v29=10, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+68,set_000068.json,28,34,1687292.97,81.25,1.0016,32040.0,"v29[a16,s3] (v29=28, core=0, via=T12:grouped_topoff_ortho_wall(evo))",True,race5 (v29x+core)
+69,set_000069.json,18,21,1563645.39,82.63,1.0015,19990.0,"v29[a16,s3] (v29=18, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+70,set_000070.json,35,41,1393166.81,84.52,1.0015,14450.0,"v29[a16,s3] (v29=35, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+71,set_000071.json,27,33,1822788.57,79.75,1.0015,22870.0,"v29[a16,s3] (v29=27, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+72,set_000072.json,33,38,1201301.67,86.65,1.0015,11870.0,"v29[a16,s3] (v29=33, core=skip-util, via=T7:grouped_topoff_ortho_wall)",True,race5 (v29x+core)
+73,set_000073.json,20,24,1786559.41,80.15,1.0015,19400.0,"v29[a16,s3] (v29=20, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+74,set_000074.json,12,15,2061938.39,77.09,1.0016,105830.0,"v29[a16,s3] (v29=12, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+75,set_000075.json,29,33,1318931.13,85.35,1.0015,11030.0,"v29[a16,s3] (v29=29, core=skip-util, via=T3:sandwich_topoff_ortho_bot)",True,race5 (v29x+core)
+76,set_000076.json,17,20,1550607.74,82.77,1.0015,27110.0,"v29[a16,s3] (v29=17, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+77,set_000077.json,13,16,1836724.48,79.59,1.0015,46760.0,"v29[a16,s3] (v29=13, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+78,set_000078.json,25,31,1809722.6,79.89,1.0015,31230.0,"v29[a16,s3] (v29=25, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+79,set_000079.json,14,16,1514448.44,83.17,1.0015,9720.0,"v29[a16,s3] (v29=14, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+80,set_000080.json,11,13,1645331.72,81.72,1.0015,7360.0,"v29[a16,s3] (v29=11, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+81,set_000081.json,21,25,1690657.31,81.21,1.0015,20570.0,"v29[a16,s3] (v29=21, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+82,set_000082.json,14,18,2000817.59,77.77,1.0015,20560.0,"v29[a16,s3] (v29=14, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+83,set_000083.json,8,10,1923661.04,78.63,1.0015,7140.0,"v29[a16,s3] (v29=8, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+84,set_000084.json,16,20,1944472.41,78.39,1.0015,23110.0,"v29[a16,s3] (v29=16, core=0, via=T8:colfit_cross_ortho_bot)",True,race5 (v29x+core)
+85,set_000085.json,25,30,1627241.54,81.92,1.0017,20490.0,"v29[a16,s3] (v29=25, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+86,set_000086.json,8,10,2105467.92,76.61,1.0015,18870.0,"v29[a16,s3] (v29=8, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+87,set_000087.json,21,26,1932311.55,78.53,1.0017,19080.0,"v29[a16,s3] (v29=21, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+88,set_000088.json,11,14,1934633.75,78.5,1.0016,22390.0,"v29[a16,s3] (v29=11, core=0, via=T6:sandwich_lock_horiz_bot)",True,race5 (v29x+core)
+89,set_000089.json,21,24,1322619.81,85.3,1.0015,12520.0,"v29[a16,s3] (v29=21, core=skip-util, via=T5:grouped_lock_horiz_bot)",True,race5 (v29x+core)
+90,set_000090.json,15,18,1767295.04,80.36,1.0015,22070.0,"v29[a16,s3] (v29=15, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+91,set_000091.json,17,20,1423758.27,84.18,1.0015,8390.0,"v29[a16,s3] (v29=17, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+92,set_000092.json,15,18,1814232.76,79.84,1.0015,18900.0,"v29[a16,s3] (v29=15, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+93,set_000093.json,10,12,1734931.93,80.72,1.0016,8580.0,"v29[a16,s3] (v29=10, core=skip-util, via=T3:sandwich_topoff_ortho_bot)",True,race5 (v29x+core)
+94,set_000094.json,18,22,1660609.4,81.55,1.0015,23370.0,"v29[a16,s3] (v29=18, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+95,set_000095.json,21,25,1677537.32,81.36,1.0015,48910.0,"v29[a16,s3] (v29=21, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+96,set_000096.json,6,7,2121490.47,76.43,1.0015,7670.0,"v29[a16,s3] (v29=6, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+97,set_000097.json,32,36,1209464.36,86.56,1.0015,16920.0,"v29[a16,s3] (v29=32, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+98,set_000098.json,31,36,1330233.68,85.22,1.0015,10580.0,"v29[a16,s3] (v29=31, core=skip-util, via=T6:sandwich_lock_horiz_bot)",True,race5 (v29x+core)
+99,set_000099.json,20,22,1035756.23,88.49,1.0015,6710.0,"v29[a16,s3] (v29=20, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+100,set_000100.json,17,21,1724724.65,80.84,1.0016,19600.0,"v29[a16,s3] (v29=17, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+101,set_000101.json,30,35,1441707.25,83.98,1.0015,15290.0,"v29[a16,s3] (v29=30, core=skip-util, via=T3:sandwich_topoff_ortho_bot)",True,race5 (v29x+core)
+102,set_000102.json,16,19,1727392.23,80.81,1.0016,42170.0,"v29[a16,s3] (v29=16, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+103,set_000103.json,11,14,1947146.59,78.37,1.0016,19450.0,"v29[a16,s3] (v29=11, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+104,set_000104.json,32,37,1332981.09,85.19,1.0015,13610.0,"v29[a16,s3] (v29=32, core=skip-util, via=T1:grouped_horiz_ortho_bot)",True,race5 (v29x+core)
+105,set_000105.json,22,28,2034858.66,77.39,1.0016,84050.0,"v29[a16,s3] (v29=22, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+106,set_000106.json,17,21,1826069.99,79.71,1.0016,26260.0,"v29[a16,s3] (v29=17, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+107,set_000107.json,32,38,1478570.84,83.57,1.0015,11260.0,"v29[a16,s3] (v29=32, core=skip-util, via=T6:sandwich_lock_horiz_bot)",True,race5 (v29x+core)
+108,set_000108.json,12,14,1642236.25,81.75,1.0015,11060.0,"v29[a16,s3] (v29=12, core=skip-util, via=T13:colfit_horiz_bot)",True,race5 (v29x+core)
+109,set_000109.json,17,20,1399012.56,84.46,1.0015,16060.0,"v29[a16,s3] (v29=17, core=skip-util, via=T5:colfit_cross_ortho_bot)",True,race5 (v29x+core)
+110,set_000110.json,18,21,1630252.67,81.89,1.0708,56740.0,"v29+core[a16,s3] (v29=17, core=+1, via=colfit_ortho_bot)",True,race5 (v29x+core)
+111,set_000111.json,25,28,1148733.84,87.24,1.0015,22560.0,"v29[a16,s3] (v29=25, core=skip-util, via=T6:colfit_cross_ortho_bot(evo))",True,race5 (v29x+core)
+112,set_000112.json,21,24,1393983.88,84.51,1.0015,10050.0,"v29[a16,s3] (v29=21, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+113,set_000113.json,11,13,1543860.97,82.85,1.0015,9290.0,"v29[a16,s3] (v29=11, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+114,set_000114.json,35,40,1230261.81,86.33,1.0015,13350.0,"v29[a16,s3] (v29=35, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+115,set_000115.json,5,7,2734044.28,69.62,1.0016,66000.0,"v29[a16,s3] (v29=5, core=0, via=v29)",True,race5 (v29x+core)
+116,set_000116.json,12,14,1671478.58,81.43,1.0015,6660.0,"v29[a16,s3] (v29=12, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+117,set_000117.json,17,22,2147065.28,76.14,1.0015,95790.0,"v29[a16,s3] (v29=17, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+118,set_000118.json,13,15,1656509.74,81.59,1.0015,20920.0,"v29[a16,s3] (v29=13, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+119,set_000119.json,15,19,1932591.08,78.53,1.0015,21210.0,"v29[a16,s3] (v29=15, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+120,set_000120.json,16,19,1684911.23,81.28,1.0015,19750.0,"v29[a16,s3] (v29=16, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+121,set_000121.json,17,20,1675869.68,81.38,1.0015,45390.0,"v29[a16,s3] (v29=17, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+122,set_000122.json,6,8,2431542.84,72.98,1.0017,67560.0,"v29[a16,s3] (v29=6, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+123,set_000123.json,27,34,1915958.93,78.71,1.0015,30230.0,"v29[a16,s3] (v29=27, core=0, via=T6:sandwich_lock_horiz_bot)",True,race5 (v29x+core)
+124,set_000124.json,28,34,1740426.41,80.66,1.0017,29500.0,"v29[a16,s3] (v29=28, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+125,set_000125.json,24,27,1123220.48,87.52,1.0015,11530.0,"v29[a16,s3] (v29=24, core=skip-util, via=T3:sandwich_topoff_ortho_bot)",True,race5 (v29x+core)
+126,set_000126.json,27,31,1250626.99,86.1,1.0015,11940.0,"v29[a16,s3] (v29=27, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+127,set_000127.json,17,20,1585965.33,82.38,1.0015,25380.0,"v29[a16,s3] (v29=17, core=0, via=T1:grouped_horiz_ortho_bot)",True,race5 (v29x+core)
+128,set_000128.json,28,33,1565489.73,82.61,1.0015,27110.0,"v29[a16,s3] (v29=28, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+129,set_000129.json,22,26,1534741.77,82.95,1.0015,33670.0,"v29[a16,s3] (v29=22, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+130,set_000130.json,38,42,1024816.07,88.61,1.0015,14620.0,"v29[a16,s3] (v29=38, core=skip-util, via=T0:colfit_ortho_bot)",True,race5 (v29x+core)
+131,set_000131.json,29,34,1538399.79,82.91,1.0015,23470.0,"v29[a16,s3] (v29=29, core=0, via=T3:sandwich_lock_horiz_bot)",True,race5 (v29x+core)
+132,set_000132.json,16,19,1674855.23,81.39,1.0016,32930.0,"v29[a16,s3] (v29=16, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+133,set_000133.json,28,33,1570635.7,82.55,1.0016,29610.0,"v29[a16,s3] (v29=28, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+134,set_000134.json,27,33,1657025.03,81.59,1.0015,33810.0,"v29[a16,s3] (v29=27, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+135,set_000135.json,9,11,1879979.6,79.11,1.0016,20390.0,"v29[a16,s3] (v29=9, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+136,set_000136.json,28,35,1820587.34,79.77,1.0016,22200.0,"v29[a16,s3] (v29=28, core=0, via=T6:sandwich_lock_horiz_bot)",True,race5 (v29x+core)
+137,set_000137.json,10,13,2162298.47,75.97,1.0015,18300.0,"v29[a16,s3] (v29=10, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+138,set_000138.json,23,27,1360060.64,84.89,1.0015,13670.0,"v29[a16,s3] (v29=23, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+139,set_000139.json,14,16,1579032.35,82.46,1.0016,12080.0,"v29[a16,s3] (v29=14, core=skip-util, via=T13:colfit_horiz_bot)",True,race5 (v29x+core)
+140,set_000140.json,11,13,1904847.34,78.84,1.0015,30780.0,"v29[a16,s3] (v29=11, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+141,set_000141.json,14,16,1492230.91,83.42,1.0015,8500.0,"v29[a16,s3] (v29=14, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+142,set_000142.json,14,17,1771604.93,80.32,1.0016,16600.0,"v29[a16,s3] (v29=14, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+143,set_000143.json,19,22,1365439.3,84.83,1.0016,27490.0,"v29[a16,s3] (v29=19, core=skip-util, via=T4:colfit_cross_ortho_bot(fine))",True,race5 (v29x+core)
+144,set_000144.json,9,12,2293775.43,74.51,1.0015,39270.0,"v29[a16,s3] (v29=9, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+145,set_000145.json,17,20,1675102.65,81.39,1.0015,25320.0,"v29[a16,s3] (v29=17, core=0, via=T2:colfit_ortho_bot(evo))",True,race5 (v29x+core)
+146,set_000146.json,29,34,1344955.01,85.06,1.0016,17410.0,"v29[a16,s3] (v29=29, core=skip-util, via=T11:grouped_topoff_ortho_wall)",True,race5 (v29x+core)
+147,set_000147.json,27,32,1415220.05,84.28,1.0015,21820.0,"v29[a16,s3] (v29=27, core=skip-util, via=T7:grouped_topoff_ortho_wall)",True,race5 (v29x+core)
+148,set_000148.json,21,26,1883310.12,79.07,1.0015,24910.0,"v29[a16,s3] (v29=21, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+149,set_000149.json,22,26,1467273.49,83.7,1.0015,61030.0,"v29[a16,s3] (v29=22, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+150,set_000150.json,9,10,1502026.48,83.31,1.0015,6860.0,"v29[a16,s3] (v29=9, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+151,set_000151.json,20,23,1240477.13,86.22,1.0015,12910.0,"v29[a16,s3] (v29=20, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+152,set_000152.json,21,24,1375809.98,84.71,1.0015,14770.0,"v29[a16,s3] (v29=21, core=skip-util, via=T6:sandwich_lock_horiz_bot)",True,race5 (v29x+core)
+153,set_000153.json,28,33,1552553.47,82.75,1.0015,23180.0,"v29[a16,s3] (v29=28, core=0, via=T1:grouped_horiz_ortho_bot)",True,race5 (v29x+core)
+154,set_000154.json,19,22,1556208.28,82.71,1.0015,24930.0,"v29[a16,s3] (v29=19, core=0, via=T10:colfit_cross_ortho_bot(evo))",True,race5 (v29x+core)
+155,set_000155.json,21,25,1538895.93,82.9,1.0015,19600.0,"v29[a16,s3] (v29=21, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+156,set_000156.json,13,16,1841608.85,79.54,1.0015,18770.0,"v29[a16,s3] (v29=13, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+157,set_000157.json,11,14,1935826.59,78.49,1.0015,20800.0,"v29[a16,s3] (v29=11, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+158,set_000158.json,29,34,1452918.91,83.86,1.0015,10050.0,"v29[a16,s3] (v29=29, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+159,set_000159.json,29,34,1348219.5,85.02,1.0016,11580.0,"v29[a16,s3] (v29=29, core=skip-util, via=T6:colfit_fine_ortho_bot(evo))",True,race5 (v29x+core)
+160,set_000160.json,24,28,1404059.17,84.4,1.0015,15360.0,"v29[a16,s3] (v29=24, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+161,set_000161.json,11,13,1916721.33,78.7,1.0015,22800.0,"v29[a16,s3] (v29=11, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+162,set_000162.json,11,13,1589522.09,82.34,1.0015,8700.0,"v29[a16,s3] (v29=11, core=skip-util, via=T13:colfit_horiz_bot)",True,race5 (v29x+core)
+163,set_000163.json,32,38,1533207.94,82.96,1.0015,28910.0,"v29[a16,s3] (v29=32, core=0, via=T9:colfit_fine_ortho_bot)",True,race5 (v29x+core)
+164,set_000164.json,32,38,1510844.7,83.21,1.0015,22500.0,"v29[a16,s3] (v29=32, core=0, via=T5:grouped_lock_horiz_bot)",True,race5 (v29x+core)
+165,set_000165.json,23,27,1524744.76,83.06,1.0015,19900.0,"v29[a16,s3] (v29=23, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+166,set_000166.json,30,35,1388617.88,84.57,1.0015,11600.0,"v29[a16,s3] (v29=30, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+167,set_000167.json,9,11,1995844.7,77.82,1.0017,17820.0,"v29[a16,s3] (v29=9, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+168,set_000168.json,13,17,2126317.43,76.37,1.0015,19100.0,"v29[a16,s3] (v29=13, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+169,set_000169.json,36,41,1240275.04,86.22,1.0015,13870.0,"v29[a16,s3] (v29=36, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+170,set_000170.json,20,24,1511668.63,83.2,1.0015,19560.0,"v29[a16,s3] (v29=20, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+171,set_000171.json,12,14,1641196.08,81.76,1.0015,8080.0,"v29[a16,s3] (v29=12, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+172,set_000172.json,18,20,1212426.02,86.53,1.0017,5440.0,"v29[a16,s3] (v29=18, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+173,set_000173.json,20,22,1077498.39,88.03,1.0015,12690.0,"v29[a16,s3] (v29=20, core=skip-util, via=T7:colfit_horiz_bot(fine))",True,race5 (v29x+core)
+174,set_000174.json,19,22,1476279.85,83.6,1.0015,12780.0,"v29[a16,s3] (v29=19, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+175,set_000175.json,16,20,1817524.27,79.81,1.0016,26930.0,"v29[a16,s3] (v29=16, core=0, via=T8:colfit_cross_ortho_bot)",True,race5 (v29x+core)
+176,set_000176.json,21,24,1359670.32,84.89,1.0015,11330.0,"v29[a16,s3] (v29=21, core=skip-util, via=T7:grouped_topoff_ortho_wall)",True,race5 (v29x+core)
+177,set_000177.json,21,26,1772649.43,80.3,1.0016,20720.0,"v29[a16,s3] (v29=21, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+178,set_000178.json,27,31,1367593.01,84.8,1.0015,14780.0,"v29[a16,s3] (v29=27, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+179,set_000179.json,14,17,1810989.61,79.88,1.0015,22890.0,"v29[a16,s3] (v29=14, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+180,set_000180.json,16,21,2199366.63,75.56,1.0016,55300.0,"v29[a16,s3] (v29=16, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+181,set_000181.json,23,29,2007183.84,77.7,1.0015,34100.0,"v29[a16,s3] (v29=23, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+182,set_000182.json,20,24,1528732.98,83.01,1.0015,20430.0,"v29[a16,s3] (v29=20, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+183,set_000183.json,31,36,1365244.61,84.83,1.0015,10560.0,"v29[a16,s3] (v29=31, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+184,set_000184.json,28,32,1151699.11,87.2,1.0016,13140.0,"v29[a16,s3] (v29=28, core=skip-util, via=T6:sandwich_lock_horiz_bot)",True,race5 (v29x+core)
+185,set_000185.json,9,11,2037103.37,77.37,1.0016,18640.0,"v29[a16,s3] (v29=9, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+186,set_000186.json,13,15,1543612.88,82.85,1.0016,21680.0,"v29[a16,s3] (v29=13, core=skip-util, via=T11:colfit_ortho_bot)",True,race5 (v29x+core)
+187,set_000187.json,16,19,1730500.52,80.77,1.0015,19400.0,"v29[a16,s3] (v29=16, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+188,set_000188.json,12,15,1801870.35,79.98,1.0017,18560.0,"v29[a16,s3] (v29=12, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+189,set_000189.json,9,11,1968403.59,78.13,1.0015,45440.0,"v29[a16,s3] (v29=9, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+190,set_000190.json,9,11,2181011.7,75.77,1.0015,19350.0,"v29[a16,s3] (v29=9, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+191,set_000191.json,15,19,1940412.75,78.44,1.0015,19110.0,"v29[a16,s3] (v29=15, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+192,set_000192.json,11,13,1913656.72,78.74,1.0016,17920.0,"v29[a16,s3] (v29=11, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+193,set_000193.json,23,27,1557230.14,82.7,1.0015,21990.0,"v29[a16,s3] (v29=23, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+194,set_000194.json,31,37,1617481.49,82.03,1.0016,21690.0,"v29[a16,s3] (v29=31, core=0, via=T6:sandwich_lock_horiz_bot)",True,race5 (v29x+core)
+195,set_000195.json,24,28,1316122.24,85.38,1.0015,11220.0,"v29[a16,s3] (v29=24, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+196,set_000196.json,35,42,1665867.72,81.49,1.0016,48010.0,"v29[a16,s3] (v29=35, core=0, via=T0:grouped_topoff_ortho_wall(evo))",True,race5 (v29x+core)
+197,set_000197.json,11,13,1451906.37,83.87,1.045,35100.0,"v29+core[a16,s3] (v29=10, core=+1, via=colfit_ortho_bot)",True,race5 (v29x+core)
+198,set_000198.json,18,20,1279419.34,85.78,1.0015,9950.0,"v29[a16,s3] (v29=18, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+199,set_000199.json,28,34,1774494.88,80.28,1.0017,23720.0,"v29[a16,s3] (v29=28, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+200,set_000200.json,20,24,1799421.13,80.01,1.0015,21670.0,"v29[a16,s3] (v29=20, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+201,set_000201.json,18,21,1593843.6,82.29,1.0015,20940.0,"v29[a16,s3] (v29=18, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+202,set_000202.json,20,23,1272373.85,85.86,1.0016,12470.0,"v29[a16,s3] (v29=20, core=skip-util, via=T3:grouped_topoff_ortho_wall)",True,race5 (v29x+core)
+203,set_000203.json,23,27,1489355.08,83.45,1.0016,21640.0,"v29[a16,s3] (v29=23, core=0, via=T1:grouped_horiz_ortho_bot)",True,race5 (v29x+core)
+204,set_000204.json,21,25,1660523.32,81.55,1.0015,32200.0,"v29[a16,s3] (v29=21, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+205,set_000205.json,21,24,1214241.08,86.51,1.0174,65530.0,"v29+core[a16,s3] (v29=20, core=+1, via=colfit_ortho_bot)",True,race5 (v29x+core)
+206,set_000206.json,17,20,1700345.56,81.11,1.0015,24830.0,"v29[a16,s3] (v29=17, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+207,set_000207.json,19,24,1881262.37,79.1,1.0017,19450.0,"v29[a16,s3] (v29=19, core=0, via=T8:colfit_cross_ortho_bot)",True,race5 (v29x+core)
+208,set_000208.json,14,17,1819797.85,79.78,1.0016,21850.0,"v29[a16,s3] (v29=14, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+209,set_000209.json,20,24,1697736.4,81.14,1.0015,21760.0,"v29[a16,s3] (v29=20, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+210,set_000210.json,35,39,1112730.78,87.64,1.0015,15800.0,"v29[a16,s3] (v29=35, core=skip-util, via=T3:sandwich_topoff_ortho_bot)",True,race5 (v29x+core)
+211,set_000211.json,14,17,1922432.44,78.64,1.0015,19820.0,"v29[a16,s3] (v29=14, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+212,set_000212.json,12,15,1906143.26,78.82,1.0015,31900.0,"v29[a16,s3] (v29=12, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+213,set_000213.json,8,11,2481996.49,72.42,1.0016,28670.0,"v29[a16,s3] (v29=8, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+214,set_000214.json,23,27,1362364.98,84.86,1.0015,22690.0,"v29[a16,s3] (v29=23, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+215,set_000215.json,28,33,1396640.85,84.48,1.0015,19090.0,"v29[a16,s3] (v29=28, core=skip-util, via=T1:grouped_horiz_ortho_bot)",True,race5 (v29x+core)
+216,set_000216.json,10,12,1808517.14,79.91,1.0015,21170.0,"v29[a16,s3] (v29=10, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+217,set_000217.json,33,38,1309340.05,85.45,1.0016,13550.0,"v29[a16,s3] (v29=33, core=skip-util, via=T8:colfit_cross_ortho_bot)",True,race5 (v29x+core)
+218,set_000218.json,23,27,1423564.05,84.18,1.0015,12570.0,"v29[a16,s3] (v29=23, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+219,set_000219.json,18,22,1699658.33,81.11,1.0016,30250.0,"v29[a16,s3] (v29=18, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+220,set_000220.json,10,12,1508770.19,83.24,1.0015,6670.0,"v29[a16,s3] (v29=10, core=skip-util, via=T3:sandwich_topoff_ortho_bot)",True,race5 (v29x+core)
+221,set_000221.json,30,34,1273575.41,85.85,1.0015,11660.0,"v29[a16,s3] (v29=30, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+222,set_000222.json,10,12,1666228.52,81.49,1.0016,8340.0,"v29[a16,s3] (v29=10, core=skip-util, via=T3:sandwich_topoff_ortho_bot)",True,race5 (v29x+core)
+223,set_000223.json,9,11,2100092.15,76.67,1.0018,16690.0,"v29[a16,s3] (v29=9, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+224,set_000224.json,12,14,1659050.21,81.57,1.0016,6750.0,"v29[a16,s3] (v29=12, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+225,set_000225.json,9,11,1861283.98,79.32,1.0016,7040.0,"v29[a16,s3] (v29=9, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+226,set_000226.json,30,35,1478201.82,83.58,1.0015,9780.0,"v29[a16,s3] (v29=30, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+227,set_000227.json,13,16,1870124.41,79.22,1.0015,17920.0,"v29[a16,s3] (v29=13, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+228,set_000228.json,24,30,2012506.11,77.64,1.0015,34390.0,"v29[a16,s3] (v29=24, core=0, via=T3:sandwich_topoff_ortho_bot)",True,race5 (v29x+core)
+229,set_000229.json,28,33,1427635.16,84.14,1.0015,20650.0,"v29[a16,s3] (v29=28, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+230,set_000230.json,6,7,1931080.15,78.54,1.0016,6610.0,"v29[a16,s3] (v29=6, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+231,set_000231.json,21,25,1484378.63,83.51,1.0015,7140.0,"v29[a16,s3] (v29=21, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+232,set_000232.json,12,14,1745606.67,80.6,1.0015,17760.0,"v29[a16,s3] (v29=12, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+233,set_000233.json,17,20,1432256.8,84.09,1.0015,12080.0,"v29[a16,s3] (v29=17, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+234,set_000234.json,17,19,1345751.6,85.05,1.0574,83440.0,"v29+core[a16,s3] (v29=16, core=+1, via=colfit_ortho_bot)",True,race5 (v29x+core)
+235,set_000235.json,18,21,1618223.79,82.02,1.0013,61030.0,"v29+core[a16,s3] (v29=17, core=+1, via=colfit_ortho_bot)",True,race5 (v29x+core)
+236,set_000236.json,29,35,1730949.75,80.77,1.0016,53630.0,"v29[a16,s3] (v29=29, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+237,set_000237.json,20,23,1428332.29,84.13,1.0015,8570.0,"v29[a16,s3] (v29=20, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+238,set_000238.json,9,11,2024775.64,77.5,1.0015,39770.0,"v29[a16,s3] (v29=9, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+239,set_000239.json,35,41,1335920.12,85.16,1.0015,7380.0,"v29[a16,s3] (v29=35, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+240,set_000240.json,36,41,1237752.62,86.25,1.0016,14510.0,"v29[a16,s3] (v29=36, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+241,set_000241.json,9,11,1813855.4,79.85,1.0015,7740.0,"v29[a16,s3] (v29=9, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+242,set_000242.json,10,12,1808371.53,79.91,1.0015,18320.0,"v29[a16,s3] (v29=10, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+243,set_000243.json,8,10,1873287.99,79.19,1.0016,8680.0,"v29[a16,s3] (v29=8, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+244,set_000244.json,23,27,1541270.95,82.87,1.0015,23670.0,"v29[a16,s3] (v29=23, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+245,set_000245.json,15,19,1944268.51,78.4,1.0016,19030.0,"v29[a16,s3] (v29=15, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+246,set_000246.json,20,24,1669868.61,81.45,1.0015,34190.0,"v29[a16,s3] (v29=20, core=0, via=T9:colfit_fine_ortho_bot)",True,race5 (v29x+core)
+247,set_000247.json,33,38,1362816.73,84.86,1.0015,16050.0,"v29[a16,s3] (v29=33, core=skip-util, via=colfit_ortho_bot)",True,race5 (v29x+core)
+248,set_000248.json,10,11,1309309.8,85.45,1.0015,18360.0,"v29[a16,s3] (v29=10, core=skip-util, via=T1:skyline_pair_cross_bot)",True,race5 (v29x+core)
+249,set_000249.json,14,17,1786070.13,80.15,1.0015,17740.0,"v29[a16,s3] (v29=14, core=0, via=colfit_ortho_bot)",True,race5 (v29x+core)
+250,set_000250.json,35,42,1501421.54,83.32,1.0015,30380.0,"v29[a16,s3] (v29=35, core=0, via=T4:colbest_ortho_bot)",True,race5 (v29x+core)
+251,set_000251.json,26,31,1508757.75,83.24,1.0015,30823.2,sandwich_topoff_ortho_bot,True,v29x_substrip
+252,set_000252.json,14,16,1489998.44,83.44,1.0012,12712.7,pair+contact-blf+compact4,True,v10-opt-p4
+253,set_000253.json,23,28,1826153.60,79.71,1.0015,30705.6,sandwich_topoff_ortho_bot,True,v29x_substrip
+254,set_000254.json,15,18,1750636.14,80.55,1.0016,22996.8,colfit_ortho_bot,True,v29x_substrip
+255,set_000255.json,23,28,1716831.29,80.92,1.0016,26830.6,grouped_fine_ortho_bot,True,v29x_wsl
+256,set_000256.json,11,14,1958374.47,78.24,1.0030,18962.1,v8-1mm24+compact,True,v8-sparrow
+257,set_000257.json,16,20,1925144.06,78.61,1.3293,16188.8,1mm+pair,True,v6.1
+258,set_000258.json,31,36,1417465.35,84.25,1.0015,30045.3,colfit_ortho_bot,True,v29x_wsl
+259,set_000259.json,16,19,1438682.20,84.01,1.0016,30394.5,sandwich_topoff_ortho_bot,True,v29x_substrip
+260,set_000260.json,26,31,1584192.66,82.40,1.0015,19998.8,colfit_ortho_bot,True,v29x_substrip
+261,set_000261.json,19,23,1644097.79,81.73,1.0015,31075.0,colfit_ortho_bot,True,v29x_substrip
+262,set_000262.json,22,26,1624362.33,81.95,1.0015,25249.6,colfit_ortho_bot,True,v29x_substrip
+263,set_000263.json,23,27,1498878.95,83.35,1.0016,28409.2,grouped_horiz_ortho_bot,True,v29x_substrip
+264,set_000264.json,9,11,2081852.03,76.87,1.4235,10013.3,2mm+pair,True,v6.1
+265,set_000265.json,22,27,1768107.63,80.35,1.0015,31264.3,sandwich_topoff_ortho_bot,True,v29x_substrip
+266,set_000266.json,17,20,1682695.28,81.3,1.4236,11750.3,2mm+pair,True,v6.1
+267,set_000267.json,12,14,1708255.97,81.02,1.2094,13080.1,2mm+pair,True,v6.1
+268,set_000268.json,15,19,2002937.10,77.75,1.0015,23282.6,colfit_ortho_bot,True,v29x_substrip
+269,set_000269.json,22,28,1945686.57,78.38,1.0015,17828.3,colfit_ortho_bot,True,v29x_substrip
+270,set_000270.json,11,13,1719053.71,80.90,1.0018,27922.1,colfit_ortho_bot,True,v29x_substrip
+271,set_000271.json,7,9,2084033.83,76.84,1.0040,34030.1,lns16+compact,True,v7-sparrow
+272,set_000272.json,15,18,1745001.71,80.61,1.0015,19617.0,colfit_ortho_bot,True,v29x_substrip
+273,set_000273.json,15,18,1606639.75,82.15,1.2485,17946.3,1mm+pair,True,v6.1
+274,set_000274.json,25,31,1841597.81,79.54,1.0016,30599.2,sandwich_topoff_ortho_bot,True,v29x_substrip
+275,set_000275.json,14,17,1667822.62,81.47,1.0016,57273.0,grouped_topoff_ortho_wall,True,v29x_fine
+276,set_000276.json,18,22,1911446.96,78.76,1.0030,18975.2,v8-1mm24+compact,True,v8-sparrow
+277,set_000277.json,21,26,1861952.79,79.31,1.0012,13074.6,pair+contact-blf+compact4,True,v10-opt-p4
+278,set_000278.json,18,21,1634255.88,81.84,1.279,17269.6,1mm+pair,True,v6.1
+279,set_000279.json,20,23,1405392.12,84.38,1.0016,24661.0,colfit_ortho_bot,True,v29x_substrip
+280,set_000280.json,12,15,1820772.92,79.77,1.0017,28307.9,sandwich_topoff_ortho_bot,True,v29x_substrip
+281,set_000281.json,13,16,1893219.56,78.96,1.3345,10418.0,2mm+pair,True,v6.1
+282,set_000282.json,28,33,1365641.79,84.83,1.0015,16667.4,colfit_ortho_bot,True,v29x_substrip
+283,set_000283.json,16,19,1764190.23,80.40,1.0016,25109.3,sandwich_topoff_ortho_bot,True,v29x_substrip
+284,set_000284.json,24,28,1511567.12,83.20,1.0015,22599.2,sandwich_topoff_ortho_bot,True,v29x_substrip
+285,set_000285.json,10,12,1780352.42,80.22,1.0015,31800.4,colfit_ortho_bot,True,v29x_substrip
+286,set_000286.json,28,32,1308211.43,85.46,1.0015,22900.1,colfit_ortho_bot,True,v29x_substrip
+287,set_000287.json,11,14,2073145.27,76.97,1.0030,18595.2,v8-1mm24+compact,True,v8-sparrow
+288,set_000288.json,24,28,1535601.85,82.94,1.0016,18412.8,colfit_ortho_bot,True,v29x_substrip
+289,set_000289.json,16,20,1814642.12,79.84,1.2532,1550.8,v11-pair+contact,True,v11-lns
+290,set_000290.json,18,22,1787742.84,80.14,1.0015,33072.6,colfit_ortho_bot,True,v29x_wsl
+291,set_000291.json,20,23,1213259.47,86.52,1.0015,22394.6,colfit_ortho_bot,True,v29x_substrip
+292,set_000292.json,14,16,1561999.40,82.64,1.0012,16730.4,pair+contact-blf+compact4,True,v10-opt-p4
+293,set_000293.json,13,15,1641007.54,81.77,1.0015,30578.3,sandwich_topoff_ortho_bot,True,v29x_substrip
+294,set_000294.json,8,9,1781198.10,80.21,1.0030,18696.6,v8-1mm24+compact,True,v8-sparrow
+295,set_000295.json,32,36,1069320.65,88.12,1.0015,28604.8,sandwich_topoff_ortho_bot,True,v29x_substrip
+296,set_000296.json,19,23,1696738.10,81.15,1.0015,30713.0,colfit_ortho_bot,True,v29x_substrip
+297,set_000297.json,17,21,1893547.50,78.96,1.0015,28575.5,grouped_lock_horiz_bot,True,v29x_substrip
+298,set_000298.json,16,19,1550260.32,82.77,1.0016,28024.6,grouped_horiz_ortho_bot,True,v29x_substrip
+299,set_000299.json,11,13,1784024.72,80.18,1.4707,12444.1,2mm+pair,True,v6.1
+300,set_000300.json,18,21,1597843.48,82.25,1.0015,30301.8,sandwich_topoff_ortho_bot,True,v29x_substrip
+301,set_000301.json,28,32,1251947.21,86.09,1.0015,23688.7,colfit_ortho_bot,True,v29x_substrip
+302,set_000302.json,12,14,1701588.74,81.09,1.0020,26803.7,grouped_horiz_ortho_bot,True,v29x_substrip
+303,set_000303.json,18,21,1418044.85,84.24,1.0016,30593.7,sandwich_topoff_ortho_bot,True,v29x_substrip
+304,set_000304.json,16,19,1568568.11,82.57,1.0015,27463.2,colfit_ortho_bot,True,v29x_substrip
+305,set_000305.json,20,24,1546593.16,82.82,1.0016,30802.4,sandwich_topoff_ortho_bot,True,v29x_substrip
+306,set_000306.json,22,26,1652726.76,81.64,1.171,17026.4,1mm+pair,True,v6.1
+307,set_000307.json,15,18,1794178.82,80.06,1.0012,21624.0,v11-pair+contact+compact4,True,v11-lns
+308,set_000308.json,35,40,1299284.05,85.56,1.0015,29392.8,sandwich_topoff_ortho_bot,True,v29x_substrip
+309,set_000309.json,24,29,1696674.77,81.15,1.0016,20879.6,colfit_ortho_bot,True,v29x_substrip
+310,set_000310.json,7,9,2342500.52,73.97,1.537,8781.0,2mm+pair,True,v6.1
+311,set_000311.json,26,30,1256050.16,86.04,1.0015,22102.4,colfit_ortho_bot,True,v29x_substrip
+312,set_000312.json,19,22,1483688.55,83.51,1.3036,20883.9,1mm+pair,True,v6.1
+313,set_000313.json,36,41,1120083.35,87.55,1.0015,21409.3,colfit_ortho_bot,True,v29x_substrip
+314,set_000314.json,15,19,1977869.84,78.02,1.6221,8730.7,2mm+pair,True,v6.1
+315,set_000315.json,16,20,1928031.25,78.58,1.0031,18722.0,v8-1mm24+compact,True,v8-sparrow
+316,set_000316.json,20,24,1673915.93,81.40,1.0015,27589.3,sandwich_topoff_ortho_bot,True,v29x_substrip
+317,set_000317.json,33,39,1464886.87,83.72,1.0015,30600.1,colfit_ortho_bot,True,v29x_substrip
+318,set_000318.json,17,21,2030301.98,77.44,1.0015,30598.2,sandwich_topoff_ortho_bot,True,v29x_substrip
+319,set_000319.json,14,17,1903804.26,78.85,1.2717,18619.8,1mm+pair,True,v6.1
+320,set_000320.json,12,15,1804514.00,79.95,1.0012,6706.5,v11-pair+contact+compact4,True,v11-lns
+321,set_000321.json,11,13,1856650.68,79.37,1.0016,32771.1,colfit_ortho_bot,True,v29x_substrip
+322,set_000322.json,11,13,1921286.12,78.65,1.0015,25293.9,colfit_ortho_bot,True,v29x_substrip
+323,set_000323.json,15,17,1485528.04,83.49,1.0015,23088.3,colfit_ortho_bot,True,v29x_substrip
+324,set_000324.json,17,21,1829364.86,79.67,1.0016,24816.4,grouped_horiz_ortho_bot,True,v29x_substrip
+325,set_000325.json,19,23,1806415.50,79.93,1.0012,13056.3,pair+contact-blf+compact4,True,v10-opt-p4
+326,set_000326.json,35,43,1712355.94,80.97,1.0015,31496.2,grouped_horiz_ortho_bot,True,v29x_wsl
+327,set_000327.json,27,32,1577686.92,82.47,1.0040,23933.7,lns16+compact,True,v7-sparrow
+328,set_000328.json,13,15,1674980.88,81.39,1.0016,28387.2,colfit_ortho_bot,True,v29x_substrip
+329,set_000329.json,35,43,1712385.83,80.97,1.0015,22503.8,colfit_ortho_bot,True,v29x_substrip
+330,set_000330.json,31,36,1359780.98,84.89,1.0015,23200.3,colfit_ortho_bot,True,v29x_substrip
+331,set_000331.json,27,32,1471333.69,83.65,1.0015,30231.0,colfit_ortho_bot,True,v29x_substrip
+332,set_000332.json,14,17,1942683.42,78.41,1.1213,15780.5,1mm+pair,True,v6.1
+333,set_000333.json,25,29,1383529.48,84.63,1.0015,35281.8,sandwich_topoff_ortho_bot,True,v29x_wsl
+334,set_000334.json,15,17,1490085.55,83.44,1.0015,30306.6,sandwich_topoff_ortho_bot,True,v29x_substrip
+335,set_000335.json,34,39,1206716.12,86.59,1.0015,24433.9,colfit_ortho_bot,True,v29x_substrip
+336,set_000336.json,13,15,1603434.55,82.18,1.0015,30601.7,sandwich_topoff_ortho_bot,True,v29x_substrip
+337,set_000337.json,13,15,1578452.89,82.46,1.0015,25164.0,colfit_ortho_bot,True,v29x_substrip
+338,set_000338.json,24,28,1479572.09,83.56,1.0016,14796.7,colfit_ortho_bot,True,v29x_substrip
+339,set_000339.json,25,32,2135793.31,76.27,1.0016,31006.7,colfit_ortho_bot,True,v29x_substrip
+340,set_000340.json,17,19,1327823.70,85.25,1.0015,30597.9,grouped_horiz_ortho_bot,True,v29x_substrip
+341,set_000341.json,8,10,2173625.91,75.85,1.1916,12924.1,pair+contact-blf,True,v10-opt-p4
+342,set_000342.json,20,24,1553753.56,82.74,1.0016,24684.9,colfit_ortho_bot,True,v29x_substrip
+343,set_000343.json,24,30,1895021.47,78.94,1.0016,21049.1,sandwich_topoff_ortho_bot,True,v29x_substrip
+344,set_000344.json,26,32,1737614.54,80.69,1.0015,26603.0,colfit_ortho_bot,True,v29x_substrip
+345,set_000345.json,23,28,1738819.89,80.68,1.0015,20521.4,colfit_ortho_bot,True,v29x_substrip
+346,set_000346.json,15,18,1713354.27,80.96,1.0015,31108.0,colfit_ortho_bot,True,v29x_substrip
+347,set_000347.json,37,42,1231680.11,86.31,1.0015,25856.3,colfit_ortho_bot,True,v29x_substrip
+348,set_000348.json,25,30,1685526.66,81.27,1.0015,30517.7,sandwich_topoff_ortho_bot,True,v29x_substrip
+349,set_000349.json,14,18,2102556.34,76.64,1.1584,15665.0,pair+contact-blf,True,v10-opt-p4
+350,set_000350.json,9,12,2286809.44,74.59,1.005,18002.3,2mm+compact,True,v6.1
+351,set_000351.json,26,32,1780739.01,80.21,1.0015,18296.9,colfit_ortho_bot,True,v29x_substrip
+352,set_000352.json,36,43,1620865.91,81.99,1.4691,28523.4,1mm+pair,True,v6.1
+353,set_000353.json,14,16,1216786.04,86.48,1.0015,19485.9,colfit_ortho_bot,True,v29x_substrip
+354,set_000354.json,12,14,1559647.57,82.67,1.2604,13010.8,pair+contact-blf,True,v10-opt-p4
+355,set_000355.json,19,23,1687147.42,81.25,1.0015,30863.0,sandwich_topoff_ortho_bot,True,v29x_substrip
+356,set_000356.json,22,25,1337816.22,85.14,1.0015,22899.6,colfit_ortho_bot,True,v29x_substrip
+357,set_000357.json,25,31,1771157.10,80.32,1.2315,17327.2,pair+contact-blf,True,v10-opt-p4
+358,set_000358.json,14,17,1675127.35,81.39,1.0015,28364.2,sandwich_topoff_ortho_bot,True,v29x_substrip
+359,set_000359.json,18,22,1783241.82,80.19,1.0015,30315.4,sandwich_topoff_ortho_bot,True,v29x_substrip
+360,set_000360.json,10,12,1798061.78,80.02,1.4597,12657.6,pair+contact-blf,True,v10-opt-p4
+361,set_000361.json,17,21,1766635.64,80.37,1.0012,13276.1,pair+contact-blf+compact4,True,v10-opt-p4
+362,set_000362.json,9,11,2248496.24,75.02,1.2358,16034.9,2mm+pair,True,v6.1
+363,set_000363.json,11,14,2007688.54,77.69,1.3538,12942.6,pair+contact-blf,True,v10-opt-p4
+364,set_000364.json,12,14,1768294.65,80.35,1.0015,47013.7,colfit_ortho_bot,True,v29x_boost75
+365,set_000365.json,21,25,1599959.32,82.22,1.0015,30410.9,sandwich_topoff_ortho_bot,True,v29x_substrip
+366,set_000366.json,13,15,1679066.27,81.34,1.0015,32191.1,colfit_ortho_bot,True,v29x_substrip
+367,set_000367.json,9,11,1652884.76,81.63,1.0016,31703.3,sandwich_topoff_ortho_bot,True,v29x_substrip
+368,set_000368.json,20,23,1439565.65,84.00,1.0015,23709.0,colfit_ortho_bot,True,v29x_substrip
+369,set_000369.json,17,20,1659519.68,81.56,1.0015,20697.9,colfit_ortho_bot,True,v29x_substrip
+370,set_000370.json,36,43,1514218.12,83.18,1.0015,23275.0,colfit_ortho_bot,True,v29x_substrip
+371,set_000371.json,17,20,1620382.17,82.00,1.0016,21509.5,colfit_ortho_bot,True,v29x_substrip
+372,set_000372.json,17,21,1927735.39,78.58,1.2933,18740.2,v8-1mm24+gls,True,v8-sparrow
+373,set_000373.json,34,40,1362325.25,84.86,1.0016,23402.7,colfit_ortho_bot,True,v29x_substrip
+374,set_000374.json,17,22,2072579.87,76.97,1.0015,29692.0,sandwich_topoff_ortho_bot,True,v29x_substrip
+375,set_000375.json,26,31,1545757.18,82.82,1.0015,33070.3,colfit_ortho_bot,True,v29x_wsl
+376,set_000376.json,37,44,1543844.87,82.85,1.0015,30612.6,colfit_ortho_bot,True,v29x_substrip
+377,set_000377.json,11,13,1620614.40,81.99,1.0016,23707.4,grouped_horiz_ortho_bot,True,v29x_substrip
+378,set_000378.json,21,25,1682088.56,81.31,1.0015,27104.3,colfit_ortho_bot,True,v29x_wsl
+379,set_000379.json,7,8,1635818.48,81.82,1.0012,13028.0,pair+contact-blf+compact4,True,v10-opt-p4
+380,set_000380.json,11,14,2310751.01,74.32,1.3507,18517.3,v8-1mm24+gls,True,v8-sparrow
+381,set_000381.json,14,16,1545565.38,82.83,1.0020,26110.6,sandwich_topoff_ortho_bot,True,v29x_substrip
+382,set_000382.json,36,44,1643292.98,81.74,1.0015,30419.3,colfit_ortho_bot,True,v29x_substrip
+383,set_000383.json,6,8,2691502.62,70.09,1.3809,10855.2,2mm+pair,True,v6.1
+384,set_000384.json,17,22,2220590.07,75.33,1.0016,23273.8,colfit_ortho_bot,True,v29x_substrip
+385,set_000385.json,14,16,1402988.84,84.41,1.0015,30334.8,colfit_ortho_bot,True,v29x_substrip
+386,set_000386.json,21,25,1590543.99,82.33,1.0016,47798.2,colfit_ortho_bot,True,v29x_fine
+387,set_000387.json,15,18,1717514.26,80.92,1.0016,24220.5,colfit_ortho_bot,True,v29x_substrip
+388,set_000388.json,7,9,2135626.04,76.27,1.0041,18814.4,lns16+compact,True,v7-sparrow
+389,set_000389.json,18,21,1478202.33,83.58,1.0015,23290.3,colfit_ortho_bot,True,v29x_substrip
+390,set_000390.json,15,17,1256540.64,86.04,1.0015,28297.3,sandwich_topoff_ortho_bot,True,v29x_substrip
+391,set_000391.json,18,21,1611534.20,82.09,1.5839,18774.8,v8-1mm24+gls,True,v8-sparrow
+392,set_000392.json,12,14,1502819.34,83.30,1.0015,26301.5,sandwich_topoff_ortho_bot,True,v29x_substrip
+393,set_000393.json,11,13,1705646.51,81.05,1.0016,31489.6,sandwich_topoff_ortho_bot,True,v29x_substrip
+394,set_000394.json,28,33,1428274.75,84.13,1.0015,27694.9,sandwich_topoff_ortho_bot,True,v29x_substrip
+395,set_000395.json,32,38,1510481.83,83.22,1.0030,19197.2,v8-1mm24+compact,True,v8-sparrow
+396,set_000396.json,12,14,1648675.87,81.68,1.0012,13209.7,v11-pair+contact+compact4,True,v11-lns
+397,set_000397.json,16,20,1825818.39,79.71,1.0016,30842.2,colfit_ortho_bot,True,v29x_substrip
+398,set_000398.json,28,35,1805795.92,79.94,1.0030,18695.7,v8-1mm24+compact,True,v8-sparrow
+399,set_000399.json,13,16,1787753.34,80.14,1.5821,8925.6,2mm+pair,True,v6.1
+400,set_000400.json,30,36,1686136.52,81.27,1.1163,20195.8,1mm+pair,True,v6.1
+401,set_000401.json,14,16,1488234.49,83.46,1.0015,30425.7,colfit_ortho_bot,True,v29x_substrip
+402,set_000402.json,19,22,1442479.79,83.97,1.0015,22209.0,colfit_ortho_bot,True,v29x_substrip
+403,set_000403.json,34,39,1210862.57,86.55,1.0015,21680.5,colfit_ortho_bot,True,v29x_substrip
+404,set_000404.json,35,43,1763185.58,80.41,1.0015,30989.2,colfit_ortho_bot,True,v29x_substrip
+405,set_000405.json,13,16,1738001.01,80.69,1.0012,17065.2,pair+contact-blf+compact4,True,v10-opt-p4
+406,set_000406.json,10,12,1757230.88,80.48,1.0015,28763.6,colfit_ortho_bot,True,v29x_substrip
+407,set_000407.json,20,24,1556868.29,82.70,1.6826,13418.2,pair+contact-blf,True,v10-opt-p4
+408,set_000408.json,17,20,1455022.05,83.83,1.0015,22908.0,colfit_ortho_bot,True,v29x_substrip
+409,set_000409.json,39,44,1086076.24,87.93,1.0015,22297.0,colfit_ortho_bot,True,v29x_substrip
+410,set_000410.json,15,17,1485868.23,83.49,1.0016,22563.7,colfit_ortho_bot,True,v29x_substrip
+411,set_000411.json,15,18,1682381.21,81.31,1.0040,23774.0,lns16+compact,True,v7-sparrow
+412,set_000412.json,20,25,1867701.55,79.25,1.0041,26504.4,lns16+compact,True,v7-sparrow
+413,set_000413.json,35,41,1449248.65,83.90,1.0015,29727.4,colfit_ortho_bot,True,v29x_wsl
+414,set_000414.json,25,31,1780536.35,80.22,1.0015,30700.2,colfit_ortho_bot,True,v29x_substrip
+415,set_000415.json,10,12,1868022.5,79.24,1.172,18261.6,1mm+pair,True,v6.1
+416,set_000416.json,26,30,1355566.87,84.94,1.0015,20669.3,colfit_ortho_bot,True,v29x_substrip
+417,set_000417.json,19,22,1445904.24,83.93,1.0015,18158.6,colfit_ortho_bot,True,v29x_substrip
+418,set_000418.json,22,26,1600317.64,82.22,1.0015,24970.3,grouped_horiz_ortho_bot,True,v29x_substrip
+419,set_000419.json,14,17,1707521.14,81.03,1.1938,12824.4,pair+contact-blf,True,v10-opt-p4
+420,set_000420.json,10,13,2257667.9,74.91,1.269,15008.0,1mm+pair,True,v6.1
+421,set_000421.json,30,35,1304949.47,85.50,1.0015,25895.3,colfit_ortho_bot,True,v29x_substrip
+422,set_000422.json,13,16,1690025.29,81.22,1.0015,30703.2,colfit_ortho_bot,True,v29x_substrip
+423,set_000423.json,28,34,1590267.53,82.33,1.0015,35615.7,grouped_horiz_ortho_bot,True,v29x_wsl
+424,set_000424.json,28,32,1347378.76,85.03,1.0015,22778.7,colfit_ortho_bot,True,v29x_substrip
+425,set_000425.json,22,27,1696097.75,81.15,1.2469,12144.9,1mm+pair,True,v6.1
+426,set_000426.json,10,12,1954550.05,78.28,1.1362,16317.1,1mm+pair,True,v6.1
+427,set_000427.json,26,31,1658824.89,81.57,1.0015,26697.0,colfit_ortho_bot,True,v29x_substrip
+428,set_000428.json,24,29,1556753.19,82.70,1.0015,22612.5,colfit_ortho_bot,True,v29x_substrip
+429,set_000429.json,26,31,1630789.35,81.88,1.0012,18809.5,pair+contact-blf+compact4,True,v10-opt-p4
+430,set_000430.json,15,19,1920500.51,78.66,1.2617,18833.5,v8-1mm24+gls,True,v8-sparrow
+431,set_000431.json,27,32,1572389.02,82.53,1.0015,30236.0,sandwich_topoff_ortho_bot,True,v29x_substrip
+432,set_000432.json,29,35,1602494.38,82.19,1.0015,25913.9,sandwich_topoff_ortho_bot,True,v29x_substrip
+433,set_000433.json,13,15,1564703.03,82.61,1.0015,30541.1,sandwich_topoff_ortho_bot,True,v29x_substrip
+434,set_000434.json,11,12,1376845.60,84.70,1.0015,27596.6,sandwich_topoff_ortho_bot,True,v29x_substrip
+435,set_000435.json,30,36,1680611.04,81.33,1.0015,30604.1,sandwich_topoff_ortho_bot,True,v29x_substrip
+436,set_000436.json,15,17,1497126.28,83.37,1.0015,30879.4,colfit_ortho_bot,True,v29x_substrip
+437,set_000437.json,14,17,1666097.49,81.49,1.0016,34392.8,colfit_ortho_bot,True,v29x_substrip
+438,set_000438.json,12,14,1722026.89,80.87,1.0017,56117.7,grouped_horiz_ortho_bot,True,v29x_boost75
+439,set_000439.json,21,25,1531101.38,82.99,1.2482,18825.2,v8-1mm24+gls,True,v8-sparrow
+440,set_000440.json,16,18,1411097.79,84.32,1.0015,19101.3,colfit_ortho_bot,True,v29x_substrip
+441,set_000441.json,22,27,1826542.04,79.71,1.0015,30291.5,grouped_horiz_ortho_bot,True,v29x_substrip
+442,set_000442.json,36,43,1563126.34,82.63,1.0015,26702.7,sandwich_topoff_ortho_bot,True,v29x_substrip
+443,set_000443.json,14,17,1835170.08,79.61,1.0016,25165.0,grouped_topoff_ortho_wall,True,v29x_substrip
+444,set_000444.json,14,17,1969646.41,78.12,1.0015,68226.6,colfit_ortho_bot,True,v29x_boost75
+445,set_000445.json,23,28,1637740.50,81.80,1.0015,28202.1,grouped_horiz_ortho_bot,True,v29x_substrip
+446,set_000446.json,13,16,2007846.13,77.69,1.0018,30817.7,colfit_ortho_bot,True,v29x_substrip
+447,set_000447.json,30,37,1711813.10,80.98,1.1523,27433.0,pair+contact-blf,True,v10-opt-p4
+448,set_000448.json,15,19,1920885.56,78.66,1.0012,9797.5,v11-pair+contact+compact4,True,v11-lns
+449,set_000449.json,16,20,1937875.87,78.47,1.2163,15501.4,pair+contact-blf,True,v10-opt-p4
+450,set_000450.json,30,36,1575335.58,82.50,1.0015,59998.6,grouped_horiz_ortho_bot,True,v29x_boost75
+451,set_000451.json,19,22,1300413.82,85.55,1.0015,23003.7,colfit_ortho_bot,True,v29x_substrip
+452,set_000452.json,20,25,2027606.20,77.47,1.0015,23186.4,colfit_ortho_bot,True,v29x_substrip
+453,set_000453.json,18,21,1412445.66,84.31,1.0015,24988.7,colfit_ortho_bot,True,v29x_substrip
+454,set_000454.json,18,23,2152681.65,76.08,1.2602,8692.5,2mm+pair,True,v6.1
+455,set_000455.json,10,12,1751824.21,80.54,1.0015,60021.6,grouped_fine_ortho_bot,True,v29x_boost75
+456,set_000456.json,14,17,1911443.27,78.76,1.0016,31692.4,colfit_ortho_bot,True,v29x_substrip
+457,set_000457.json,18,22,1695941.93,81.16,1.2612,19262.0,pair+contact-blf,True,v10-opt-p4
+458,set_000458.json,19,22,1478607.81,83.57,1.0015,22526.8,colfit_ortho_bot,True,v29x_substrip
+459,set_000459.json,13,16,1848275.86,79.46,1.0016,29601.1,colfit_ortho_bot,True,v29x_substrip
+460,set_000460.json,18,22,1730574.31,80.77,1.5803,14992.4,lns16+gls,True,v7-sparrow
+461,set_000461.json,14,16,1502849.18,83.30,1.0016,19809.7,colfit_ortho_bot,True,v29x_substrip
+462,set_000462.json,20,24,1646544.65,81.71,1.0015,26680.3,grouped_horiz_ortho_bot,True,v29x_substrip
+463,set_000463.json,11,13,1587387.27,82.36,1.0015,25615.9,colfit_ortho_bot,True,v29x_substrip
+464,set_000464.json,20,25,1800147.04,80.0,1.2587,17102.7,1mm+pair,True,v6.1
+465,set_000465.json,34,39,1293616.27,85.63,1.0016,20890.3,colfit_ortho_bot,True,v29x_substrip
+466,set_000466.json,10,12,1857891.2,79.36,1.1452,10748.0,2mm+pair,True,v6.1
+467,set_000467.json,17,20,1659006.26,81.57,1.0015,31088.1,sandwich_topoff_ortho_bot,True,v29x_substrip
+468,set_000468.json,24,29,1587106.72,82.37,1.4151,12644.4,pair+contact-blf,True,v10-opt-p4
+469,set_000469.json,10,13,2162622.22,75.97,1.5636,10152.2,2mm+pair,True,v6.1
+470,set_000470.json,8,10,2350916.88,73.88,1.5152,9865.7,2mm+pair,True,v6.1
+471,set_000471.json,17,21,1832968.48,79.63,1.3830,12983.8,pair+contact-blf,True,v10-opt-p4
+472,set_000472.json,20,23,1441464.87,83.98,1.0015,30378.5,sandwich_topoff_ortho_bot,True,v29x_substrip
+473,set_000473.json,24,28,1544694.69,82.84,1.0015,18347.8,colfit_ortho_bot,True,v29x_substrip
+474,set_000474.json,19,22,1404660.16,84.39,1.0015,18194.7,colfit_ortho_bot,True,v29x_substrip
+475,set_000475.json,32,38,1588220.01,82.35,1.0015,30813.7,grouped_horiz_ortho_bot,True,v29x_substrip
+476,set_000476.json,10,12,1541601.66,82.87,1.0015,22258.0,colfit_ortho_bot,True,v29x_substrip
+477,set_000477.json,15,18,1805846.57,79.94,1.0016,30809.0,colfit_ortho_bot,True,v29x_substrip
+478,set_000478.json,11,13,1736702.29,80.70,1.0016,60642.5,colbest_ortho_bot,True,v29x_fine
+479,set_000479.json,29,33,1262408.30,85.97,1.0016,27824.0,grouped_horiz_ortho_bot,True,v29x_substrip
+480,set_000480.json,8,10,2057989.08,77.13,1.5456,9529.3,2mm+pair,True,v6.1
+481,set_000481.json,15,18,1575847.21,82.49,1.0015,26424.3,grouped_lock_horiz_bot,True,v29x_wsl
+482,set_000482.json,30,35,1431095.23,84.10,1.0015,22377.5,colfit_ortho_bot,True,v29x_substrip
+483,set_000483.json,22,26,1654556.03,81.62,1.0015,15665.3,colfit_ortho_bot,True,v29x_substrip
+484,set_000484.json,31,37,1533307.29,82.96,1.0015,21299.7,colfit_ortho_bot,True,v29x_substrip
+485,set_000485.json,8,10,2076175.91,76.93,1.0040,15246.6,lns16+compact,True,v7-sparrow
+486,set_000486.json,19,23,1798165.64,80.02,1.3953,15036.5,lns16+gls,True,v7-sparrow
+487,set_000487.json,13,16,1859427.88,79.34,1.0015,30692.4,colfit_ortho_bot,True,v29x_substrip
+488,set_000488.json,20,25,2047542.44,77.25,1.0015,30819.4,sandwich_topoff_ortho_bot,True,v29x_substrip
+489,set_000489.json,20,24,1647669.55,81.69,1.0015,20881.4,colfit_ortho_bot,True,v29x_substrip
+490,set_000490.json,31,36,1402524.30,84.42,1.0015,22292.7,colfit_ortho_bot,True,v29x_substrip
+491,set_000491.json,15,19,1947401.94,78.36,1.0016,30283.2,grouped_topoff_ortho_wall,True,v29x_substrip
+492,set_000492.json,14,17,1698351.13,81.13,1.2243,12840.2,pair+contact-blf,True,v10-opt-p4
+493,set_000493.json,6,7,2178796.91,75.79,1.2462,12404.9,pair+contact-blf,True,v10-opt-p4
+494,set_000494.json,17,21,1736988.79,80.70,1.0015,30337.2,colfit_ortho_bot,True,v29x_substrip
+495,set_000495.json,12,15,1999094.50,77.79,1.1935,15040.1,lns16+gls,True,v7-sparrow
+496,set_000496.json,17,20,1550645.93,82.77,1.0015,13094.8,colfit_ortho_bot,True,v29x_substrip
+497,set_000497.json,20,23,1370581.83,84.77,1.0015,23011.7,colfit_ortho_bot,True,v29x_substrip
+498,set_000498.json,13,16,1931738.08,78.54,1.0015,30761.7,sandwich_topoff_ortho_bot,True,v29x_substrip
+499,set_000499.json,6,8,2606135.37,71.04,1.5222,12068.5,2mm+pair,True,v6.1
+500,set_000500.json,10,12,2000529.09,77.77,1.0205,9700.0,sparrow-continuous,True,sparrow-sota
+501,set_000501.json,31,38,1735321.64,80.72,1.0011,5050.0,V15Fast-Sparrow,True,v15
+502,set_000502.json,22,25,1349506.60,85.01,1.0015,10540.0,colfit_ortho_bot,True,v29
+503,set_000503.json,15,17,1465023.07,83.72,1.0015,4920.0,colfit_ortho_bot,True,v29
+504,set_000504.json,24,28,1545361.64,82.83,1.0010,4890.0,V15Fast-Ruin,True,v15
+505,set_000505.json,18,21,1438804.62,84.01,1.0016,7590.0,colfit_ortho_bot,True,v29
+506,set_000506.json,29,34,1361865.74,84.87,1.0015,10090.0,colfit_ortho_bot,True,v29
+507,set_000507.json,8,10,2036950.90,77.37,1.0010,6860.0,V15Fast-Ruin,True,v15
+508,set_000508.json,13,16,1691851.40,81.20,1.0018,7190.0,colfit_cross_ortho_bot,True,v29
+509,set_000509.json,11,14,2079812.00,76.89,1.0011,1750.0,V15Fast-Ortho,True,v15
+510,set_000510.json,33,39,1553690.26,82.74,1.0015,12370.0,colfit_ortho_bot,True,v29
+511,set_000511.json,29,34,1393979.28,84.51,1.0015,10100.0,colfit_ortho_bot,True,v29
+512,set_000512.json,7,9,2253617.81,74.96,1.0010,5140.0,V15Fast-Sparrow,True,v15
+513,set_000513.json,17,22,2077174.23,76.92,1.0010,470.0,V15Fast-Ortho,True,v15
+514,set_000514.json,21,25,1730697.19,80.77,1.0010,3790.0,V15Fast-MinRect,True,v15
+515,set_000515.json,10,11,1440724.18,83.99,1.0022,5750.0,colfit_cross_ortho_bot,True,v29
+516,set_000516.json,17,20,1519189.46,83.12,1.0015,12380.0,grouped_lock_horiz_bot,True,v29
+517,set_000517.json,11,13,1694892.07,81.17,1.1445,3580.0,V15Fast-Ruin,True,v15
+518,set_000518.json,18,21,1500879.47,83.32,1.0015,7690.0,colfit_ortho_bot,True,v29
+519,set_000519.json,26,31,1598409.25,82.24,1.0015,12100.0,colfit_ortho_bot,True,v29
+520,set_000520.json,28,34,1665419.71,81.50,1.0016,11360.0,sandwich_topoff_ortho_bot,True,v29
+521,set_000521.json,12,14,1694806.97,81.17,1.0015,7760.0,colfit_ortho_bot,True,v29
+522,set_000522.json,34,42,1754079.22,80.51,1.0015,8560.0,colfit_ortho_bot,True,v29
+523,set_000523.json,13,16,1954494.57,78.28,1.0011,2770.0,V15Fast-Ruin,True,v15
+524,set_000524.json,36,42,1386311.57,84.60,1.0015,12810.0,colfit_ortho_bot,True,v29
+525,set_000525.json,12,16,2351667.99,73.87,1.0010,1890.0,V15Fast-Ortho,True,v15
+526,set_000526.json,17,20,1604261.88,82.17,1.0015,6770.0,colfit_ortho_bot,True,v29
+527,set_000527.json,22,26,1605264.56,82.16,1.0010,87730.0,V12-ExtMicroLNS(T3),True,v12
+528,set_000528.json,12,15,1933899.75,78.51,1.0010,4370.0,V15Fast-Sparrow,True,v15
+529,set_000529.json,21,26,1782884.76,80.19,1.0016,10420.0,colfit_ortho_bot,True,v29
+530,set_000530.json,27,31,1255683.50,86.05,1.0015,12290.0,sandwich_topoff_ortho_bot,True,v29
+531,set_000531.json,30,36,1630278.78,81.89,1.0015,9400.0,colfit_ortho_bot,True,v29
+532,set_000532.json,21,25,1726159.16,80.82,1.0015,9630.0,colfit_ortho_bot,True,v29
+533,set_000533.json,31,36,1322775.19,85.30,1.0016,10290.0,colfit_ortho_bot,True,v29
+534,set_000534.json,13,16,1886366.33,79.04,1.0015,5540.0,colfit_ortho_bot,True,v29
+535,set_000535.json,10,12,1647275.27,81.70,1.0010,10820.0,V15-OverflowRuin(T7),True,v15
+536,set_000536.json,5,6,2545531.48,71.72,1.0010,1580.0,V15Fast-Ortho,True,v15
+537,set_000537.json,8,9,1789934.00,80.11,1.0010,5140.0,V15Fast-Ruin,True,v15
+538,set_000538.json,7,9,2234113.08,75.18,1.0012,1280.0,V15Fast-Ortho,True,v15
+539,set_000539.json,24,28,1417159.18,84.25,1.0015,6560.0,colfit_ortho_bot,True,v29
+540,set_000540.json,12,15,1971421.52,78.10,1.0010,3460.0,V15Fast-Sparrow,True,v15
+541,set_000541.json,31,36,1317372.12,85.36,1.0017,8590.0,colfit_ortho_bot,True,v29
+542,set_000542.json,7,9,2524338.99,71.95,1.0010,1110.0,V15Fast-Ortho,True,v15
+543,set_000543.json,27,35,2111008.12,76.54,1.0015,12820.0,grouped_lock_horiz_bot,True,v29
+544,set_000544.json,11,13,1485200.86,83.50,1.0016,7370.0,sandwich_topoff_ortho_bot,True,v29
+545,set_000545.json,15,19,2084117.73,76.84,1.0010,9400.0,V15Fast-Ruin,True,v15
+546,set_000546.json,11,13,1859421.27,79.34,1.0010,15030.0,V15-OverflowRuin(T7),True,v15
+547,set_000547.json,29,34,1417619.47,84.25,1.0015,12180.0,colfit_ortho_bot,True,v29
+548,set_000548.json,10,12,1524963.70,83.06,1.0015,5920.0,colfit_ortho_bot,True,v29
+549,set_000549.json,9,11,2196283.98,75.60,1.0011,1810.0,V15Fast-Ortho,True,v15
+550,set_000550.json,10,12,1792306.48,80.09,1.0015,12350.0,colfit_cross_ortho_bot(fine),True,v29
+551,set_000551.json,22,26,1650481.56,81.66,1.0010,8030.0,V15Fast-Sparrow,True,v15
+552,set_000552.json,25,30,1682232.11,81.31,1.0012,1210.0,V15Fast-Ortho,True,v15
+553,set_000553.json,13,15,1596548.59,82.26,1.0015,9890.0,colfit_cross_ortho_bot,True,v29
+554,set_000554.json,19,23,1813759.44,79.85,1.0010,3980.0,V15Fast-Sparrow,True,v15
+555,set_000555.json,19,23,1759838.47,80.45,1.0015,12110.0,colfit_ortho_bot,True,v29
+556,set_000556.json,18,21,1618124.30,82.02,1.0016,6820.0,colfit_ortho_bot,True,v29
+557,set_000557.json,14,18,2079312.98,76.90,1.0010,1710.0,V15Fast-Ortho,True,v15
+558,set_000558.json,21,25,1678608.76,81.35,1.0010,5690.0,V15Fast-Sparrow,True,v15
+559,set_000559.json,11,13,1689045.83,81.23,1.0015,6530.0,colfit_ortho_bot,True,v29
+560,set_000560.json,11,13,1726130.41,80.82,1.0016,7640.0,sandwich_topoff_ortho_bot,True,v29
+561,set_000561.json,9,12,2281470.32,74.65,1.0010,1310.0,V15Fast-Ortho,True,v15
+562,set_000562.json,28,33,1554311.38,82.73,1.0016,7370.0,grouped_fine_ortho_bot,True,v29
+563,set_000563.json,5,6,2248949.72,75.01,1.0010,3840.0,V15Fast-MinRect,True,v15
+564,set_000564.json,29,35,1702908.97,81.08,1.0010,3270.0,V15Fast-Sparrow,True,v15
+565,set_000565.json,17,20,1639090.12,81.79,1.0015,8960.0,colfit_ortho_bot,True,v29
+566,set_000566.json,16,19,1693297.47,81.19,1.0010,9660.0,V15Fast-Sparrow,True,v15
+567,set_000567.json,29,34,1381787.76,84.65,1.0015,6850.0,colfit_ortho_bot,True,v29
+568,set_000568.json,30,37,1798966.10,80.01,1.0010,1270.0,V15Fast-Ortho,True,v15
+569,set_000569.json,9,11,1838611.61,79.57,1.0010,49040.0,V12-TailSeed+SparrowV12(T4),True,v12
+570,set_000570.json,8,10,2324509.48,74.17,1.0010,1130.0,V15Fast-Ortho,True,v15
+571,set_000571.json,26,30,1322898.54,85.30,1.0015,10100.0,colfit_ortho_bot,True,v29
+572,set_000572.json,25,30,1659545.99,81.56,1.0015,11690.0,colfit_ortho_bot,True,v29
+573,set_000573.json,35,42,1561367.01,82.65,1.0015,12170.0,colfit_ortho_bot,True,v29
+574,set_000574.json,15,18,1657201.98,81.59,1.0020,6420.0,V15Fast-Sparrow,True,v15
+575,set_000575.json,30,36,1623698.93,81.96,1.0016,9600.0,colfit_ortho_bot,True,v29
+576,set_000576.json,15,18,1800758.81,79.99,1.0015,12950.0,colfit_ortho_bot,True,v29
+577,set_000577.json,10,13,2450676.49,72.77,1.0010,1180.0,V15Fast-Ortho,True,v15
+578,set_000578.json,14,17,1805710.11,79.94,1.0016,11800.0,colfit_ortho_bot,True,v29
+579,set_000579.json,25,30,1550950.26,82.77,1.0015,12230.0,colbest_ortho_bot,True,v29
+580,set_000580.json,10,13,2085681.54,76.83,1.0010,5040.0,V15Fast-Sparrow,True,v15
+581,set_000581.json,16,19,1770960.64,80.32,1.0015,9280.0,colfit_ortho_bot,True,v29
+582,set_000582.json,13,16,2091467.56,76.76,1.0010,1250.0,V15Fast-Ortho,True,v15
+583,set_000583.json,8,10,2388602.25,73.46,1.0012,1850.0,V15Fast-Ortho,True,v15
+584,set_000584.json,28,33,1487119.81,83.48,1.0015,7860.0,colfit_ortho_bot,True,v29
+585,set_000585.json,10,13,2117902.41,76.47,1.0010,1700.0,V15Fast-Ortho,True,v15
+586,set_000586.json,16,19,1596354.31,82.26,1.0020,5970.0,colfit_ortho_bot,True,v29
+587,set_000587.json,26,31,1681119.55,81.32,1.0015,12720.0,colfit_fine_ortho_bot,True,v29
+588,set_000588.json,9,11,1872709.96,79.19,1.0010,4700.0,V15Fast-Sparrow,True,v15
+589,set_000589.json,28,34,1647803.43,81.69,1.0010,85920.0,V12-CollabSparrowV12(T1),True,v12
+590,set_000590.json,14,17,1944579.30,78.39,1.0010,5050.0,V15Fast-Ruin,True,v15
+591,set_000591.json,20,24,1607588.97,82.14,1.0015,8380.0,sandwich_lock_horiz_bot,True,v29
+592,set_000592.json,25,31,1781690.31,80.20,1.0010,2110.0,V15Fast-MinRect,True,v15
+593,set_000593.json,12,15,1855336.56,79.39,1.0010,2610.0,V15Fast-MinRect,True,v15
+594,set_000594.json,16,19,1628374.59,81.91,1.0015,15210.0,colfit_ortho_bot,True,v29
+595,set_000595.json,14,16,1494769.60,83.39,1.0015,5440.0,sandwich_topoff_ortho_bot,True,v29
+596,set_000596.json,14,18,2275839.64,74.71,1.0010,2120.0,V15Fast-Sparrow,True,v15
+597,set_000597.json,16,19,1752093.50,80.53,1.0015,8410.0,colfit_ortho_bot,True,v29
+598,set_000598.json,6,8,2388083.22,73.47,1.0010,1510.0,V15Fast-Ortho,True,v15
+599,set_000599.json,15,18,1627519.59,81.92,1.0011,2980.0,V15Fast-MinRect,True,v15
+600,set_000600.json,32,37,1237273.33,86.25,1.0015,10180.0,colfit_ortho_bot,True,v29
+601,set_000601.json,22,25,1119763.45,87.56,1.0015,12500.0,colfit_cross_ortho_bot(evo),True,v29
+602,set_000602.json,17,20,1596618.69,82.26,1.0015,9870.0,sandwich_lock_horiz_bot,True,v29
+603,set_000603.json,25,31,1792101.42,80.09,1.0010,3790.0,V15Fast-MinRect,True,v15
+604,set_000604.json,19,23,1784492.73,80.17,1.0015,6940.0,colfit_ortho_bot,True,v29
+605,set_000605.json,19,22,1530645.77,82.99,1.0016,6540.0,colfit_ortho_bot,True,v29
+606,set_000606.json,13,15,1446959.27,83.92,1.0015,4560.0,colfit_ortho_bot,True,v29
+607,set_000607.json,14,17,1856534.29,79.37,1.0018,8370.0,colfit_ortho_bot,True,v29
+608,set_000608.json,16,20,1940734.46,78.44,1.0015,6770.0,colfit_ortho_bot,True,v29
+609,set_000609.json,23,28,1628968.56,81.90,1.0015,15860.0,colfit_ortho_bot,True,v29
+610,set_000610.json,26,29,996471.94,88.93,1.0015,5480.0,sandwich_lock_horiz_bot,True,v29
+611,set_000611.json,20,24,1581754.09,82.42,1.0015,9690.0,colfit_ortho_bot,True,v29
+612,set_000612.json,9,11,2214462.53,75.39,1.0010,2610.0,V15Fast-MinRect,True,v15
+613,set_000613.json,14,18,2073401.67,76.96,1.0010,1570.0,V15Fast-Ortho,True,v15
+614,set_000614.json,21,26,1829912.65,79.67,1.0015,10750.0,colfit_ortho_bot,True,v29
+615,set_000615.json,10,12,1546929.92,82.81,1.0015,10670.0,colfit_cross_ortho_bot(evo),True,v29
+616,set_000616.json,17,21,1944070.33,78.40,1.0015,14580.0,colfit_ortho_bot,True,v29
+617,set_000617.json,31,36,1336310.02,85.15,1.0015,12110.0,sandwich_topoff_ortho_bot,True,v29
+618,set_000618.json,18,22,1878964.70,79.12,1.0015,11610.0,colfit_ortho_bot,True,v29
+619,set_000619.json,14,17,1809967.52,79.89,1.0016,7050.0,colfit_ortho_bot,True,v29
+620,set_000620.json,17,20,1427016.02,84.14,1.0010,43470.0,V12-TailSeed+SparrowV12(T4),True,v12
+621,set_000621.json,16,19,1773076.66,80.30,1.0015,6700.0,colfit_ortho_bot,True,v29
+622,set_000622.json,6,7,1999860.51,77.78,1.0011,4200.0,V15Fast-Sparrow,True,v15
+623,set_000623.json,14,17,1848757.20,79.46,1.0019,6620.0,colfit_ortho_bot,True,v29
+624,set_000624.json,29,35,1606341.47,82.15,1.0016,8270.0,grouped_horiz_ortho_bot,True,v29
+625,set_000625.json,24,28,1287265.70,85.70,1.0015,6060.0,colfit_ortho_bot,True,v29
+626,set_000626.json,30,35,1413877.00,84.29,1.0015,10220.0,sandwich_lock_horiz_bot,True,v29
+627,set_000627.json,33,38,1353849.00,84.96,1.0015,9330.0,colfit_ortho_bot,True,v29
+628,set_000628.json,10,13,2323428.20,74.18,1.0010,2790.0,V15Fast-MinRect,True,v15
+629,set_000629.json,14,17,1701858.80,81.09,1.0016,7700.0,colfit_ortho_bot,True,v29
+630,set_000630.json,16,19,1613244.56,82.08,1.0015,10630.0,colfit_ortho_bot,True,v29
+631,set_000631.json,8,10,2205345.69,75.50,1.0012,1750.0,V15Fast-Ortho,True,v15
+632,set_000632.json,37,42,1158162.88,87.13,1.0015,10190.0,sandwich_topoff_ortho_bot,True,v29
+633,set_000633.json,16,19,1558267.57,82.69,1.0015,6350.0,colfit_ortho_bot,True,v29
+634,set_000634.json,18,21,1542723.29,82.86,1.0015,4900.0,colfit_horiz_bot,True,v29
+635,set_000635.json,25,28,1184869.44,86.83,1.0016,9580.0,colfit_ortho_bot,True,v29
+636,set_000636.json,17,21,1897540.60,78.92,1.0020,3800.0,V15Fast-MinRect,True,v15
+637,set_000637.json,11,13,1667302.15,81.47,1.0015,4530.0,colfit_ortho_bot,True,v29
+638,set_000638.json,19,22,1237768.21,86.25,1.0015,7090.0,sandwich_topoff_ortho_bot,True,v29
+639,set_000639.json,16,19,1556890.51,82.70,1.0015,7150.0,colfit_ortho_bot,True,v29
+640,set_000640.json,10,12,1982838.77,77.97,1.0010,1620.0,V15Fast-Ortho,True,v15
+641,set_000641.json,13,16,1908648.28,78.79,1.0010,610.0,V15Fast-Ortho,True,v15
+642,set_000642.json,17,20,1421290.26,84.21,1.0016,15760.0,colbest_ortho_bot(evo),True,v29
+643,set_000643.json,34,41,1615698.59,82.05,1.0015,11080.0,sandwich_lock_horiz_bot,True,v29
+644,set_000644.json,35,43,1802957.77,79.97,1.0016,10470.0,sandwich_lock_horiz_bot,True,v29
+645,set_000645.json,25,30,1509337.05,83.23,1.0010,4200.0,V15Fast-Sparrow,True,v15
+646,set_000646.json,36,42,1417797.72,84.25,1.0015,18260.0,colfit_ortho_bot,True,v29
+647,set_000647.json,30,37,1797815.98,80.02,1.0015,12440.0,colfit_ortho_bot,True,v29
+648,set_000648.json,21,25,1528513.14,83.02,1.0015,7070.0,colfit_ortho_bot,True,v29
+649,set_000649.json,22,26,1506790.27,83.26,1.0015,9010.0,colfit_ortho_bot,True,v29
+650,set_000650.json,16,18,1368686.06,84.79,1.0015,7750.0,colfit_ortho_bot,True,v29
+651,set_000651.json,21,25,1525928.31,83.05,1.0010,3420.0,V15Fast-Sparrow,True,v15
+652,set_000652.json,39,44,1097297.15,87.81,1.0016,10390.0,colfit_ortho_bot,True,v29
+653,set_000653.json,9,11,1875451.20,79.16,1.0010,4280.0,V15Fast-MinRect,True,v15
+654,set_000654.json,15,17,1285906.52,85.71,1.0015,4360.0,colfit_ortho_bot,True,v29
+655,set_000655.json,18,21,1488348.42,83.46,1.0015,9680.0,colfit_ortho_bot,True,v29
+656,set_000656.json,15,18,1797526.86,80.03,1.0010,3040.0,V15Fast-MinRect,True,v15
+657,set_000657.json,13,15,1514043.93,83.18,1.0015,5420.0,colfit_ortho_bot,True,v29
+658,set_000658.json,21,26,1847093.60,79.48,1.0015,11460.0,colfit_ortho_bot,True,v29
+659,set_000659.json,5,7,2881876.96,67.98,1.0011,1120.0,V15Fast-Ortho,True,v15
+660,set_000660.json,13,15,1455722.11,83.83,1.0015,7030.0,colfit_ortho_bot,True,v29
+661,set_000661.json,11,14,2222975.83,75.30,1.0010,5030.0,V15Fast-Ruin,True,v15
+662,set_000662.json,30,35,1497269.53,83.36,1.1706,2840.0,V15Fast-MinRect,True,v15
+663,set_000663.json,19,23,1686429.72,81.26,1.0015,6130.0,grouped_topoff_ortho_wall,True,v29
+664,set_000664.json,13,16,1835337.39,79.61,1.0010,1210.0,V15Fast-Ortho,True,v15
+665,set_000665.json,20,25,1840962.86,79.54,1.0015,8230.0,colfit_ortho_bot,True,v29
+666,set_000666.json,11,14,1992025.59,77.87,1.0010,1700.0,V15Fast-Ortho,True,v15
+667,set_000667.json,34,42,1763111.05,80.41,1.0010,1100.0,V15Fast-Ortho,True,v15
+668,set_000668.json,19,23,1702848.13,81.08,1.0015,13340.0,colfit_ortho_bot,True,v29
+669,set_000669.json,8,9,1641738.97,81.76,1.0016,12780.0,colfit_cross_ortho_bot(fine),True,v29
+670,set_000670.json,12,14,1705119.56,81.05,1.0011,3470.0,V15Fast-MinRect,True,v15
+671,set_000671.json,23,29,1863983.30,79.29,1.0016,7230.0,colfit_ortho_bot,True,v29
+672,set_000672.json,23,28,1768293.22,80.35,1.0010,3760.0,V15Fast-MinRect,True,v15
+673,set_000673.json,9,11,1659494.56,81.56,1.0016,7290.0,sandwich_lock_horiz_bot(evo),True,v29
+674,set_000674.json,28,33,1383613.12,84.63,1.0015,10100.0,colfit_ortho_bot,True,v29
+675,set_000675.json,24,30,1861299.72,79.32,1.0015,10370.0,colfit_ortho_bot,True,v29
+676,set_000676.json,19,23,1659311.98,81.56,1.0018,5780.0,colfit_ortho_bot,True,v29
+677,set_000677.json,32,39,1703880.88,81.07,1.0010,4840.0,V15Fast-Sparrow,True,v15
+678,set_000678.json,36,43,1628427.71,81.91,1.0015,12250.0,colfit_ortho_bot,True,v29
+679,set_000679.json,8,10,2186788.27,75.70,1.0010,850.0,V15Fast-Ortho,True,v15
+680,set_000680.json,15,18,1633892.15,81.85,1.0010,10810.0,V15-SparrowV15(T0),True,v15
+681,set_000681.json,27,33,1657207.21,81.59,1.0015,12180.0,colfit_ortho_bot,True,v29
+682,set_000682.json,12,14,1702513.44,81.08,1.0015,4270.0,colfit_ortho_bot,True,v29
+683,set_000683.json,32,39,1684178.31,81.29,1.0015,12220.0,sandwich_lock_horiz_bot,True,v29
+684,set_000684.json,7,9,2192878.34,75.63,1.0010,3020.0,V15Fast-MinRect,True,v15
+685,set_000685.json,8,10,2035172.66,77.39,1.0010,3100.0,V15Fast-Sparrow,True,v15
+686,set_000686.json,18,21,1560916.14,82.66,1.0017,7370.0,colfit_ortho_bot,True,v29
+687,set_000687.json,21,25,1548679.22,82.79,1.0015,6650.0,sandwich_topoff_ortho_bot,True,v29
+688,set_000688.json,27,33,1746766.21,80.59,1.0010,3660.0,V15Fast-MinRect,True,v15
+689,set_000689.json,19,23,1632914.13,81.86,1.0015,10480.0,colfit_ortho_bot,True,v29
+690,set_000690.json,14,16,1399974.76,84.44,1.0016,7140.0,grouped_horiz_ortho_bot,True,v29
+691,set_000691.json,18,22,1671437.30,81.43,1.0010,640.0,V15Fast-Ortho,True,v15
+692,set_000692.json,14,16,1467938.02,83.69,1.0015,8990.0,colfit_ortho_bot(evo),True,v29
+693,set_000693.json,33,38,1367999.38,84.80,1.0015,11430.0,colfit_ortho_bot,True,v29
+694,set_000694.json,15,18,1722379.00,80.86,1.0016,8120.0,colfit_ortho_bot,True,v29
+695,set_000695.json,13,16,1915402.28,78.72,1.0011,2090.0,V15Fast-Sparrow,True,v15
+696,set_000696.json,24,29,1707673.69,81.03,1.0015,12510.0,colfit_ortho_bot,True,v29
+697,set_000697.json,11,13,1453941.31,83.85,1.0015,6870.0,grouped_topoff_ortho_wall,True,v29
+698,set_000698.json,16,20,1818214.61,79.80,1.0010,840.0,V15Fast-Ortho,True,v15
+699,set_000699.json,16,19,1697546.92,81.14,1.0010,6860.0,V15-SparrowV15(T1),True,v15
+700,set_000700.json,28,34,1795421.17,80.05,1.0010,24920.0,V15-SparrowV15(T3),True,v15
+701,set_000701.json,17,20,1693425.26,81.18,1.0015,8560.0,colfit_ortho_bot,True,v29
+702,set_000702.json,18,22,1727712.35,80.80,1.0015,12220.0,grouped_topoff_ortho_wall,True,v29
+703,set_000703.json,18,22,1720359.86,80.88,1.0010,1290.0,V15Fast-Ortho,True,v15
+704,set_000704.json,28,34,1776878.08,80.26,1.0010,6090.0,V15-SparrowV15(T3),True,v15
+705,set_000705.json,21,25,1608479.42,82.13,1.0015,9900.0,colfit_ortho_bot,True,v29
+706,set_000706.json,10,12,1778132.95,80.24,1.0015,6360.0,colfit_ortho_bot,True,v29
+707,set_000707.json,34,40,1394827.16,84.50,1.0011,2750.0,V15Fast-MinRect,True,v15
+708,set_000708.json,10,12,1756156.30,80.49,1.0015,6750.0,colfit_ortho_bot,True,v29
+709,set_000709.json,27,33,1643997.76,81.73,1.0010,12850.0,V15-SparrowV15(T0),True,v15
+710,set_000710.json,24,29,1600038.54,82.22,1.0016,10490.0,colfit_ortho_bot,True,v29
+711,set_000711.json,27,33,1708787.24,81.01,1.0010,3630.0,V15Fast-MinRect,True,v15
+712,set_000712.json,17,20,1639817.15,81.78,1.0010,3440.0,V15-NfpDynOrtho,True,v15
+713,set_000713.json,18,23,1968033.97,78.13,1.0010,15010.0,V15-OverflowRuin(T7),True,v15
+714,set_000714.json,21,25,1551968.46,82.76,1.0016,8440.0,colfit_ortho_bot,True,v29
+715,set_000715.json,14,17,1697444.20,81.14,1.0016,3730.0,V15Fast-MinRect,True,v15
+716,set_000716.json,29,35,1615651.18,82.05,1.0016,12040.0,colfit_ortho_bot,True,v29
+717,set_000717.json,24,29,1796809.47,80.04,1.0010,800.0,V15Fast-Ortho,True,v15
+718,set_000718.json,12,15,2083845.94,76.85,1.0010,1680.0,V15Fast-Ortho,True,v15
+719,set_000719.json,27,32,1565273.29,82.61,1.0010,87480.0,V12-CollabSparrowV12(T1),True,v12
+720,set_000720.json,9,11,2113087.39,76.52,1.0010,1750.0,V15Fast-Ortho,True,v15
+721,set_000721.json,25,30,1536175.34,82.93,1.0016,8580.0,colfit_ortho_bot,True,v29
+722,set_000722.json,22,26,1578439.44,82.46,1.0015,12310.0,colfit_ortho_bot,True,v29
+723,set_000723.json,12,15,1812006.96,79.87,1.0016,9480.0,colbest_ortho_bot,True,v29
+724,set_000724.json,12,14,1658560.90,81.57,1.0016,6620.0,sandwich_lock_horiz_bot,True,v29
+725,set_000725.json,32,39,1718784.38,80.90,1.0011,740.0,V15Fast-Ortho,True,v15
+726,set_000726.json,18,23,1958138.59,78.24,1.0011,4700.0,V15Fast-Sparrow,True,v15
+727,set_000727.json,15,18,1604871.00,82.17,1.0010,25040.0,V15-SparrowV15,True,v15
+728,set_000728.json,14,17,1767083.39,80.37,1.0010,5550.0,V15-SparrowV15(T4),True,v15
+729,set_000729.json,25,30,1715863.22,80.93,1.0010,3800.0,V15Fast-MinRect,True,v15
+730,set_000730.json,28,34,1775204.60,80.28,1.0015,10520.0,colfit_ortho_bot,True,v29
+731,set_000731.json,13,16,1740152.99,80.66,1.0018,4920.0,colfit_cross_ortho_bot,True,v29
+732,set_000732.json,20,23,1497182.39,83.36,1.0015,7150.0,sandwich_topoff_ortho_bot,True,v29
+733,set_000733.json,14,17,1632150.09,81.86,1.0010,9300.0,V15-OverflowRuin(T7),True,v15
+734,set_000734.json,16,19,1762607.81,80.42,1.0015,12690.0,colfit_ortho_bot,True,v29
+735,set_000735.json,16,18,1378253.34,84.69,1.0016,8110.0,colfit_ortho_bot,True,v29
+736,set_000736.json,25,30,1601125.73,82.21,1.0015,8370.0,colfit_ortho_bot,True,v29
+737,set_000737.json,21,26,1763306.98,80.41,1.0015,8120.0,colfit_ortho_bot,True,v29
+738,set_000738.json,19,23,1582745.43,82.41,1.0016,8040.0,colfit_ortho_bot,True,v29
+739,set_000739.json,12,14,1507099.99,83.25,1.0016,5190.0,sandwich_topoff_ortho_bot,True,v29
+740,set_000740.json,27,31,1396191.64,84.49,1.0015,8820.0,colfit_ortho_bot,True,v29
+741,set_000741.json,12,15,2010298.78,77.66,1.0010,900.0,V15Fast-Ortho,True,v15
+742,set_000742.json,7,8,1989420.19,77.90,1.0010,2910.0,V15Fast-MinRect,True,v15
+743,set_000743.json,25,30,1599058.14,82.23,1.0015,4400.0,colbest_ortho_bot,True,v29
+744,set_000744.json,11,13,1750085.10,80.55,1.0016,7750.0,colfit_ortho_bot,True,v29
+745,set_000745.json,22,25,1181076.82,86.88,1.0015,7160.0,grouped_topoff_ortho_wall,True,v29
+746,set_000746.json,29,36,1875184.56,79.16,1.0015,5950.0,colfit_ortho_bot,True,v29
+747,set_000747.json,13,16,1722753.80,80.86,1.0010,5350.0,V15Fast-Sparrow,True,v15
+748,set_000748.json,17,20,1671122.70,81.43,1.0015,9200.0,colfit_ortho_bot,True,v29
+749,set_000749.json,37,42,1201066.10,86.65,1.0015,10320.0,colfit_ortho_bot,True,v29
+750,set_000750.json,9,11,1643843.38,81.74,1.0015,5540.0,sandwich_topoff_ortho_bot,True,v29
+751,set_000751.json,9,11,1972063.99,78.09,1.0015,12180.0,sandwich_lock_horiz_bot,True,v28_strip
+752,set_000752.json,35,40,1220824.54,86.44,1.0015,45230.0,grouped_lock_horiz_bot(evo),True,v32_boost
+753,set_000753.json,23,27,1453363.06,83.85,1.0015,8410.0,colfit_cross_ortho_bot,True,v28_strip
+754,set_000754.json,8,9,1531202.16,82.99,1.0016,45100.0,SPARROW_SEP,True,v35_controt
+755,set_000755.json,33,38,1334203.19,85.18,1.0015,10550.0,grouped_topoff_ortho_wall,True,v28_strip
+756,set_000756.json,15,17,1471273.82,83.65,1.0015,6620.0,colfit_cross_ortho_bot,True,v28_strip
+757,set_000757.json,17,21,1952461.37,78.31,1.0015,7040.0,colfit_ortho_bot,True,v28_strip
+758,set_000758.json,12,15,1867416.84,79.25,1.0015,8420.0,sandwich_topoff_ortho_bot,True,v28_strip
+759,set_000759.json,7,9,2264543.56,74.84,1.0017,5570.0,colfit_ortho_bot,True,v28_strip
+760,set_000760.json,25,32,2142559.75,76.19,1.0016,11600.0,substrip_v29,True,v29_substrip
+761,set_000761.json,18,21,1346266.49,85.04,1.0016,26450.0,colfit_fine_ortho_bot(evo),True,v32_boost
+762,set_000762.json,16,19,1799260.78,80.01,1.0015,13760.0,grouped_lock_horiz_bot(evo),True,v28_strip
+763,set_000763.json,23,27,1398469.28,84.46,1.0015,12120.0,sandwich_topoff_ortho_bot,True,v29_110s
+764,set_000764.json,25,29,1322826.53,85.30,1.0015,8470.0,colfit_ortho_bot,True,v29_110s
+765,set_000765.json,28,32,1304790.79,85.50,1.0015,8220.0,colfit_ortho_bot,True,v28_strip
+766,set_000766.json,14,17,1835130.15,79.61,1.0015,13470.0,grouped_horiz_ortho_bot(evo),True,v26_turbo
+767,set_000767.json,35,40,1219081.03,86.45,1.0015,6520.0,grouped_lock_horiz_bot(evo),True,v28_strip
+768,set_000768.json,15,19,1997381.45,77.81,1.0016,7820.0,colfit_ortho_bot,True,v28_strip
+769,set_000769.json,22,26,1444737.74,83.95,1.0015,6710.0,colfit_ortho_bot,True,v28_strip
+770,set_000770.json,19,23,1801765.46,79.98,1.0015,7040.0,colfit_ortho_bot,True,v28_strip
+771,set_000771.json,17,20,1364356.08,84.84,1.0015,4910.0,colfit_ortho_bot,True,v28_strip
+772,set_000772.json,27,32,1512198.93,83.20,1.0015,12580.0,colbest_ortho_bot,True,v28_strip
+773,set_000773.json,14,17,1645246.44,81.72,1.0015,6300.0,colfit_horiz_bot,True,v28_strip
+774,set_000774.json,24,28,1409234.28,84.34,1.0015,8290.0,colfit_cross_ortho_bot,True,v28_strip
+775,set_000775.json,17,21,1814998.83,79.83,1.0016,8700.0,colfit_ortho_bot,True,v28_strip
+776,set_000776.json,13,15,1611876.36,82.09,1.0015,4850.0,colfit_ortho_bot,True,v28_strip
+777,set_000777.json,10,13,2096502.52,76.71,1.0015,6400.0,colfit_ortho_bot,True,v28_strip
+778,set_000778.json,13,16,1792897.69,80.08,1.0015,11320.0,grouped_horiz_ortho_bot,True,v28_strip
+779,set_000779.json,12,14,1611701.26,82.09,1.0015,6890.0,colfit_ortho_bot,True,v28_strip
+780,set_000780.json,14,17,1868861.10,79.23,1.0015,10840.0,colfit_ortho_bot,True,v28_strip
+781,set_000781.json,26,30,1339518.45,85.12,1.0015,12000.0,colfit_ortho_bot,True,v28_strip
+782,set_000782.json,31,35,1159686.28,87.11,1.0015,6900.0,colfit_horiz_bot(evo),True,v28_strip
+783,set_000783.json,24,30,1895295.02,78.94,1.0015,13710.0,colfit_ortho_bot,True,v28_strip
+784,set_000784.json,12,14,1601435.14,82.21,1.0016,25000.0,skyline_pair_cross_bot,True,v32_boost
+785,set_000785.json,12,14,1712792.76,80.97,1.0015,5170.0,colfit_ortho_bot,True,v28_strip
+786,set_000786.json,26,30,1426079.00,84.15,1.0016,9310.0,sandwich_lock_horiz_bot,True,v28_strip
+787,set_000787.json,17,20,1585812.75,82.38,1.0015,9650.0,colfit_ortho_bot,True,v28_strip
+788,set_000788.json,14,17,1924049.81,78.62,1.0015,7140.0,colfit_ortho_bot,True,v28_strip
+789,set_000789.json,24,28,1453294.94,83.85,1.0015,8480.0,colfit_ortho_bot,True,v28_strip
+790,set_000790.json,15,17,1377872.31,84.69,1.0015,6940.0,colfit_horiz_bot,True,v29_110s
+791,set_000791.json,7,8,1737093.50,80.70,1.0015,7740.0,colfit_ortho_bot,True,v28_strip
+792,set_000792.json,31,35,1092795.01,87.86,1.0015,12570.0,colfit_ortho_bot,True,v28_strip
+793,set_000793.json,9,11,1986388.88,77.93,1.0015,5880.0,colfit_ortho_bot,True,v28_strip
+794,set_000794.json,14,17,1615206.78,82.05,1.0015,6240.0,colfit_ortho_bot,True,v28_strip
+795,set_000795.json,12,15,1972480.04,78.08,1.0015,7720.0,colfit_ortho_bot,True,v28_strip
+796,set_000796.json,11,13,1612073.63,82.09,1.0015,8360.0,colfit_ortho_bot,True,v28_strip
+797,set_000797.json,33,38,1382414.17,84.64,1.0015,9870.0,colfit_ortho_bot,True,v28_strip
+798,set_000798.json,10,13,2182749.53,75.75,1.0016,10570.0,colfit_ortho_bot,True,v28_strip
+799,set_000799.json,35,40,1273255.59,85.85,1.0015,14060.0,colfit_ortho_bot,True,v29_110s
+800,set_000800.json,14,17,1833550.90,79.63,1.0015,7050.0,colfit_ortho_bot,True,v28_strip
+801,set_000801.json,35,39,1033906.27,88.51,1.0015,6700.0,grouped_lock_horiz_bot(evo),True,v29_110s
+802,set_000802.json,18,20,1254073.40,86.07,1.0015,6830.0,colfit_ortho_bot,True,v28_strip
+803,set_000803.json,20,23,1471002.70,83.66,1.0016,7390.0,colfit_ortho_bot,True,v28_strip
+804,set_000804.json,26,32,1826206.45,79.71,1.0015,11580.0,sandwich_topoff_ortho_bot,True,v28_strip
+805,set_000805.json,26,31,1568197.04,82.58,1.0015,8250.0,colfit_ortho_bot,True,v28_strip
+806,set_000806.json,7,9,2244655.98,75.06,1.0015,6060.0,colfit_ortho_bot,True,v28_strip
+807,set_000807.json,8,9,1566845.45,82.59,1.0015,16530.0,grouped_topoff_ortho_wall(evo),True,v29_110s
+808,set_000808.json,25,29,1418875.36,84.23,1.0015,29560.0,grouped_topoff_ortho_wall(fine1.5),True,v28_strip
+809,set_000809.json,14,17,1925987.20,78.60,1.0015,12650.0,colfit_ortho_bot,True,v28_strip
+810,set_000810.json,23,27,1601383.33,82.21,1.0015,28420.0,grouped_fine_ortho_bot(evo),True,v28_strip
+811,set_000811.json,13,16,1870794.75,79.21,1.0015,14280.0,colfit_cross_ortho_bot(evo),True,v28_strip
+812,set_000812.json,14,17,1671419.90,81.43,1.0015,10140.0,colfit_ortho_bot,True,v28_strip
+813,set_000813.json,10,12,1817277.40,79.81,1.0015,6370.0,colfit_ortho_bot,True,v28_strip
+814,set_000814.json,8,10,1907944.42,78.80,1.0015,7510.0,sandwich_lock_horiz_bot,True,v28_strip
+815,set_000815.json,22,25,1287108.19,85.70,1.0017,110060.0,SPARROW_SEP,True,v29_110s
+816,set_000816.json,10,12,1548179.16,82.80,1.0024,10600.0,grouped_topoff_ortho_wall,True,v28_strip
+817,set_000817.json,21,24,1171225.72,86.99,1.0016,7340.0,colfit_vert_ortho_wall,True,v32_boost
+818,set_000818.json,12,14,1652769.82,81.64,1.0015,20210.0,colfit_fine_ortho_bot(evo),True,v28_strip
+819,set_000819.json,15,18,1693791.82,81.18,1.0016,6230.0,colfit_ortho_bot,True,v28_strip
+820,set_000820.json,23,26,1316699.29,85.37,1.0015,8890.0,colfit_ortho_bot,True,v28_strip
+821,set_000821.json,16,19,1530548.31,82.99,1.0015,4110.0,grouped_horiz_ortho_bot,True,v28_strip
+822,set_000822.json,8,10,1920021.65,78.67,1.0015,6140.0,colfit_ortho_bot,True,v28_strip
+823,set_000823.json,34,40,1477055.31,83.59,1.0015,15730.0,colbest_ortho_bot(fine1.5),True,v28_strip
+824,set_000824.json,37,42,1247411.09,86.14,1.0016,29600.0,colfit_fine_ortho_bot(evo),True,v32_boost
+825,set_000825.json,12,14,1765351.25,80.38,1.0016,9100.0,colfit_ortho_bot,True,v28_strip
+826,set_000826.json,33,38,1340013.47,85.11,1.0017,8810.0,colbest_ortho_bot,True,v28_strip
+827,set_000827.json,24,28,1292924.03,85.63,1.0015,12350.0,grouped_topoff_ortho_wall,True,v28_strip
+828,set_000828.json,11,13,1887127.83,79.03,1.0016,3680.0,colfit_ortho_bot,True,v28_strip
+829,set_000829.json,35,42,1655311.59,81.61,1.0017,16380.0,colbest_ortho_bot(evo),True,v28_strip
+830,set_000830.json,11,13,1886212.07,79.04,1.0018,4710.0,colfit_ortho_bot,True,v28_strip
+831,set_000831.json,21,25,1575756.51,82.49,1.0019,10130.0,grouped_horiz_ortho_bot(evo),True,v29_110s
+832,set_000832.json,26,30,1268810.87,85.90,1.0015,25210.0,colbest_ortho_bot(evo),True,v29_110s
+833,set_000833.json,9,11,1689168.98,81.23,1.0015,7570.0,colfit_ortho_bot,True,v28_strip
+834,set_000834.json,21,24,1433804.13,84.07,1.0016,8330.0,colfit_ortho_bot,True,v28_strip
+835,set_000835.json,12,15,1907045.91,78.81,1.0015,7870.0,colfit_cross_ortho_bot,True,v28_strip
+836,set_000836.json,31,37,1596536.77,82.26,1.0015,6650.0,sandwich_lock_horiz_bot,True,v28_strip
+837,set_000837.json,18,21,1495531.42,83.38,1.0016,4260.0,colfit_ortho_bot,True,v28_strip
+838,set_000838.json,18,22,1655983.75,81.60,1.0017,25000.0,SPARROW_SEP,True,v32_boost
+839,set_000839.json,20,23,1375923.86,84.71,1.0015,7010.0,sandwich_topoff_ortho_bot,True,v28_strip
+840,set_000840.json,26,30,1384512.50,84.62,1.0015,21940.0,colfit_fine_ortho_bot(evo),True,v29_110s
+841,set_000841.json,35,40,1213246.29,86.52,1.0016,10110.0,grouped_fine_ortho_bot,True,v29_110s
+842,set_000842.json,11,13,1509791.32,83.22,1.0017,18380.0,colfit_cross_ortho_bot(fine1.5),True,v28_strip
+843,set_000843.json,36,41,1269955.37,85.89,1.0020,22570.0,colfit_ortho_bot(evo),True,v29_110s
+844,set_000844.json,29,35,1588811.41,82.35,1.0015,7280.0,grouped_fine_ortho_bot,True,v28_strip
+845,set_000845.json,21,25,1488568.76,83.46,1.0015,9950.0,grouped_lock_horiz_bot,True,v28_strip
+846,set_000846.json,35,40,1267956.39,85.91,1.0015,11500.0,skyline_pair_cross_bot,True,v29_110s
+847,set_000847.json,19,23,1653633.50,81.63,1.0015,6610.0,colbest_ortho_bot,True,v28_strip
+848,set_000848.json,12,15,1968276.81,78.13,1.0015,6140.0,colfit_ortho_bot,True,v28_strip
+849,set_000849.json,16,18,1089464.81,87.89,1.0015,17070.0,sandwich_topoff_ortho_bot,True,v32_boost
+850,set_000850.json,14,16,1499806.58,83.34,1.0016,5430.0,colfit_ortho_bot,True,v28_strip
+851,set_000851.json,16,19,1781834.74,80.20,1.0015,5570.0,colfit_ortho_bot,True,v28_strip
+852,set_000852.json,27,32,1538377.56,82.91,1.0015,10960.0,grouped_lock_horiz_bot,True,v28_strip
+853,set_000853.json,34,41,1633958.92,81.84,1.0015,10480.0,skyline_pair_cross_bot,True,v28_strip
+854,set_000854.json,7,8,1947111.69,78.37,1.0015,6720.0,substrip_v29,True,v29_substrip
+855,set_000855.json,10,12,1699860.73,81.11,1.0015,8450.0,colbest_ortho_bot,True,v28_strip
+856,set_000856.json,25,31,1751462.69,80.54,1.0015,22720.0,colfit_ortho_bot,True,v28_strip
+857,set_000857.json,29,34,1346490.42,85.04,1.0015,15130.0,grouped_lock_horiz_bot,True,v29_110s
+858,set_000858.json,30,37,1706745.85,81.04,1.0015,40340.0,colfit_ortho_bot,True,v28_strip
+859,set_000859.json,15,18,1576214.38,82.49,1.0015,25000.0,sandwich_lock_horiz_bot,True,v32_boost
+860,set_000860.json,11,14,1990460.52,77.88,1.0015,10030.0,colfit_ortho_bot,True,v28_strip
+861,set_000861.json,20,25,1944058.71,78.40,1.0019,4960.0,sandwich_lock_horiz_bot,True,v28_strip
+862,set_000862.json,14,17,1974196.73,78.06,1.0015,30450.0,colfit_ortho_bot,True,v28_strip
+863,set_000863.json,16,19,1512327.23,83.20,1.0015,9190.0,sandwich_topoff_ortho_bot,True,v28_strip
+864,set_000864.json,8,10,2220794.02,75.32,1.0015,7150.0,colfit_ortho_bot,True,v28_strip
+865,set_000865.json,16,19,1594245.02,82.29,1.0015,9390.0,colfit_ortho_bot,True,v28_strip
+866,set_000866.json,24,28,1396907.65,84.48,1.0015,15080.0,sandwich_topoff_ortho_bot,True,v32_boost
+867,set_000867.json,24,29,1582033.92,82.42,1.0015,7140.0,colfit_ortho_bot,True,v28_strip
+868,set_000868.json,7,8,1873418.48,79.18,1.0016,8700.0,colfit_ortho_bot,True,v28_strip
+869,set_000869.json,26,29,1145654.65,87.27,1.0015,10760.0,colfit_ortho_bot,True,v32_boost
+870,set_000870.json,33,39,1400921.81,84.43,1.0015,10990.0,colfit_ortho_bot,True,v28_strip
+871,set_000871.json,35,40,1273723.25,85.85,1.0015,9470.0,colfit_cross_ortho_bot(fine1.5),True,v28_strip
+872,set_000872.json,27,31,1311584.54,85.43,1.0015,32670.0,colfit_vert_ortho_wall(evo),True,v32_boost
+873,set_000873.json,8,10,2003192.94,77.74,1.0015,7940.0,colfit_ortho_bot,True,v28_strip
+874,set_000874.json,28,32,1225743.49,86.38,1.0015,29820.0,grouped_topoff_ortho_wall,True,v32_boost
+875,set_000875.json,16,19,1626484.62,81.93,1.0015,7120.0,grouped_horiz_ortho_bot,True,v28_strip
+876,set_000876.json,13,15,1641820.55,81.76,1.0015,6140.0,colfit_ortho_bot,True,v28_strip
+877,set_000877.json,27,31,1363890.62,84.85,1.0016,7220.0,colfit_ortho_bot,True,v28_strip
+878,set_000878.json,16,19,1643675.98,81.74,1.0017,28900.0,SPARROW_SEP,True,v35_controt
+879,set_000879.json,19,23,1616748.83,82.04,1.0015,7380.0,colfit_ortho_bot,True,v28_strip
+880,set_000880.json,26,31,1641727.74,81.76,1.0015,10620.0,colbest_ortho_bot,True,v28_strip
+881,set_000881.json,35,41,1475259.28,83.61,1.0015,12430.0,sandwich_topoff_ortho_bot(evo),True,v29_110s
+882,set_000882.json,21,24,1129248.80,87.45,1.0015,29700.0,grouped_topoff_ortho_wall(fine),True,v32_boost
+883,set_000883.json,12,14,1555214.15,82.72,1.0015,4500.0,colfit_ortho_bot,True,v28_strip
+884,set_000884.json,36,41,1280605.75,85.77,1.0016,31080.0,grouped_topoff_ortho_wall(evo),True,v28_strip
+885,set_000885.json,19,24,1937490.82,78.47,1.0016,12530.0,grouped_lock_horiz_bot,True,v28_strip
+886,set_000886.json,13,15,1474662.92,83.61,1.0015,7040.0,grouped_topoff_ortho_wall,True,v28_strip
+887,set_000887.json,10,12,1801139.88,79.99,1.0015,6250.0,grouped_lock_horiz_bot,True,v28_strip
+888,set_000888.json,12,15,1945529.31,78.38,1.0015,12840.0,colfit_ortho_bot,True,v28_strip
+889,set_000889.json,16,19,1584565.94,82.39,1.0015,6100.0,sandwich_topoff_ortho_bot,True,v28_strip
+890,set_000890.json,20,25,1828549.42,79.68,1.0016,8090.0,colbest_ortho_bot(evo),True,v28_strip
+891,set_000891.json,15,18,1553365.59,82.74,1.0016,7720.0,colfit_ortho_bot,True,v28_strip
+892,set_000892.json,20,23,1489311.02,83.45,1.0015,8900.0,colfit_ortho_bot,True,v32_boost
+893,set_000893.json,11,13,1496827.97,83.37,1.0015,4580.0,colfit_ortho_bot,True,v28_strip
+894,set_000894.json,12,14,1636019.61,81.82,1.0015,5460.0,colfit_ortho_bot,True,v28_strip
+895,set_000895.json,38,42,1001039.41,88.88,1.0015,11500.0,colbest_ortho_bot,True,v28_strip
+896,set_000896.json,25,30,1676663.69,81.37,1.0015,25000.0,skyline_pair_cross_bot,True,v32_boost
+897,set_000897.json,26,31,1667957.85,81.47,1.0018,6600.0,colfit_fine_ortho_bot(evo),True,v29_110s
+898,set_000898.json,12,14,1633336.05,81.85,1.0015,6420.0,colfit_ortho_bot,True,v28_strip
+899,set_000899.json,14,18,2040739.18,77.33,1.0015,8950.0,colfit_ortho_bot,True,v28_strip
+900,set_000900.json,17,20,1525574.97,83.05,1.0015,15870.0,grouped_horiz_ortho_bot,True,v28_strip
+901,set_000901.json,12,14,1344829.13,85.06,1.0015,5450.0,substrip_v29,True,v29_substrip
+902,set_000902.json,15,19,1909380.96,78.78,1.0016,25000.0,colbest_lowfill_ortho_bot(fine),True,v32_boost
+903,set_000903.json,11,14,2262499.12,74.86,1.0015,6030.0,colfit_ortho_bot,True,v28_strip
+904,set_000904.json,17,20,1527972.12,83.02,1.0015,7290.0,grouped_horiz_ortho_bot(evo),True,v28_strip
+905,set_000905.json,15,18,1541572.06,82.87,1.0016,6310.0,colfit_horiz_bot,True,v28_strip
+906,set_000906.json,18,22,1732402.65,80.75,1.0017,7660.0,colfit_ortho_bot,True,v28_strip
+907,set_000907.json,11,14,2130667.87,76.33,1.0015,5780.0,colfit_ortho_bot,True,v28_strip
+908,set_000908.json,37,43,1316806.26,85.37,1.0015,18220.0,grouped_topoff_ortho_wall(fine1.5),True,v28_strip
+909,set_000909.json,19,23,1655564.38,81.60,1.0015,10040.0,colfit_ortho_bot,True,v28_strip
+910,set_000910.json,21,25,1577980.18,82.47,1.0015,20440.0,colfit_ortho_bot(fine1.5),True,v28_strip
+911,set_000911.json,25,30,1655605.66,81.60,1.0015,9440.0,sandwich_lock_horiz_bot,True,v28_strip
+912,set_000912.json,11,13,1637379.16,81.81,1.0015,7240.0,colfit_horiz_bot,True,v28_strip
+913,set_000913.json,36,41,1212262.84,86.53,1.0015,16720.0,grouped_horiz_ortho_bot(fine1.5),True,v28_strip
+914,set_000914.json,9,11,2085913.49,76.82,1.0015,4910.0,colfit_ortho_bot,True,v28_strip
+915,set_000915.json,9,11,1648197.54,81.69,1.0015,7910.0,colfit_ortho_bot,True,v28_strip
+916,set_000916.json,27,32,1604407.71,82.17,1.0015,10120.0,colbest_ortho_bot,True,v28_strip
+917,set_000917.json,32,37,1253679.79,86.07,1.0015,13420.0,colfit_ortho_bot,True,v28_strip
+918,set_000918.json,14,16,1302294.84,85.53,1.0015,10920.0,colbest_ortho_bot(evo),True,v32_boost
+919,set_000919.json,12,14,1699583.63,81.12,1.0015,5540.0,colfit_ortho_bot,True,v28_strip
+920,set_000920.json,15,18,1837269.98,79.59,1.0015,4800.0,colfit_ortho_bot,True,v28_strip
+921,set_000921.json,11,13,1599262.05,82.23,1.0016,7910.0,grouped_topoff_ortho_wall,True,v28_strip
+922,set_000922.json,29,34,1423832.83,84.18,1.0015,9350.0,grouped_fine_ortho_bot,True,v28_strip
+923,set_000923.json,34,39,1293422.22,85.63,1.0015,23300.0,grouped_topoff_ortho_wall(evo),True,v28_strip
+924,set_000924.json,23,28,1855565.70,79.38,1.0015,11900.0,grouped_lock_horiz_bot,True,v28_strip
+925,set_000925.json,18,20,1153849.86,87.18,1.0016,6200.0,sandwich_lock_horiz_bot,True,v29_110s
+926,set_000926.json,34,39,1167887.03,87.02,1.0015,8230.0,colfit_ortho_bot,True,v28_strip
+927,set_000927.json,13,16,1939252.96,78.45,1.0015,4510.0,colfit_ortho_bot,True,v28_strip
+928,set_000928.json,12,14,1636876.95,81.81,1.0015,25000.0,colfit_cross_ortho_bot,True,v32_boost
+929,set_000929.json,8,10,1906566.52,78.82,1.0016,7540.0,colfit_ortho_bot,True,v28_strip
+930,set_000930.json,27,32,1512362.74,83.20,1.0015,11710.0,sandwich_lock_horiz_bot,True,v28_strip
+931,set_000931.json,24,27,1112331.63,87.64,1.0015,19850.0,skyline_pair_cross_bot,True,v32_boost
+932,set_000932.json,18,21,1580752.44,82.44,1.0015,7740.0,colfit_ortho_bot,True,v28_strip
+933,set_000933.json,10,12,1713142.45,80.97,1.0015,4660.0,colfit_ortho_bot,True,v28_strip
+934,set_000934.json,15,18,1583728.37,82.40,1.0015,7290.0,colfit_ortho_bot,True,v28_strip
+935,set_000935.json,12,14,1437734.98,84.03,1.0019,11860.0,grouped_horiz_ortho_bot,True,v32_boost
+936,set_000936.json,10,12,2044126.19,77.29,1.0015,8790.0,colfit_ortho_bot,True,v28_strip
+937,set_000937.json,20,23,1269541.13,85.89,1.0015,10810.0,colbest_ortho_bot,True,v29_110s
+938,set_000938.json,12,14,1780095.02,80.22,1.0015,9120.0,colbest_ortho_bot(evo),True,v28_strip
+939,set_000939.json,34,40,1476617.84,83.59,1.0015,45440.0,colfit_freeang_bot,True,v32_boost
+940,set_000940.json,22,26,1502635.34,83.30,1.0015,9980.0,sandwich_lock_horiz_bot,True,v28_strip
+941,set_000941.json,18,21,1588540.72,82.35,1.0015,5620.0,sandwich_topoff_ortho_bot,True,v28_strip
+942,set_000942.json,21,24,1384409.39,84.62,1.0015,8330.0,colfit_ortho_bot,True,v28_strip
+943,set_000943.json,17,20,1433550.49,84.07,1.0015,8500.0,colfit_totarea_ortho_bot,True,v32_boost
+944,set_000944.json,21,25,1653724.32,81.63,1.0015,14530.0,substrip_v29,True,v29_substrip
+945,set_000945.json,35,40,1193629.60,86.74,1.0015,18800.0,grouped_topoff_ortho_wall(fine),True,v32_boost
+946,set_000946.json,11,13,1822864.99,79.75,1.0015,9420.0,colfit_ortho_bot,True,v28_strip
+947,set_000947.json,16,19,1508715.29,83.24,1.0015,8260.0,grouped_topoff_ortho_wall,True,v28_strip
+948,set_000948.json,6,7,1926623.83,78.59,1.0016,12860.0,substrip_v29,True,v29_substrip
+949,set_000949.json,16,19,1691994.33,81.20,1.0015,7590.0,grouped_horiz_ortho_bot(evo),True,v28_strip
+950,set_000950.json,24,28,1489834.09,83.45,1.0015,10900.0,colfit_ortho_bot,True,v28_strip
+951,set_000951.json,7,9,2052465.42,77.19,1.0015,6510.0,colfit_ortho_bot,True,v28_strip
+952,set_000952.json,17,19,1059599.06,88.23,1.0015,17390.0,colfit_cross_ortho_bot(evo),True,v29_110s
+953,set_000953.json,9,11,2131027.26,76.32,1.0016,7410.0,colfit_ortho_bot,True,v28_strip
+954,set_000954.json,12,15,1876491.52,79.15,1.0015,5380.0,colfit_ortho_bot,True,v28_strip
+955,set_000955.json,19,22,1473152.34,83.63,1.0015,16210.0,skyline_pair_cross_bot,True,v32_boost
+956,set_000956.json,22,26,1494585.20,83.39,1.0016,16120.0,colfit_cross_ortho_bot(fine)(evo),True,v29_110s
+957,set_000957.json,29,33,1094068.55,87.84,1.0015,9470.0,sandwich_lock_horiz_bot,True,v28_strip
+958,set_000958.json,10,12,1722699.94,80.86,1.0015,25000.0,colfit_ortho_bot(fine),True,v32_boost
+959,set_000959.json,22,27,1794093.92,80.07,1.0015,6840.0,colfit_ortho_bot,True,v28_strip
+960,set_000960.json,11,13,1879483.46,79.12,1.0016,5630.0,colfit_ortho_bot,True,v28_strip
+961,set_000961.json,18,21,1473088.45,83.63,1.0016,5720.0,colbest_ortho_bot,True,v28_strip
+962,set_000962.json,16,19,1652861.39,81.63,1.0015,6330.0,colfit_ortho_bot,True,v28_strip
+963,set_000963.json,16,18,1215293.22,86.50,1.0015,16930.0,colfit_ortho_bot(evo),True,v28_strip
+964,set_000964.json,12,13,1283549.78,85.74,1.0015,7300.0,colfit_cross_ortho_bot,True,v29_110s
+965,set_000965.json,18,21,1526816.86,83.04,1.0019,8650.0,grouped_horiz_ortho_bot,True,v28_strip
+966,set_000966.json,38,44,1282099.13,85.75,1.0015,13510.0,colfit_vert_ortho_wall,True,v32_boost
+967,set_000967.json,21,25,1560920.00,82.66,1.0015,7490.0,colfit_ortho_bot,True,v28_strip
+968,set_000968.json,8,10,1841555.03,79.54,1.0016,14320.0,colbest_ortho_bot,True,v28_strip
+969,set_000969.json,13,16,1821244.51,79.76,1.0015,22980.0,colfit_ortho_bot,True,v28_strip
+970,set_000970.json,19,23,1595041.65,82.28,1.0016,4980.0,colfit_ortho_bot,True,v28_strip
+971,set_000971.json,30,33,1028677.62,88.57,1.0015,9820.0,colfit_fine_ortho_bot,True,v29_110s
+972,set_000972.json,9,11,2059945.84,77.11,1.0015,6210.0,colfit_ortho_bot,True,v28_strip
+973,set_000973.json,28,32,1288094.33,85.69,1.0015,6300.0,colfit_ortho_bot,True,v28_strip
+974,set_000974.json,11,13,1391110.66,84.54,1.0015,23070.0,colfit_totarea_ortho_bot(fine),True,v32_boost
+975,set_000975.json,11,14,2304825.01,74.39,1.0015,4300.0,colfit_ortho_bot,True,v28_strip
+976,set_000976.json,22,26,1415833.12,84.27,1.0015,11640.0,grouped_horiz_ortho_bot(evo),True,v28_strip
+977,set_000977.json,15,18,1828235.39,79.69,1.0015,10890.0,colfit_ortho_bot,True,v28_strip
+978,set_000978.json,8,9,1789298.50,80.12,1.0015,8270.0,substrip_v29,True,v29_substrip
+979,set_000979.json,19,24,1944722.72,78.39,1.0015,5990.0,colfit_ortho_bot,True,v28_strip
+980,set_000980.json,24,28,1465559.79,83.72,1.0015,5990.0,sandwich_lock_horiz_bot,True,v29_110s
+981,set_000981.json,15,18,1830531.16,79.66,1.0015,8930.0,colfit_ortho_bot,True,v28_strip
+982,set_000982.json,18,22,1636697.84,81.81,1.0015,8720.0,colfit_ortho_bot,True,v28_strip
+983,set_000983.json,16,18,1333549.57,85.18,1.0015,12580.0,grouped_topoff_ortho_wall(fine1.5),True,v28_strip
+984,set_000984.json,31,35,1173624.71,86.96,1.0015,9540.0,sandwich_topoff_ortho_bot,True,v28_strip
+985,set_000985.json,29,34,1350544.48,84.99,1.0015,18050.0,colbest_cross_fine_wall,True,v32_boost
+986,set_000986.json,18,21,1357364.90,84.92,1.0017,38770.0,colfit_cross_ortho_bot(evo),True,v32_boost
+987,set_000987.json,9,12,2250364.38,75.00,1.0015,7900.0,colfit_ortho_bot,True,v28_strip
+988,set_000988.json,18,21,1446790.48,83.92,1.0016,7860.0,colfit_ortho_bot,True,v28_strip
+989,set_000989.json,18,22,1766549.51,80.37,1.0015,7140.0,substrip_v29,True,v29_substrip
+990,set_000990.json,15,19,1973392.26,78.07,1.0015,8410.0,colfit_ortho_bot,True,v28_strip
+991,set_000991.json,21,24,1339097.57,85.12,1.0015,33390.0,grouped_fine_ortho_bot,True,v32_boost
+992,set_000992.json,14,17,1862209.41,79.31,1.0015,8820.0,colfit_ortho_bot,True,v28_strip
+993,set_000993.json,23,26,1278374.93,85.80,1.0015,11440.0,sandwich_lock_horiz_bot,True,v29_110s
+994,set_000994.json,15,18,1542521.73,82.86,1.0015,9430.0,colfit_cross_ortho_bot,True,v28_strip
+995,set_000995.json,9,11,2046594.22,77.26,1.0015,8200.0,substrip_v29,True,v29_substrip
+996,set_000996.json,26,29,1122845.63,87.52,1.0015,14350.0,grouped_horiz_ortho_bot(evo),True,v32_boost
+997,set_000997.json,10,12,2019664.06,77.56,1.0015,5710.0,colfit_ortho_bot,True,v28_strip
+998,set_000998.json,21,25,1509406.68,83.23,1.0015,8660.0,grouped_topoff_ortho_wall,True,v28_strip
+999,set_000999.json,20,24,1702063.01,81.09,1.0016,5560.0,colbest_ortho_bot,True,v28_strip

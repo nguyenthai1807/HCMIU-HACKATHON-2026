@@ -43,10 +43,10 @@ TRAIN_CANDIDATES = [
 ]
 
 CLUSTERS = [
-    ("000-250", 0, 250, "Nguyễn Đức Tiến"),
-    ("251-500", 251, 500, "Cao Nguyên Thái"),
-    ("501-750", 501, 750, "Nguyễn Anh Quân"),
-    ("751-999", 751, 999, "Nguyễn Hoàng Vượng"),
+    ("000-250", 0, 250),
+    ("251-500", 251, 500),
+    ("501-750", 501, 750),
+    ("751-999", 751, 999),
 ]
 
 RE_CHECKER = re.compile(
@@ -60,36 +60,24 @@ _RECORDS: Dict[int, Dict[str, Any]] = {}
 
 
 def cluster_of(sid: int) -> str:
-    for name, a, b, _ in CLUSTERS:
+    for name, a, b in CLUSTERS:
         if a <= sid <= b:
             return name
     return "other"
 
 
 def find_solution_path(sid: int) -> Optional[Path]:
-    fname_out = f"out_set_{sid:06d}.json"
     fname_raw = f"set_{sid:06d}.json"
-    if sid <= 250:
-        p = OUTPUTS_DIR / "000_250" / fname_out
+    fname_out = f"out_set_{sid:06d}.json"
+    # Primary unified directory: outputs/000_999/
+    for fn in (fname_raw, fname_out):
+        p = OUTPUTS_DIR / "000_999" / fn
         if p.is_file():
             return p
-    elif sid <= 500:
-        b = 251 + ((sid - 251) // 50) * 50
-        p = OUTPUTS_DIR / f"{b}_{b + 49}" / fname_out
+    # Legacy fallback paths
+    for p in (OUTPUTS_DIR / fname_raw, SOLUTIONS_DIR / fname_raw):
         if p.is_file():
             return p
-    elif sid <= 750:
-        b = 501 + ((sid - 501) // 50) * 50
-        for fn in (fname_raw, fname_out):
-            p = OUTPUTS_DIR / f"{b}_{b + 49}" / fn
-            if p.is_file():
-                return p
-    else:
-        for base in (SOLUTIONS_DIR, OUTPUTS_DIR / "751_999"):
-            for fn in (fname_raw, fname_out):
-                p = base / fn
-                if p.is_file():
-                    return p
     return None
 
 
@@ -296,14 +284,13 @@ def api_summary():
     min_gap = round(min((r["min_gap"] for r in recs if r["min_gap"] > 0), default=0.0), 4)
 
     clusters_out = []
-    for cname, a, b, owner in CLUSTERS:
+    for cname, a, b in CLUSTERS:
         sub = [r for r in recs if a <= r["id"] <= b]
         cn = sum(r["n"] for r in sub)
         cup = sum(r["n_upper"] for r in sub)
         cwa = sum(r["wa"] for r in sub)
         clusters_out.append({
             "cluster": cname,
-            "owner": owner,
             "count": len(sub),
             "valid": sum(1 for r in sub if r["valid"]),
             "n": cn,

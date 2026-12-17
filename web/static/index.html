@@ -3,38 +3,53 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TesseraX Studio — 2D Irregular Garment Nesting</title>
+  <title>TesseraX — 2D Garment Marker CAD &amp; Verifier</title>
   <style>
     :root {
-      --bg: #0a0e17;
-      --panel: #111827;
-      --panel-2: #0f1623;
-      --border: #1e293b;
-      --border-hi: #334155;
-      --text: #e2e8f0;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --green: #10b981;
-      --amber: #f59e0b;
-      --red: #ef4444;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      /* Swiss-Industrial Drafting Table Palette (zero dark-neon AI slop) */
+      --paper: #f4f3ee;
+      --surface: #ffffff;
+      --surface-muted: #eceae3;
+      --mat: #e6e3da;
+      --ink: #161614;
+      --ink-2: #52504a;
+      --ink-3: #7d7a72;
+      --hairline: #d6d3ca;
+      --hairline-strong: #b8b4a8;
+      --signal: #c2410c;       /* International vermilion / drafting marker */
+      --signal-soft: #fff1eb;
+      --pass: #15803d;
+      --pass-soft: #ecfdf3;
+      --warn: #a16207;
+      --warn-soft: #fefce8;
+      --fail: #b91c1c;
+      --fail-soft: #fef2f2;
+      --radius: 6px;
+      --ease: cubic-bezier(0.2, 0, 0, 1);
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
     body {
-      background: var(--bg);
-      color: var(--text);
+      background: var(--paper);
+      color: var(--ink);
       font-family: var(--sans);
-      font-size: 14px;
-      line-height: 1.45;
-      min-height: 100vh;
+      font-size: 13.5px;
+      line-height: 1.5;
+      overflow-x: clip;
       display: flex;
       flex-direction: column;
+      -webkit-font-smoothing: antialiased;
     }
+
+    /* Top Chrome: single clean row, zero decorative badge soup */
     header {
-      background: var(--panel);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 20px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--hairline);
+      padding: 0 20px;
+      min-height: 54px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -44,408 +59,672 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      padding: 10px 0;
     }
-    .brand-logo {
-      width: 34px; height: 34px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #0284c7, #10b981);
-      display: grid; place-items: center;
-      font-weight: 800; font-family: var(--mono); font-size: 15px; color: #fff;
-      letter-spacing: -0.5px;
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      color: var(--ink);
+      flex-shrink: 0;
     }
-    .brand h1 { font-size: 17px; font-weight: 700; letter-spacing: -0.3px; }
-    .brand small { color: var(--muted); font-size: 12px; display: block; }
-    nav { display: flex; gap: 6px; }
+    .brand-name {
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+    .brand-sep {
+      width: 1px;
+      height: 14px;
+      background: var(--hairline-strong);
+    }
+    .brand-sub {
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+
+    /* Segmented navigation */
+    .seg-nav {
+      display: inline-flex;
+      background: var(--surface-muted);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      padding: 2px;
+      gap: 2px;
+    }
     .tab-btn {
+      appearance: none;
       background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 7px 14px;
-      border-radius: 7px;
-      cursor: pointer;
-      font-size: 13px;
+      border: 1px solid transparent;
+      color: var(--ink-2);
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-family: var(--sans);
+      font-size: 12.5px;
       font-weight: 500;
-      transition: all 0.15s;
+      cursor: pointer;
+      transition: color 140ms var(--ease), background 140ms var(--ease), border-color 140ms var(--ease);
     }
-    .tab-btn:hover { border-color: var(--border-hi); color: var(--text); }
+    .tab-btn:hover { color: var(--ink); }
     .tab-btn.active {
-      background: rgba(56, 189, 248, 0.12);
-      border-color: var(--accent);
-      color: var(--accent);
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--hairline);
+      box-shadow: 0 1px 2px rgba(22, 22, 20, 0.06);
     }
-    .header-badges { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .pill {
+    .tab-btn:focus-visible, .btn:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--signal);
+      outline-offset: 1px;
+    }
+
+    .hdr-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       font-family: var(--mono);
       font-size: 12px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-2);
+      padding: 8px 0;
     }
-    .pill.ok { border-color: rgba(16,185,129,0.45); color: var(--green); background: rgba(16,185,129,0.08); }
-    main { flex: 1; padding: 16px 20px; display: flex; flex-direction: column; gap: 16px; }
+    .dot-pass {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--pass);
+      display: inline-block;
+    }
+
+    main {
+      flex: 1;
+      padding: 16px 20px 24px;
+      max-width: 1680px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
     .tab-view { display: none; flex: 1; }
     .tab-view.active { display: flex; flex-direction: column; gap: 16px; }
 
-    /* Explorer layout */
-    .explorer-grid {
-      display: grid;
-      grid-template-columns: 350px 1fr;
-      gap: 16px;
-      min-height: calc(100vh - 110px);
-    }
-    @media (max-width: 980px) {
-      .explorer-grid { grid-template-columns: 1fr; }
-    }
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
+    /* Panels */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
       display: flex;
       flex-direction: column;
+      overflow: hidden;
     }
-    .card-hd {
+    .panel-bar {
       padding: 10px 14px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--hairline);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      background: var(--panel-2);
-      font-weight: 600;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--surface);
+    }
+    .panel-title {
       font-size: 13px;
-    }
-    .filters {
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink);
       display: flex;
-      flex-direction: column;
+      align-items: center;
       gap: 8px;
     }
-    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    input, select {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 6px 9px;
-      border-radius: 6px;
-      font-size: 12.5px;
-      font-family: var(--sans);
-      outline: none;
+    .panel-title .mono-sub {
+      font-family: var(--mono);
+      font-weight: 400;
+      font-size: 12px;
+      color: var(--ink-3);
     }
-    input:focus, select:focus { border-color: var(--accent); }
+
+    /* Controls */
+    .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    input[type="text"], input[type="number"], select {
+      background: var(--surface);
+      border: 1px solid var(--hairline-strong);
+      color: var(--ink);
+      padding: 6px 9px;
+      border-radius: 5px;
+      font-family: var(--sans);
+      font-size: 12.5px;
+      transition: border-color 140ms var(--ease);
+    }
+    input[type="text"]:hover, input[type="number"]:hover, select:hover { border-color: var(--ink-2); }
+    input[type="file"] { font-size: 12px; color: var(--ink-2); }
+
     .btn {
-      background: var(--panel-2);
-      border: 1px solid var(--border-hi);
-      color: var(--text);
-      padding: 6px 12px;
-      border-radius: 6px;
-      cursor: pointer;
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--hairline-strong);
+      color: var(--ink);
+      padding: 5px 11px;
+      border-radius: 5px;
+      font-family: var(--sans);
       font-size: 12.5px;
       font-weight: 500;
-      transition: all 0.15s;
+      cursor: pointer;
+      transition: background 140ms var(--ease), border-color 140ms var(--ease), transform 100ms var(--ease);
     }
-    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn:hover:not(:disabled) { background: var(--surface-muted); border-color: var(--ink-2); }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
     .btn.primary {
-      background: #0284c7;
-      border-color: #0284c7;
-      color: #fff;
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
     }
-    .btn.primary:hover { background: #0369a1; color: #fff; }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn.primary:hover:not(:disabled) { background: #2c2b28; border-color: #2c2b28; }
+    .btn.signal {
+      background: var(--signal);
+      border-color: var(--signal);
+      color: #ffffff;
+    }
+    .btn.signal:hover:not(:disabled) { background: #9a3412; border-color: #9a3412; }
+    .btn svg { width: 14px; height: 14px; stroke-width: 1.75; flex-shrink: 0; }
 
+    /* Explorer Split Layout */
+    .explorer-layout {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 16px;
+      min-height: calc(100vh - 102px);
+    }
+    @media (max-width: 960px) {
+      .explorer-layout { grid-template-columns: 1fr; min-height: auto; }
+    }
+
+    .filter-stack {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--hairline);
+      background: var(--paper);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
     .dataset-list {
       overflow-y: auto;
-      max-height: calc(100vh - 250px);
+      max-height: calc(100vh - 245px);
     }
-    .ds-item {
-      padding: 9px 12px;
-      border-bottom: 1px solid rgba(30,41,59,0.6);
+    @media (max-width: 960px) {
+      .dataset-list { max-height: 280px; }
+    }
+    .ds-row {
+      padding: 8px 12px;
+      border-bottom: 1px solid #eceae3;
       cursor: pointer;
       display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 4px;
-      transition: background 0.1s;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 8px;
+      border-left: 2.5px solid transparent;
+      transition: background 110ms var(--ease);
     }
-    .ds-item:hover { background: rgba(56, 189, 248, 0.06); }
-    .ds-item.selected { background: rgba(56, 189, 248, 0.14); border-left: 3px solid var(--accent); padding-left: 9px; }
-    .ds-name { font-family: var(--mono); font-size: 12.5px; font-weight: 600; }
-    .ds-sub { color: var(--muted); font-size: 11.5px; font-family: var(--mono); }
-    .util-tag {
+    .ds-row:hover { background: var(--paper); }
+    .ds-row.selected {
+      background: var(--signal-soft);
+      border-left-color: var(--signal);
+    }
+    .ds-id {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .ds-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .u-val {
       font-family: var(--mono);
       font-size: 12px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 5px;
-      align-self: center;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      padding: 2px 6px;
+      border-radius: 4px;
     }
-    .u-hi { background: rgba(16,185,129,0.15); color: #34d399; }
-    .u-mid { background: rgba(245,158,11,0.15); color: #fbbf24; }
-    .u-lo { background: rgba(239,68,68,0.15); color: #f87171; }
+    .u-pass { color: var(--pass); background: var(--pass-soft); }
+    .u-mid { color: var(--warn); background: var(--warn-soft); }
+    .u-low { color: var(--fail); background: var(--fail-soft); }
 
-    .kpi-grid {
+    /* Telemetry Strip: crisp 1px divided cells, no floating boxes */
+    .telemetry {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
-      gap: 10px;
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--border);
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      border-bottom: 1px solid var(--hairline);
+      background: var(--surface);
     }
-    .kpi {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 11px;
+    @media (max-width: 780px) {
+      .telemetry { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
-    .kpi label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; display: block; }
-    .kpi .val { font-family: var(--mono); font-size: 16px; font-weight: 700; margin-top: 2px; }
+    @media (max-width: 460px) {
+      .telemetry { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .tele-cell {
+      padding: 10px 14px;
+      border-right: 1px solid var(--hairline);
+      border-bottom: 1px solid transparent;
+    }
+    .tele-cell:last-child { border-right: none; }
+    .tele-k {
+      font-size: 11.5px;
+      color: var(--ink-3);
+      margin-bottom: 2px;
+    }
+    .tele-v {
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
 
-    .svg-toolbar {
+    /* Drafting Mat SVG Stage */
+    .cad-toolbar {
       padding: 8px 14px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--hairline);
+      background: var(--paper);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
-      background: var(--panel-2);
     }
-    .svg-stage {
+    .cad-stage {
       position: relative;
       flex: 1;
-      min-height: 430px;
-      background:
-        radial-gradient(circle at 1px 1px, rgba(148,163,184,0.12) 1px, transparent 0) 0 0 / 24px 24px,
-        #070b12;
+      min-height: 440px;
+      background-color: var(--mat);
+      background-image:
+        linear-gradient(to right, rgba(22, 22, 20, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(22, 22, 20, 0.045) 1px, transparent 1px);
+      background-size: 24px 24px;
       overflow: hidden;
       cursor: grab;
       user-select: none;
     }
-    .svg-stage:active { cursor: grabbing; }
-    .svg-stage svg { width: 100%; height: 100%; display: block; }
-    .tooltip {
+    .cad-stage:active { cursor: grabbing; }
+    .cad-stage svg { width: 100%; height: 100%; display: block; }
+    .cad-tooltip {
       position: absolute;
       pointer-events: none;
-      background: rgba(15, 23, 42, 0.95);
-      border: 1px solid var(--accent);
-      border-radius: 6px;
-      padding: 6px 9px;
+      background: var(--ink);
+      color: #f4f3ee;
+      padding: 6px 10px;
+      border-radius: 5px;
       font-family: var(--mono);
       font-size: 11.5px;
-      color: var(--text);
+      line-height: 1.4;
       display: none;
       z-index: 20;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+      box-shadow: 0 6px 18px rgba(22, 22, 20, 0.22);
     }
-    .empty-msg {
-      position: absolute; inset: 0;
-      display: grid; place-items: center;
-      color: var(--muted);
-      text-align: center;
+    .cad-empty {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: var(--ink-2);
+      font-size: 13px;
       padding: 24px;
+      text-align: center;
+    }
+    .cad-foot {
+      padding: 6px 14px;
+      border-top: 1px solid var(--hairline);
+      background: var(--surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--ink-3);
     }
 
-    /* Tables */
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { background: var(--panel-2); color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.3px; }
-    td.num, th.num { text-align: right; font-family: var(--mono); }
-    tr.total-row { background: rgba(56,189,248,0.08); font-weight: 700; }
-
-    .bars { display: flex; flex-direction: column; gap: 10px; padding: 16px; }
-    .bar-row { display: grid; grid-template-columns: 75px 1fr 70px; gap: 10px; align-items: center; font-family: var(--mono); font-size: 12.5px; }
-    .bar-track { height: 22px; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
-    .bar-fill { height: 100%; background: linear-gradient(90deg, #0284c7, #10b981); border-radius: 5px; transition: width 0.3s; }
-
-    .live-grid { display: grid; grid-template-columns: 380px 1fr; gap: 16px; }
-    @media (max-width: 980px) { .live-grid { grid-template-columns: 1fr; } }
-    .form-body { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
-    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
-    .field input[type="file"], .field select, .field input[type="number"] { width: 100%; }
-    .status-box {
+    /* Live Solve */
+    .live-layout {
+      display: grid;
+      grid-template-columns: 360px minmax(0, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 960px) {
+      .live-layout { grid-template-columns: 1fr; }
+    }
+    .form-pad {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-2);
+      margin-bottom: 4px;
+    }
+    .field input, .field select { width: 100%; }
+    .log-box {
       padding: 10px 12px;
-      border-radius: 7px;
+      border-radius: 5px;
+      background: var(--paper);
+      border: 1px solid var(--hairline);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--ink-2);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .log-box.pass { background: var(--pass-soft); border-color: #86efac; color: var(--pass); }
+    .log-box.fail { background: var(--fail-soft); border-color: #fca5a5; color: var(--fail); }
+
+    /* Benchmark Table & Spec Block */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--hairline);
+      text-align: left;
+      white-space: nowrap;
+    }
+    th {
+      background: var(--paper);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+    td.num, th.num {
+      text-align: right;
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+    }
+    tr.sum-row td {
+      background: var(--surface-muted);
+      font-weight: 700;
+      border-top: 1px solid var(--hairline-strong);
+      border-bottom: none;
+    }
+
+    .dash-lower {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 900px) {
+      .dash-lower { grid-template-columns: 1fr; }
+    }
+    .hist-wrap {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .hist-row {
+      display: grid;
+      grid-template-columns: 64px 1fr 78px;
+      gap: 10px;
+      align-items: center;
       font-family: var(--mono);
       font-size: 12px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      white-space: pre-wrap;
+      font-variant-numeric: tabular-nums;
     }
-    .status-box.ok { border-color: rgba(16,185,129,0.5); color: #34d399; }
-    .status-box.err { border-color: rgba(239,68,68,0.5); color: #f87171; }
+    .hist-track {
+      height: 16px;
+      background: var(--paper);
+      border: 1px solid var(--hairline);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .hist-bar {
+      height: 100%;
+      background: var(--ink);
+      transition: width 260ms var(--ease);
+    }
+    .hist-row.hi .hist-bar { background: var(--signal); }
+
+    /* Mathematical Formulation Block (per ckw-design spec) */
+    .math-box {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .eq-block {
+      background: var(--paper);
+      border-left: 3px solid var(--signal);
+      padding: 10px 14px;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--ink);
+      line-height: 1.7;
+    }
+    .eq-terms {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+    .eq-terms code {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink);
+      background: var(--paper);
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
   </style>
 </head>
 <body>
   <header>
     <div class="brand">
-      <div class="brand-logo">TX</div>
-      <div>
-        <h1>TesseraX Studio</h1>
-        <small>Continuous-Rotation 2D Irregular Garment Nesting &bull; UIT.CodongCanTinIU</small>
-      </div>
+      <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+        <rect x="2.5" y="3.5" width="19" height="17" rx="1"/>
+        <polygon points="5,18 5,7 12,11 10,18" fill="rgba(194,65,12,0.16)" stroke="#c2410c"/>
+        <polygon points="13,6 19,6 19,17 13,13"/>
+      </svg>
+      <span class="brand-name">TesseraX</span>
+      <span class="brand-sep"></span>
+      <span class="brand-sub">2D Garment Marker CAD</span>
     </div>
-    <nav>
-      <button class="tab-btn active" data-tab="explorer">Marker Explorer &amp; SVG</button>
-      <button class="tab-btn" data-tab="live">Live Solve &amp; Verify</button>
-      <button class="tab-btn" data-tab="dashboard">1,000-Set Dashboard</button>
+
+    <nav class="seg-nav" role="tablist" aria-label="Workspace Views">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="explorer">Marker Inspector</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="live">Live Solve &amp; Verify</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="dashboard">Benchmark 000–999</button>
     </nav>
-    <div class="header-badges" id="headerBadges">
-      <span class="pill">Loading...</span>
+
+    <div class="hdr-meta" id="headerMeta">
+      <span class="dot-pass"></span>
+      <span>Loading telemetry...</span>
     </div>
   </header>
 
   <main>
-    <!-- TAB 1: EXPLORER -->
+    <!-- TAB 1: MARKER INSPECTOR -->
     <section id="tab-explorer" class="tab-view active">
-      <div class="explorer-grid">
-        <div class="card">
-          <div class="card-hd">
-            <span>Datasets (<span id="dsCount">0</span>)</span>
-            <label style="font-weight:400;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px;cursor:pointer;">
-              <input type="checkbox" id="chkOnlySvg" checked /> SVG Ready
+      <div class="explorer-layout">
+        <aside class="panel">
+          <div class="panel-bar">
+            <span class="panel-title">Datasets <span class="mono-sub" id="dsCount">0</span></span>
+            <label style="font-size:12px;color:var(--ink-2);display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
+              <input type="checkbox" id="chkOnlySvg" checked /> Geometry ready
             </label>
           </div>
-          <div class="filters">
-            <input type="text" id="txtSearch" placeholder="Search ID (e.g. 268, 502) or solver..." />
+          <div class="filter-stack">
+            <input type="text" id="txtSearch" placeholder="Filter by ID (268, 502) or engine..." aria-label="Search datasets" />
             <div class="row">
-              <select id="selCluster" style="flex:1;">
-                <option value="all">All Clusters (000–999)</option>
-                <option value="000-250">000–250 (Đức Tiến)</option>
-                <option value="251-500">251–500 (Nguyên Thái)</option>
-                <option value="501-750">501–750 (Anh Quân)</option>
-                <option value="751-999">751–999 (Hoàng Vượng)</option>
+              <select id="selCluster" style="flex:1;" aria-label="Dataset range">
+                <option value="all">Range 000–999 (All)</option>
+                <option value="000-250">Range 000–250</option>
+                <option value="251-500">Range 251–500</option>
+                <option value="501-750">Range 501–750</option>
+                <option value="751-999">Range 751–999</option>
               </select>
-              <select id="selSort" style="flex:1;">
-                <option value="id:false">ID ↑</option>
-                <option value="util:true">Util % ↓</option>
-                <option value="util:false">Util % ↑</option>
-                <option value="runtime_s:false">Fastest ↑</option>
-                <option value="n:true">Sets n ↓</option>
+              <select id="selSort" style="flex:1;" aria-label="Sort order">
+                <option value="id:false">ID ascending</option>
+                <option value="util:true">Utilization high–low</option>
+                <option value="util:false">Utilization low–high</option>
+                <option value="runtime_s:false">Fastest first</option>
+                <option value="n:true">Sets n high–low</option>
               </select>
             </div>
           </div>
           <div class="dataset-list" id="datasetList"></div>
-        </div>
+        </aside>
 
-        <div class="card">
-          <div class="card-hd">
-            <span id="curTitle">Select a dataset to inspect marker geometry</span>
+        <section class="panel">
+          <div class="panel-bar">
+            <span class="panel-title" id="curTitle">Select a dataset</span>
             <div class="row">
-              <button class="btn" id="btnReverify" disabled>Verify Exact (float64)</button>
-              <button class="btn" id="btnDlSvg" disabled>Download SVG</button>
+              <button class="btn" id="btnReverify" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+                Verify float64
+              </button>
+              <button class="btn" id="btnDlSvg" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
+                Export SVG
+              </button>
             </div>
           </div>
-          <div class="kpi-grid" id="curKpis">
-            <div class="kpi"><label>Complete Sets</label><div class="val">—</div></div>
-            <div class="kpi"><label>Ceiling %</label><div class="val">—</div></div>
-            <div class="kpi"><label>Utilization</label><div class="val">—</div></div>
-            <div class="kpi"><label>Waste Area (mm&sup2;)</label><div class="val">—</div></div>
-            <div class="kpi"><label>Min Gap (mm)</label><div class="val">—</div></div>
-            <div class="kpi"><label>Runtime</label><div class="val">—</div></div>
+
+          <div class="telemetry" id="curKpis">
+            <div class="tele-cell"><div class="tele-k">Complete sets</div><div class="tele-v">—</div></div>
+            <div class="tele-cell"><div class="tele-k">Area ceiling</div><div class="tele-v">—</div></div>
+            <div class="tele-cell"><div class="tele-k">Utilization</div><div class="tele-v">—</div></div>
+            <div class="tele-cell"><div class="tele-k">Waste area (mm&sup2;)</div><div class="tele-v">—</div></div>
+            <div class="tele-cell"><div class="tele-k">Min kerf gap</div><div class="tele-v">—</div></div>
+            <div class="tele-cell"><div class="tele-k">Runtime</div><div class="tele-v">—</div></div>
           </div>
-          <div class="svg-toolbar">
+
+          <div class="cad-toolbar">
             <div class="row">
-              <span style="font-size:12px;color:var(--muted);">Color by:</span>
+              <span style="font-size:12px;color:var(--ink-2);">Fill mode</span>
               <select id="selColorMode">
-                <option value="set">Set ID (each complete set)</option>
-                <option value="piece">Piece Type</option>
+                <option value="set">By set ID</option>
+                <option value="piece">By piece type</option>
               </select>
-              <span style="font-size:12px;color:var(--muted);">Highlight set:</span>
+              <span style="font-size:12px;color:var(--ink-2);">Isolate set</span>
               <select id="selHighlightSet"><option value="all">All sets</option></select>
             </div>
             <div class="row">
-              <span id="zoomLabel" style="font-family:var(--mono);font-size:12px;color:var(--muted);">1.0x</span>
-              <button class="btn" id="btnZoomIn">+</button>
-              <button class="btn" id="btnZoomOut">&minus;</button>
-              <button class="btn" id="btnResetView">Reset View</button>
+              <span id="zoomLabel" style="font-family:var(--mono);font-size:12px;color:var(--ink-2);min-width:42px;text-align:right;">1.0×</span>
+              <button class="btn" id="btnZoomOut" aria-label="Zoom out">&minus;</button>
+              <button class="btn" id="btnZoomIn" aria-label="Zoom in">+</button>
+              <button class="btn" id="btnResetView">Fit sheet</button>
             </div>
           </div>
-          <div class="svg-stage" id="svgStage">
-            <div class="empty-msg">Scroll to zoom up to 30x (inspect 1.0 mm kerf) &bull; Drag to pan</div>
-            <div class="tooltip" id="svgTooltip"></div>
+
+          <div class="cad-stage" id="svgStage">
+            <div class="cad-empty">Scroll to zoom up to 35× (inspect 1.0 mm kerf) &middot; Drag to pan</div>
+            <div class="cad-tooltip" id="svgTooltip"></div>
           </div>
-        </div>
+
+          <div class="cad-foot">
+            <span id="cadSpecFoot">Sheet: 6000 × 1500 mm &middot; Kerf g &ge; 1.0 mm &middot; Tolerance &epsilon; = 10&minus;6 mm</span>
+            <span id="cadFileFoot">outputs/000_999</span>
+          </div>
+        </section>
       </div>
     </section>
 
     <!-- TAB 2: LIVE SOLVE & VERIFY -->
     <section id="tab-live" class="tab-view">
-      <div class="live-grid">
-        <div class="card">
-          <div class="card-hd"><span>Live Solve &amp; Exact Checker</span></div>
-          <div class="form-body">
+      <div class="live-layout">
+        <aside class="panel">
+          <div class="panel-bar"><span class="panel-title">Solve &amp; Geometric Check</span></div>
+          <div class="form-pad">
             <div class="field">
-              <label>1. Upload Contest Problem JSON (or pick preset ID below)</label>
+              <label for="fileProblem">Problem JSON (optional upload)</label>
               <input type="file" id="fileProblem" accept=".json" />
             </div>
             <div class="row">
               <div class="field" style="flex:1;">
-                <label>Or Dataset ID (0–999)</label>
+                <label for="numLiveSid">Or Dataset ID (0–999)</label>
                 <input type="number" id="numLiveSid" min="0" max="999" value="268" />
               </div>
               <div class="field" style="flex:1;">
-                <label>Time Limit (s)</label>
+                <label for="numTimeLimit">Budget (seconds)</label>
                 <input type="number" id="numTimeLimit" min="3" max="60" value="8" />
               </div>
             </div>
             <div class="field">
-              <label>Solver Engine</label>
+              <label for="selLiveSolver">Solver Engine</label>
               <select id="selLiveSolver"></select>
             </div>
-            <button class="btn primary" id="btnRunSolve">Run Live Solve + Exact Checker</button>
-            <div id="liveStatus" class="status-box">Ready. Click "Run Live Solve" to test real-time packing &amp; float64 verification.</div>
+            <button class="btn signal" id="btnRunSolve" style="justify-content:center;padding:8px 14px;">
+              Run Solver + Exact Checker
+            </button>
+            <div id="liveStatus" class="log-box">Idle. Every live output is automatically verified by src/checker.py (float64) before display.</div>
 
-            <hr style="border:none;border-top:1px solid var(--border);margin:4px 0;" />
-            <div class="field">
-              <label>Standalone Verifier: Upload Solution JSON (checked against Problem above)</label>
-              <input type="file" id="fileSolution" accept=".json" />
+            <div style="border-top:1px solid var(--hairline);padding-top:12px;display:flex;flex-direction:column;gap:8px;">
+              <div class="field">
+                <label for="fileSolution">Standalone Checker: upload Solution JSON</label>
+                <input type="file" id="fileSolution" accept=".json" />
+              </div>
+              <button class="btn" id="btnRunVerify" style="justify-content:center;">Verify Uploaded Solution</button>
             </div>
-            <button class="btn" id="btnRunVerify">Verify Uploaded Solution JSON</button>
           </div>
-        </div>
+        </aside>
 
-        <div class="card">
-          <div class="card-hd">
-            <span id="liveTitle">Live Output Preview (L = 6,000 mm &times; W = 1,500 mm)</span>
-            <button class="btn" id="btnDlLiveJson" disabled>Download Solution JSON</button>
+        <section class="panel">
+          <div class="panel-bar">
+            <span class="panel-title" id="liveTitle">Live Layout Output</span>
+            <button class="btn" id="btnDlLiveJson" disabled>Download JSON</button>
           </div>
-          <div class="kpi-grid" id="liveKpis">
-            <div class="kpi"><label>Checker Status</label><div class="val">—</div></div>
-            <div class="kpi"><label>Complete Sets</label><div class="val">—</div></div>
-            <div class="kpi"><label>Utilization</label><div class="val">—</div></div>
-            <div class="kpi"><label>Min Gap</label><div class="val">—</div></div>
-            <div class="kpi"><label>Runtime</label><div class="val">—</div></div>
-            <div class="kpi"><label>Engine</label><div class="val">—</div></div>
+          <div class="telemetry" id="liveKpis">
+            <div class="tele-cell"><div class="tele-k">Verification</div><div class="tele-v">—</div></div>
+            <div class="tele-cell"><div class="tele-k">Complete sets</div><div class="tele-v">—</div></div>
+            <div class="tele-cell"><div class="tele-k">Utilization</div><div class="tele-v">—</div></div>
+            <div class="tele-cell"><div class="tele-k">Min kerf gap</div><div class="tele-v">—</div></div>
+            <div class="tele-cell"><div class="tele-k">Runtime</div><div class="tele-v">—</div></div>
+            <div class="tele-cell"><div class="tele-k">Engine</div><div class="tele-v">—</div></div>
           </div>
-          <div class="svg-stage" id="liveSvgStage" style="min-height:450px;">
-            <div class="empty-msg">Run a live solve to inspect the generated nesting layout here.</div>
-            <div class="tooltip" id="liveTooltip"></div>
+          <div class="cad-stage" id="liveSvgStage" style="min-height:460px;">
+            <div class="cad-empty">Run a live solve or verify an uploaded JSON to render the sheet layout here.</div>
+            <div class="cad-tooltip" id="liveTooltip"></div>
           </div>
-        </div>
+        </section>
       </div>
     </section>
 
-    <!-- TAB 3: DASHBOARD -->
+    <!-- TAB 3: BENCHMARK 000-999 -->
     <section id="tab-dashboard" class="tab-view">
-      <div class="card">
-        <div class="card-hd"><span>4-Cluster Benchmark Summary (1,000 Official Datasets)</span></div>
-        <div class="kpi-grid" id="dashTopKpis"></div>
-        <div style="overflow-x:auto;">
+      <div class="panel">
+        <div class="panel-bar">
+          <span class="panel-title">Unified Benchmark Summary <span class="mono-sub">results/results_000_999.csv</span></span>
+        </div>
+        <div class="telemetry" id="dashTopKpis"></div>
+        <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Cluster</th>
-                <th>Owner</th>
+                <th>Dataset Range</th>
                 <th class="num">Valid</th>
                 <th class="num">n / n_upper</th>
-                <th class="num">% Ceiling</th>
-                <th class="num">Avg Util</th>
+                <th class="num">Ceiling %</th>
+                <th class="num">Mean Util</th>
                 <th class="num">&ge; 80%</th>
                 <th class="num">&lt; 75%</th>
                 <th class="num">Total WA (mm&sup2;)</th>
-                <th class="num">Avg Time</th>
+                <th class="num">Avg Runtime</th>
               </tr>
             </thead>
             <tbody id="clusterTableBody"></tbody>
@@ -453,26 +732,44 @@
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-hd"><span>Utilization Distribution Across 1,000 Datasets</span></div>
-        <div class="bars" id="histBars"></div>
+      <div class="dash-lower">
+        <div class="panel">
+          <div class="panel-bar"><span class="panel-title">Utilization Distribution (1,000 Datasets)</span></div>
+          <div class="hist-wrap" id="histBars"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-bar"><span class="panel-title">Objective &amp; Exact Verification Spec</span></div>
+          <div class="math-box">
+            <div class="eq-block">
+              min WA = L &middot; W &minus; n &middot; A<sub>set</sub><br/>
+              s.t. &nbsp; d(P<sub>i</sub>, P<sub>j</sub>) &ge; 1.0 &minus; &epsilon;, &nbsp; P<sub>i</sub> &sube; [0, L] &times; [0, W], &nbsp; &theta;<sub>i</sub> &isin; [0, 2&pi;)
+            </div>
+            <ul class="eq-terms">
+              <li><code>L = 6000 mm, W = 1500 mm</code> — fixed fabric sheet area (9,000,000 mm&sup2;).</li>
+              <li><code>n &isin; &#8469;</code> — number of complete garment sets placed without overlap or mirroring.</li>
+              <li><code>d(Pᵢ, Pⱼ)</code> — exact Euclidean polygon/circle distance in IEEE-754 <code>float64</code>.</li>
+              <li><code>&epsilon; = 10⁻⁶ mm</code> — official checker tolerance; TesseraX enforces <code>SAFE_KERF = 1.0015 mm</code>.</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
   <script>
-    const PALETTE = [
-      "#38bdf8","#34d399","#f472b6","#fbbf24","#a78bfa","#fb7185","#2dd4bf","#f97316",
-      "#60a5fa","#4ade80","#e879f9","#facc15","#818cf8","#fb923c","#22d3ee","#a3e635"
+    // Muted technical drafting ink palette (legible on warm drafting mat)
+    const INK_PALETTE = [
+      "#1d4ed8", "#0f766e", "#c2410c", "#6d28d9", "#0369a1", "#15803d",
+      "#b45309", "#be123c", "#374151", "#4338ca", "#047857", "#9a3412"
     ];
 
     let summaryData = null;
     let currentDataset = null;
     let lastLiveSolution = null;
 
-    // Interactive SVG Viewport helper
-    function createSvgViewer(stageEl, tooltipEl, onZoomChange) {
-      let vb = { x: -120, y: -120, w: 6240, h: 1740 };
+    function createCadViewer(stageEl, tooltipEl, onZoomChange) {
+      let vb = { x: -160, y: -150, w: 6320, h: 1800 };
       const orig = { ...vb };
       let dragging = false, sx = 0, sy = 0;
 
@@ -490,7 +787,7 @@
         const mx = (e.clientX - rect.left) / rect.width;
         const my = (e.clientY - rect.top) / rect.height;
         const factor = e.deltaY < 0 ? 0.8 : 1.25;
-        const nw = Math.max(orig.w / 35, Math.min(orig.w * 1.2, vb.w * factor));
+        const nw = Math.max(orig.w / 35, Math.min(orig.w * 1.15, vb.w * factor));
         const nh = nw * (orig.h / orig.w);
         vb.x += (vb.w - nw) * mx;
         vb.y += (vb.h - nh) * my;
@@ -498,27 +795,24 @@
         applyVb(svg);
       }, { passive: false });
 
-      stageEl.addEventListener("mousedown", (e) => {
-        dragging = true; sx = e.clientX; sy = e.clientY;
-      });
-      window.addEventListener("mouseup", () => dragging = false);
+      stageEl.addEventListener("mousedown", (e) => { dragging = true; sx = e.clientX; sy = e.clientY; });
+      window.addEventListener("mouseup", () => { dragging = false; });
       stageEl.addEventListener("mousemove", (e) => {
         const svg = stageEl.querySelector("svg");
         if (dragging && svg) {
           const rect = svg.getBoundingClientRect();
-          const dx = (e.clientX - sx) * (vb.w / rect.width);
-          const dy = (e.clientY - sy) * (vb.h / rect.height);
-          vb.x -= dx; vb.y -= dy;
+          vb.x -= (e.clientX - sx) * (vb.w / rect.width);
+          vb.y -= (e.clientY - sy) * (vb.h / rect.height);
           sx = e.clientX; sy = e.clientY;
           applyVb(svg);
         }
-        const target = e.target.closest("[data-info]");
-        if (target && tooltipEl) {
+        const hit = e.target.closest("[data-info]");
+        if (hit && tooltipEl) {
           const rect = stageEl.getBoundingClientRect();
           tooltipEl.style.display = "block";
-          tooltipEl.style.left = (e.clientX - rect.left + 14) + "px";
-          tooltipEl.style.top = (e.clientY - rect.top + 14) + "px";
-          tooltipEl.innerHTML = target.getAttribute("data-info");
+          tooltipEl.style.left = Math.min(rect.width - 210, e.clientX - rect.left + 14) + "px";
+          tooltipEl.style.top = Math.min(rect.height - 64, e.clientY - rect.top + 14) + "px";
+          tooltipEl.innerHTML = hit.getAttribute("data-info");
         } else if (tooltipEl) {
           tooltipEl.style.display = "none";
         }
@@ -527,48 +821,44 @@
 
       return {
         render(L, W, placements, colorMode = "set", highlightSet = "all") {
-          orig.x = -120; orig.y = -120; orig.w = L + 240; orig.h = W + 240;
+          orig.x = -160; orig.y = -150; orig.w = L + 320; orig.h = W + 280;
           vb = { ...orig };
           if (!placements || !placements.length) {
-            stageEl.innerHTML = `<div class="empty-msg">No stored placement JSON for this ID yet. Use "Live Solve" tab to generate &amp; verify it!</div>`;
+            stageEl.innerHTML = `<div class="cad-empty">No stored placement JSON for this ID yet. Switch to "Live Solve &amp; Verify" to generate it.</div>`;
             stageEl.appendChild(tooltipEl);
             return;
           }
           const pieceIds = [...new Set(placements.map(p => p.piece_id))];
           const pieceMap = Object.fromEntries(pieceIds.map((id, i) => [id, i]));
-          let shapes = "";
-          // Ruler ticks every 500mm
-          let rulers = "";
+          let grid = "";
           for (let x = 0; x <= L; x += 500) {
-            rulers += `<line x1="${x}" y1="0" x2="${x}" y2="${W}" stroke="#1e293b" stroke-width="2" stroke-dasharray="10,10"/>`;
-            rulers += `<text x="${x}" y="-28" fill="#64748b" font-size="42" font-family="monospace" text-anchor="middle">${x}</text>`;
+            grid += `<line x1="${x}" y1="0" x2="${x}" y2="${W}" stroke="#d6d3ca" stroke-width="2" stroke-dasharray="10,10"/>`;
+            grid += `<text x="${x}" y="-34" fill="#7d7a72" font-size="40" font-family="monospace" text-anchor="middle">${x}</text>`;
           }
           for (let y = 0; y <= W; y += 500) {
-            rulers += `<line x1="0" y1="${y}" x2="${L}" y2="${y}" stroke="#1e293b" stroke-width="2" stroke-dasharray="10,10"/>`;
-            rulers += `<text x="-22" y="${W - y + 14}" fill="#64748b" font-size="40" font-family="monospace" text-anchor="end">${y}</text>`;
+            grid += `<line x1="0" y1="${y}" x2="${L}" y2="${y}" stroke="#d6d3ca" stroke-width="2" stroke-dasharray="10,10"/>`;
+            grid += `<text x="-28" y="${W - y + 14}" fill="#7d7a72" font-size="38" font-family="monospace" text-anchor="end">${y}</text>`;
           }
-
+          let shapes = "";
           for (const pl of placements) {
             const idx = colorMode === "set" ? (pl.set_id - 1) : (pieceMap[pl.piece_id] || 0);
-            const col = PALETTE[idx % PALETTE.length];
-            const dimmed = highlightSet !== "all" && String(pl.set_id) !== String(highlightSet);
-            const fillOp = dimmed ? 0.10 : 0.42;
-            const strokeOp = dimmed ? 0.25 : 0.95;
-            const info = `<b>Set #${pl.set_id}</b> &bull; Piece: ${pl.piece_id}` +
-              (pl.center ? `<br/>Circle r=${pl.radius}mm @ (${pl.center[0].toFixed(1)}, ${pl.center[1].toFixed(1)})` : `<br/>Polygon (${pl.vertices.length} vertices)`);
+            const col = INK_PALETTE[idx % INK_PALETTE.length];
+            const dim = highlightSet !== "all" && String(pl.set_id) !== String(highlightSet);
+            const fillOp = dim ? 0.05 : 0.22;
+            const strokeOp = dim ? 0.20 : 0.92;
+            const info = `Set #${pl.set_id} &middot; ${pl.piece_id}<br/>` +
+              (pl.center ? `Circle r=${pl.radius} mm @ (${pl.center[0].toFixed(1)}, ${pl.center[1].toFixed(1)})` : `Polygon &middot; ${pl.vertices.length} vertices`);
             if (pl.center) {
-              const cx = pl.center[0], cy = W - pl.center[1], r = pl.radius || 25;
-              shapes += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${col}" fill-opacity="${fillOp}" stroke="${col}" stroke-opacity="${strokeOp}" stroke-width="2.2" data-info="${info.replace(/"/g,'&quot;')}"/>`;
+              shapes += `<circle cx="${pl.center[0]}" cy="${W - pl.center[1]}" r="${pl.radius || 25}" fill="${col}" fill-opacity="${fillOp}" stroke="${col}" stroke-opacity="${strokeOp}" stroke-width="2.4" data-info="${info.replace(/"/g,'&quot;')}"/>`;
             } else if (pl.vertices) {
               const pts = pl.vertices.map(v => `${v[0]},${W - v[1]}`).join(" ");
-              shapes += `<polygon points="${pts}" fill="${col}" fill-opacity="${fillOp}" stroke="${col}" stroke-opacity="${strokeOp}" stroke-width="2.2" stroke-linejoin="round" data-info="${info.replace(/"/g,'&quot;')}"/>`;
+              shapes += `<polygon points="${pts}" fill="${col}" fill-opacity="${fillOp}" stroke="${col}" stroke-opacity="${strokeOp}" stroke-width="2.4" stroke-linejoin="round" data-info="${info.replace(/"/g,'&quot;')}"/>`;
             }
           }
-
           stageEl.innerHTML = `
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.x} ${vb.y} ${vb.w} ${vb.h}" preserveAspectRatio="xMidYMid meet">
-              <rect x="0" y="0" width="${L}" height="${W}" fill="#0d1424" stroke="#38bdf8" stroke-width="5"/>
-              ${rulers}
+              <rect x="0" y="0" width="${L}" height="${W}" fill="#fcfbf8" stroke="#161614" stroke-width="5"/>
+              ${grid}
               ${shapes}
             </svg>`;
           stageEl.appendChild(tooltipEl);
@@ -577,7 +867,7 @@
         zoom(factor) {
           const svg = stageEl.querySelector("svg");
           if (!svg) return;
-          const nw = Math.max(orig.w / 35, Math.min(orig.w * 1.2, vb.w * factor));
+          const nw = Math.max(orig.w / 35, Math.min(orig.w * 1.15, vb.w * factor));
           const nh = nw * (orig.h / orig.w);
           vb.x += (vb.w - nw) / 2;
           vb.y += (vb.h - nh) / 2;
@@ -591,22 +881,25 @@
       };
     }
 
-    const mainViewer = createSvgViewer(
+    const mainViewer = createCadViewer(
       document.getElementById("svgStage"),
       document.getElementById("svgTooltip"),
-      (z) => document.getElementById("zoomLabel").textContent = z.toFixed(1) + "x"
+      (z) => document.getElementById("zoomLabel").textContent = z.toFixed(1) + "×"
     );
-    const liveViewer = createSvgViewer(
+    const liveViewer = createCadViewer(
       document.getElementById("liveSvgStage"),
       document.getElementById("liveTooltip")
     );
 
-    // Tab switching
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-btn").forEach(b => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
         document.querySelectorAll(".tab-view").forEach(v => v.classList.remove("active"));
         btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
         document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
       });
     });
@@ -614,64 +907,59 @@
     async function loadSummary() {
       const res = await fetch("/api/summary");
       summaryData = await res.json();
-      document.getElementById("headerBadges").innerHTML = `
-        <span class="pill ok">${summaryData.valid_count}/${summaryData.total_datasets} VALID</span>
-        <span class="pill">Util ${summaryData.avg_util.toFixed(2)}%</span>
-        <span class="pill">Cap ${summaryData.ceil_pct.toFixed(2)}%</span>
-        <span class="pill">Avg ${summaryData.avg_time_s.toFixed(1)}s</span>
+      document.getElementById("headerMeta").innerHTML = `
+        <span class="dot-pass"></span>
+        <span>${summaryData.valid_count}/${summaryData.total_datasets} valid &middot; ${summaryData.avg_util.toFixed(2)}% util</span>
       `;
 
-      // Populate live solver dropdown
       const sel = document.getElementById("selLiveSolver");
-      sel.innerHTML = `<option value="auto">Auto Best (${summaryData.solvers[0]?.label || "Default"})</option>` +
+      sel.innerHTML = `<option value="auto">Auto (${summaryData.solvers[0]?.label || "Default"})</option>` +
         summaryData.solvers.map(s => `<option value="${s.id}">${s.label}</option>`).join("");
 
-      // Populate dashboard
       document.getElementById("dashTopKpis").innerHTML = `
-        <div class="kpi"><label>Datasets Verified</label><div class="val" style="color:var(--green)">${summaryData.valid_count}/${summaryData.total_datasets}</div></div>
-        <div class="kpi"><label>Total Sets (n)</label><div class="val">${summaryData.total_n.toLocaleString()} / ${summaryData.total_n_upper.toLocaleString()}</div></div>
-        <div class="kpi"><label>Ceiling Ratio</label><div class="val" style="color:var(--accent)">${summaryData.ceil_pct.toFixed(2)}%</div></div>
-        <div class="kpi"><label>Mean Utilization</label><div class="val" style="color:var(--green)">${summaryData.avg_util.toFixed(2)}%</div></div>
-        <div class="kpi"><label>Sets &ge; 80%</label><div class="val">${summaryData.ge80} (${(100*summaryData.ge80/summaryData.total_datasets).toFixed(1)}%)</div></div>
-        <div class="kpi"><label>Min Gap (Global)</label><div class="val">${summaryData.min_gap.toFixed(4)} mm</div></div>
+        <div class="tele-cell"><div class="tele-k">Verified datasets</div><div class="tele-v" style="color:var(--pass)">${summaryData.valid_count} / ${summaryData.total_datasets}</div></div>
+        <div class="tele-cell"><div class="tele-k">Total sets (n)</div><div class="tele-v">${summaryData.total_n.toLocaleString()}</div></div>
+        <div class="tele-cell"><div class="tele-k">Area ceiling</div><div class="tele-v">${summaryData.ceil_pct.toFixed(2)}%</div></div>
+        <div class="tele-cell"><div class="tele-k">Mean utilization</div><div class="tele-v" style="color:var(--signal)">${summaryData.avg_util.toFixed(2)}%</div></div>
+        <div class="tele-cell"><div class="tele-k">Datasets &ge; 80%</div><div class="tele-v">${summaryData.ge80} (${(100 * summaryData.ge80 / summaryData.total_datasets).toFixed(1)}%)</div></div>
+        <div class="tele-cell"><div class="tele-k">Global min gap</div><div class="tele-v">${summaryData.min_gap.toFixed(4)} mm</div></div>
       `;
 
-      const tbody = document.getElementById("clusterTableBody");
-      tbody.innerHTML = summaryData.clusters.map(c => `
+      document.getElementById("clusterTableBody").innerHTML = summaryData.clusters.map(c => `
         <tr>
-          <td><b>${c.cluster}</b></td>
-          <td>${c.owner}</td>
-          <td class="num" style="color:var(--green)">${c.valid}/${c.count}</td>
+          <td><strong>${c.cluster}</strong></td>
+          <td class="num" style="color:var(--pass)">${c.valid}/${c.count}</td>
           <td class="num">${c.n.toLocaleString()} / ${c.n_upper.toLocaleString()}</td>
           <td class="num">${c.ceil_pct.toFixed(2)}%</td>
-          <td class="num"><b>${c.avg_util.toFixed(2)}%</b></td>
+          <td class="num"><strong>${c.avg_util.toFixed(2)}%</strong></td>
           <td class="num">${c.ge80}</td>
           <td class="num">${c.lt75}</td>
           <td class="num">${Math.round(c.total_wa).toLocaleString()}</td>
-          <td class="num">${c.avg_time_s.toFixed(2)}s</td>
+          <td class="num">${c.avg_time_s.toFixed(2)} s</td>
         </tr>
       `).join("") + `
-        <tr class="total-row">
-          <td>TOTAL</td>
-          <td>UIT.CodongCanTinIU</td>
-          <td class="num" style="color:var(--green)">${summaryData.valid_count}/${summaryData.total_datasets}</td>
+        <tr class="sum-row">
+          <td>000–999 (All)</td>
+          <td class="num" style="color:var(--pass)">${summaryData.valid_count}/${summaryData.total_datasets}</td>
           <td class="num">${summaryData.total_n.toLocaleString()} / ${summaryData.total_n_upper.toLocaleString()}</td>
           <td class="num">${summaryData.ceil_pct.toFixed(2)}%</td>
           <td class="num">${summaryData.avg_util.toFixed(2)}%</td>
           <td class="num">${summaryData.ge80}</td>
           <td class="num">${summaryData.lt75}</td>
           <td class="num">${Math.round(summaryData.total_wa).toLocaleString()}</td>
-          <td class="num">${summaryData.avg_time_s.toFixed(2)}s</td>
+          <td class="num">${summaryData.avg_time_s.toFixed(2)} s</td>
         </tr>`;
 
       const maxB = Math.max(...summaryData.histogram.map(b => b.count), 1);
-      document.getElementById("histBars").innerHTML = summaryData.histogram.map(b => `
-        <div class="bar-row">
-          <span>${b.label}</span>
-          <div class="bar-track"><div class="bar-fill" style="width:${(100*b.count/maxB).toFixed(1)}%"></div></div>
-          <span style="text-align:right">${b.count} sets</span>
-        </div>
-      `).join("");
+      document.getElementById("histBars").innerHTML = summaryData.histogram.map(b => {
+        const hi = b.label.includes("80") || b.label.includes("83") || b.label.includes("85");
+        return `
+          <div class="hist-row ${hi ? "hi" : ""}">
+            <span>${b.label}</span>
+            <div class="hist-track"><div class="hist-bar" style="width:${(100 * b.count / maxB).toFixed(1)}%"></div></div>
+            <span style="text-align:right;color:var(--ink-2)">${b.count} sets</span>
+          </div>`;
+      }).join("");
     }
 
     async function loadDatasetList() {
@@ -679,48 +967,48 @@
       const search = document.getElementById("txtSearch").value;
       const onlySvg = document.getElementById("chkOnlySvg").checked;
       const [sort_by, desc] = document.getElementById("selSort").value.split(":");
-      const url = `/api/datasets?cluster=${cluster}&search=${encodeURIComponent(search)}&only_svg=${onlySvg}&sort_by=${sort_by}&desc=${desc}&limit=300`;
+      const url = `/api/datasets?cluster=${cluster}&search=${encodeURIComponent(search)}&only_svg=${onlySvg}&sort_by=${sort_by}&desc=${desc}&limit=400`;
       const res = await fetch(url);
       const data = await res.json();
-      document.getElementById("dsCount").textContent = data.total;
+      document.getElementById("dsCount").textContent = `${data.total}`;
       const list = document.getElementById("datasetList");
       list.innerHTML = data.items.map(r => {
-        const cls = r.util >= 80 ? "u-hi" : (r.util >= 75 ? "u-mid" : "u-lo");
+        const cls = r.util >= 80 ? "u-pass" : (r.util >= 75 ? "u-mid" : "u-low");
         const sel = currentDataset && currentDataset.meta.id === r.id ? "selected" : "";
         return `
-          <div class="ds-item ${sel}" data-id="${r.id}">
-            <div>
-              <div class="ds-name">${r.file} ${r.has_solution ? "" : '<span style="color:var(--muted);font-weight:400">(CSV)</span>'}</div>
-              <div class="ds-sub">n=${r.n}/${r.n_upper} &bull; ${r.runtime_s}s &bull; ${r.version || r.grid}</div>
+          <div class="ds-row ${sel}" data-id="${r.id}">
+            <div style="min-width:0;">
+              <div class="ds-id">${r.file}</div>
+              <div class="ds-meta">n=${r.n}/${r.n_upper} &middot; ${r.runtime_s}s &middot; ${r.version || r.grid}</div>
             </div>
-            <div class="util-tag ${cls}">${r.util.toFixed(2)}%</div>
+            <span class="u-val ${cls}">${r.util.toFixed(2)}%</span>
           </div>`;
       }).join("");
-      list.querySelectorAll(".ds-item").forEach(el => {
+      list.querySelectorAll(".ds-row").forEach(el => {
         el.addEventListener("click", () => selectDataset(Number(el.dataset.id)));
       });
-      if (!currentDataset && data.items.length) {
-        selectDataset(data.items[0].id);
-      }
+      if (!currentDataset && data.items.length) selectDataset(data.items[0].id);
     }
 
     async function selectDataset(sid) {
       const res = await fetch(`/api/dataset/${sid}`);
       currentDataset = await res.json();
-      document.querySelectorAll(".ds-item").forEach(el => el.classList.toggle("selected", Number(el.dataset.id) === sid));
+      document.querySelectorAll(".ds-row").forEach(el => el.classList.toggle("selected", Number(el.dataset.id) === sid));
       const m = currentDataset.meta;
-      document.getElementById("curTitle").textContent = `${m.file}  [${m.cluster} | ${m.version || m.grid}]`;
+      document.getElementById("curTitle").innerHTML = `${m.file} <span class="mono-sub">${m.version || m.grid}</span>`;
       document.getElementById("curKpis").innerHTML = `
-        <div class="kpi"><label>Complete Sets</label><div class="val">${m.n} / ${m.n_upper}</div></div>
-        <div class="kpi"><label>Ceiling %</label><div class="val" style="color:var(--accent)">${m.ceil_pct.toFixed(2)}%</div></div>
-        <div class="kpi"><label>Utilization</label><div class="val" style="color:${m.util>=80?'var(--green)':'var(--amber)'}">${m.util.toFixed(2)}%</div></div>
-        <div class="kpi"><label>Waste Area (mm&sup2;)</label><div class="val">${Math.round(m.wa).toLocaleString()}</div></div>
-        <div class="kpi"><label>Min Gap (mm)</label><div class="val">${m.min_gap.toFixed(4)}</div></div>
-        <div class="kpi"><label>Runtime</label><div class="val">${m.runtime_s.toFixed(2)}s ${m.valid ? "✅" : "❌"}</div></div>
+        <div class="tele-cell"><div class="tele-k">Complete sets</div><div class="tele-v">${m.n} / ${m.n_upper}</div></div>
+        <div class="tele-cell"><div class="tele-k">Area ceiling</div><div class="tele-v">${m.ceil_pct.toFixed(2)}%</div></div>
+        <div class="tele-cell"><div class="tele-k">Utilization</div><div class="tele-v" style="color:${m.util >= 80 ? "var(--pass)" : "var(--warn)"}">${m.util.toFixed(2)}%</div></div>
+        <div class="tele-cell"><div class="tele-k">Waste area (mm&sup2;)</div><div class="tele-v">${Math.round(m.wa).toLocaleString()}</div></div>
+        <div class="tele-cell"><div class="tele-k">Min kerf gap</div><div class="tele-v">${m.min_gap.toFixed(4)} mm</div></div>
+        <div class="tele-cell"><div class="tele-k">Runtime / State</div><div class="tele-v">${m.runtime_s.toFixed(2)}s &middot; <span style="color:${m.valid ? "var(--pass)" : "var(--fail)"}">${m.valid ? "PASS" : "FAIL"}</span></div></div>
       `;
-      const setIds = [...new Set(currentDataset.placements.map(p => p.set_id))].sort((a,b) => a - b);
-      const selH = document.getElementById("selHighlightSet");
-      selH.innerHTML = `<option value="all">All sets (${setIds.length})</option>` + setIds.map(s => `<option value="${s}">Set #${s}</option>`).join("");
+      document.getElementById("cadFileFoot").textContent = currentDataset.solution_file || "CSV benchmark entry";
+      const setIds = [...new Set(currentDataset.placements.map(p => p.set_id))].sort((a, b) => a - b);
+      document.getElementById("selHighlightSet").innerHTML =
+        `<option value="all">All sets (${setIds.length})</option>` +
+        setIds.map(s => `<option value="${s}">Set #${s}</option>`).join("");
       document.getElementById("btnReverify").disabled = !(currentDataset.has_solution && m.has_input);
       document.getElementById("btnDlSvg").disabled = !currentDataset.has_solution;
       redrawMain();
@@ -744,7 +1032,8 @@
     document.getElementById("btnReverify").addEventListener("click", async () => {
       if (!currentDataset) return;
       const btn = document.getElementById("btnReverify");
-      btn.disabled = true; btn.textContent = "Checking...";
+      const prev = btn.innerHTML;
+      btn.disabled = true; btn.textContent = "Verifying...";
       try {
         const res = await fetch("/api/verify", {
           method: "POST",
@@ -752,9 +1041,10 @@
           body: JSON.stringify({ sid: currentDataset.meta.id, solution: { placements: currentDataset.placements } })
         });
         const r = await res.json();
-        alert(`Exact float64 Checker:\nVALID=${r.valid}\nn=${r.n} | Util=${r.util}% | WA=${r.wa} mm²\nmin_gap=${r.min_gap} mm | errors=${r.error_count}`);
+        document.getElementById("cadSpecFoot").textContent =
+          `Verified float64: VALID=${r.valid} · n=${r.n} · Util=${r.util}% · min_gap=${r.min_gap} mm · errors=${r.error_count}`;
       } finally {
-        btn.disabled = false; btn.textContent = "Verify Exact (float64)";
+        btn.disabled = false; btn.innerHTML = prev;
       }
     });
 
@@ -768,13 +1058,12 @@
       a.click();
     });
 
-    // Live Solve & Verify
     document.getElementById("btnRunSolve").addEventListener("click", async () => {
       const box = document.getElementById("liveStatus");
       const btn = document.getElementById("btnRunSolve");
       btn.disabled = true;
-      box.className = "status-box";
-      box.textContent = "Solving & verifying with exact float64 checker...";
+      box.className = "log-box";
+      box.textContent = "Running solver and exact float64 checker...";
       try {
         let problem = null;
         const f = document.getElementById("fileProblem").files[0];
@@ -794,19 +1083,19 @@
         lastLiveSolution = data.raw_solution;
         document.getElementById("btnDlLiveJson").disabled = false;
         const c = data.checker;
-        box.className = "status-box " + (c.valid ? "ok" : "err");
+        box.className = "log-box " + (c.valid ? "pass" : "fail");
         box.textContent = `VALID=${c.valid} | n=${c.n}/${data.n_upper} | Util=${c.util.toFixed(2)}% | WA=${c.wa.toFixed(2)} mm²\nmin_gap=${c.min_gap.toFixed(4)} mm | errors=${c.error_count} | ${data.runtime_s}s (${data.solver_used})`;
         document.getElementById("liveKpis").innerHTML = `
-          <div class="kpi"><label>Checker Status</label><div class="val" style="color:${c.valid?'var(--green)':'var(--red)'}">${c.valid ? "VALID ✅" : "INVALID ❌"}</div></div>
-          <div class="kpi"><label>Complete Sets</label><div class="val">${c.n} / ${data.n_upper}</div></div>
-          <div class="kpi"><label>Utilization</label><div class="val" style="color:var(--accent)">${c.util.toFixed(2)}%</div></div>
-          <div class="kpi"><label>Min Gap</label><div class="val">${c.min_gap.toFixed(4)} mm</div></div>
-          <div class="kpi"><label>Runtime</label><div class="val">${data.runtime_s}s</div></div>
-          <div class="kpi"><label>Engine</label><div class="val" style="font-size:13px">${data.solver_used}</div></div>
+          <div class="tele-cell"><div class="tele-k">Verification</div><div class="tele-v" style="color:${c.valid ? "var(--pass)" : "var(--fail)"}">${c.valid ? "PASS" : "FAIL"}</div></div>
+          <div class="tele-cell"><div class="tele-k">Complete sets</div><div class="tele-v">${c.n} / ${data.n_upper}</div></div>
+          <div class="tele-cell"><div class="tele-k">Utilization</div><div class="tele-v">${c.util.toFixed(2)}%</div></div>
+          <div class="tele-cell"><div class="tele-k">Min kerf gap</div><div class="tele-v">${c.min_gap.toFixed(4)} mm</div></div>
+          <div class="tele-cell"><div class="tele-k">Runtime</div><div class="tele-v">${data.runtime_s}s</div></div>
+          <div class="tele-cell"><div class="tele-k">Engine</div><div class="tele-v" style="font-size:12.5px">${data.solver_used}</div></div>
         `;
         liveViewer.render(data.L, data.W, data.placements, "set", "all");
       } catch (e) {
-        box.className = "status-box err";
+        box.className = "log-box fail";
         box.textContent = "Error: " + e.message;
       } finally {
         btn.disabled = false;
@@ -816,7 +1105,7 @@
     document.getElementById("btnRunVerify").addEventListener("click", async () => {
       const box = document.getElementById("liveStatus");
       const sf = document.getElementById("fileSolution").files[0];
-      if (!sf) { box.className = "status-box err"; box.textContent = "Please choose a Solution JSON file first."; return; }
+      if (!sf) { box.className = "log-box fail"; box.textContent = "Select a Solution JSON file first."; return; }
       try {
         const solution = JSON.parse(await sf.text());
         const pf = document.getElementById("fileProblem").files[0];
@@ -829,11 +1118,11 @@
         });
         const c = await res.json();
         if (!res.ok) throw new Error(c.detail || "Verify failed");
-        box.className = "status-box " + (c.valid ? "ok" : "err");
-        box.textContent = `VERIFICATION RESULT:\nVALID=${c.valid} | n=${c.n} | Util=${c.util}% | WA=${c.wa} mm²\nmin_gap=${c.min_gap} mm | errors=${c.error_count}` + (c.errors.length ? "\n" + c.errors.join("\n") : "");
+        box.className = "log-box " + (c.valid ? "pass" : "fail");
+        box.textContent = `VALID=${c.valid} | n=${c.n} | Util=${c.util}% | WA=${c.wa} mm²\nmin_gap=${c.min_gap} mm | errors=${c.error_count}` + (c.errors.length ? "\n" + c.errors.join("\n") : "");
         liveViewer.render(6000, 1500, solution.placements || [], "set", "all");
       } catch (e) {
-        box.className = "status-box err";
+        box.className = "log-box fail";
         box.textContent = "Error: " + e.message;
       }
     });
