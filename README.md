@@ -13,7 +13,7 @@
 
 **TesseraX** solves fixed-sheet 2D irregular garment marker making (`6000 × 1500 mm`, free continuous rotation `[0, 2π)`, no mirroring, exact kerf `g ≥ 1.0 mm`, double-precision tolerance `ε = 10⁻⁶ mm`, `≤ 120 s/file`) — maximizing complete garment sets `n` while guaranteeing **100% exact `float64` geometric validity**.
 
-[30-Second Overview](#30-second-overview) &bull; [Benchmark Results](#benchmark-results-000999) &bull; [How It Works](#how-tesserax-works) &bull; [Quick Start](#quick-start) &bull; [TesseraX Web CAD](#tesserax-web-cad) &bull; [License](#license)
+[30-Second Overview](#30-second-overview) &bull; [Benchmark Results](#benchmark-results-000999) &bull; [How It Works](#how-tesserax-works) &bull; [Quick Start](#quick-start) &bull; [Web CAD Guide](#tesserax-web-cad--user-guide) &bull; [License](#license)
 
 </div>
 
@@ -97,19 +97,28 @@ python src/checker.py path/to/set_000268.json outputs/000_999/set_000268.json
 
 ---
 
-## TesseraX Web CAD
+## TesseraX Web CAD — User Guide
 
-Inspect marker layouts at up to **35× zoom** on a drafting-table SVG canvas (verify `1.0 mm` kerf clearances visually), browse all **1,000 benchmarked datasets**, or upload a problem `.json` for **live solving + exact `float64` verification**:
+TesseraX ships with a lightweight local web interface (`web/`) for inspecting all 1,000 benchmarked layouts, zooming up to **35×** to verify `1.0 mm` kerf clearances, and running live solving + `float64` verification without touching the command line.
+
+### Launch in 2 Commands
 
 ```bash
 pip install -r web/requirements.txt
 python web/server.py
-# Open http://127.0.0.1:8080
 ```
 
-- **Marker Inspector:** Search/filter `000–999`, zoom/pan SVG marker sheets, color by `set_id` or `piece_id`, isolate individual sets, export SVG, and re-run `src/checker.py` directly from the UI.
-- **Live Solve & Verify:** Upload any problem `.json` (or pick a dataset ID), execute the best available local C++/WSL solver (with a zero-dependency Python fallback), and verify every result in `float64` before rendering.
-- **Unified Benchmark View:** Real-time summary across `results/results_000_999.csv`, utilization histogram, and exact mathematical objective spec.
+Open **`http://127.0.0.1:8080`** in your browser (to use a custom port: `PORT=8090 python web/server.py`).
+
+### How to Use the 3 Views
+
+| Tab | What You Can Do | Key Controls |
+| :--- | :--- | :--- |
+| **1. Xem sơ đồ (`000–999`)** | Browse all 1,000 datasets, inspect exact SVG marker geometry, and verify kerf clearances visually. | • Use quick filter chips (**Đạt ≥ 80%**, **Rất cao ≥ 85%**, **Ca khó < 75%**) or search by dataset ID.<br/>• **Mouse wheel** zooms up to **35×**; **drag** pans across the `6000 × 1500 mm` sheet.<br/>• **Click any piece** to isolate its complete garment set (click empty space or **Hiện lại tất cả** to reset).<br/>• Click **Kiểm định lại** to re-run `src/checker.py` live, or **Tải SVG** to export vector artwork. |
+| **2. Chạy giải & Kiểm định** | Solve a preset or newly uploaded `.json` problem live and verify any external solution JSON. | • **Step 1:** Click a 1-click preset (`Đề #000`, `Đề #268`, `Đề #502`), type any ID (`0–999`), or **drag-and-drop** a custom problem `.json`.<br/>• **Step 2:** Pick a time budget (`3–60 s`) and solver engine (auto-detects local C++/WSL binaries with a zero-dependency Python fallback), then click **Bắt đầu giải & Kiểm định tự động**.<br/>• **Step 3:** Drop any solution `.json` to run standalone exact `float64` verification via `src/checker.py`. |
+| **3. Thống kê 1.000 đề** | Review aggregate metrics from `results/results_000_999.csv`, utilization distribution, and exact optimization constraints. | • Compares all four ranges (`000–250`, `251–500`, `501–750`, `751–999`) plus the combined `000–999` totals (`1,000/1,000 VALID`, `81.52%` mean util). |
+
+> **Tip:** To run live solving on the full `000–999` dataset locally, place the training JSONs in `_train_data/train/` (or upload any `.json` file directly via drag-and-drop in Tab 2).
 
 ---
 
