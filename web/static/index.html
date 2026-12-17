@@ -977,7 +977,7 @@
       else if (quickFilter === "ge85") min_util = 85;
       else if (quickFilter === "lt75") max_util = 74.99;
 
-      const url = `/api/datasets?cluster=${cluster}&min_util=${min_util}&max_util=${max_util}&search=${encodeURIComponent(search)}&only_svg=${onlySvg}&sort_by=${sort_by}&desc=${desc}&limit=400`;
+      const url = `/api/datasets?cluster=${cluster}&min_util=${min_util}&max_util=${max_util}&search=${encodeURIComponent(search)}&only_svg=${onlySvg}&sort_by=${sort_by}&desc=${desc}&limit=1000`;
       const res = await fetch(url);
       const data = await res.json();
       visibleItems = data.items;
