@@ -84,8 +84,12 @@ g++ -O3 -std=c++17 -march=native -pthread -o solver_v35 solver.cpp
 ./solver_v35 path/to/set_000268.json out_set_000268.json --time=25 --threads=4 --angles=16 --step=3.0
 
 # Or build v29x (with --stall early stopping)
-g++ -O3 -std=c++17 -march=native -pthread -o solver_v29x src/solver_v29x.cpp
+g++ -O3 -std=c++17 -march=native -pthread -o solver_v29x engine/solver_v29x.cpp
 ./solver_v29x path/to/set_000268.json out_set_000268.json --time=30 --stall=10 --threads=4
+
+# Or build all engines (v35, v29x, Clipper2 core_solver & nfp_solver) via CMake
+cmake -S engine/nfp_core -B engine/nfp_core/build -DCMAKE_BUILD_TYPE=Release
+cmake --build engine/nfp_core/build --config Release -j
 ```
 
 ### 3. Verify any solution with the independent exact `float64` checker
@@ -126,26 +130,26 @@ Open **`http://127.0.0.1:8080`** in your browser (to use a custom port: `PORT=80
 
 ```text
 TesseraX/
-├── solver.cpp                       # TesseraX v35 (Sub-strip + Sparrow Ratchet + Continuous Rotation)
+├── solver.cpp                       # Flagship TesseraX v35 (Sub-strip + Sparrow Ratchet + Continuous Rotation)
+├── engine/                          # Latest production C++17 solver engines
+│   ├── solver_v29x.cpp              # v29x Sub-strip + stall-based early stop
+│   ├── solver_v30.cpp               # v30 Relay-Ratchet multi-thread solver
+│   ├── v15_fast/                    # v15 Exact-NFP fast engine (8.4s avg runtime)
+│   └── nfp_core/                    # Clipper2 Minkowski NFP & n+1 core_solver (CMake)
+├── src/
+│   └── checker.py                   # Independent IEEE-754 float64 geometric verifier (ε = 1e-6 mm)
 ├── web/                             # TesseraX Web CAD Demo (FastAPI + Interactive SVG Inspector)
 │   ├── server.py
 │   ├── requirements.txt
 │   └── static/index.html
-├── src/                             # Core C++17 solvers, exact checker & parallel runners
-│   ├── checker.py                   # Independent IEEE-754 float64 geometric verifier (ε = 1e-6 mm)
-│   ├── solver_v29x.cpp              # v29_substrip + stall-based early stop
-│   ├── v10_contact_compact4.cpp     # Pairwise + POPCNT bitboard contact-BLF + 4-way compaction
-│   ├── v11_lns.cpp                  # Ruin-and-Recreate LNS + 1.0 mm compaction
-│   ├── run_v29x_hpc.py              # Multi-core HPC batch runner
-│   ├── turbo_80_wsl.py              # Multi-stage WSL/Sparrow boost pipeline
-│   └── sync_sheet.py                # Benchmark spreadsheet sync utility
-├── nesting-py-race9/                # 4-layer Python/C++ race9 pipeline (Clipper2 NFP + core_solver + 37 tests)
 ├── results/
 │   └── results_000_999.csv          # Unified benchmark metrics for all 1,000 datasets (000–999)
 ├── outputs/
-│   └── 000_999/                     # Unified verified JSON marker solutions (set_XXXXXX.json)
+│   └── 000_999/                     # Full 1,000/1,000 verified JSON marker solutions (set_000000..set_000999.json)
+├── docs/
+│   └── research_notes.md            # Literature review & mathematical problem formulation
 ├── LICENSE                          # MIT License
-└── THIRD_PARTY_NOTICES.md           # Dependency & contest dataset license notices
+└── THIRD_PARTY_NOTICES.md           # Dependency & dataset provenance notices
 ```
 
 ---

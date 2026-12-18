@@ -1,8 +1,23 @@
-﻿*.exe
+﻿# Compiled C++ binaries & build artifacts
+*.exe
+*.out
 *.o
 *.obj
+build/
+engine/nfp_core/build/
+solver_v35
+solver_v29x
+solver_v30
+v15_fast
+
+# Python
 __pycache__/
-*.pyc
-tmp_*
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Local data & temporary files
 _train_data/
-src/sparrow_v9
+tmp_*
+.DS_Store
+Thumbs.db

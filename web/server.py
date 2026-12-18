@@ -39,7 +39,6 @@ TRAIN_CANDIDATES = [
     ROOT / "_train_data" / "train",
     ROOT.parent / "repo" / "train",
     ROOT.parent / "ITHackathon" / "train",
-    ROOT / "nesting-py-race9" / "data",
 ]
 
 CLUSTERS = [
@@ -168,10 +167,16 @@ def run_exact_checker(problem_path: Path, solution_path: Path) -> Dict[str, Any]
 
 def detect_solvers() -> List[Dict[str, str]]:
     found = []
-    # 1. Native Linux/Windows solver_v29x
-    for cand in (ROOT / "src" / "solver_v29x", ROOT / "src" / "solver_v29x.exe"):
+    # 1. Native compiled TesseraX v35 / v29x binaries
+    for cand, label in (
+        (ROOT / "solver_v35", "TesseraX v35 (Native C++17)"),
+        (ROOT / "solver_v35.exe", "TesseraX v35 (Native C++17)"),
+        (ROOT / "engine" / "solver_v29x", "TesseraX v29x (Native C++17)"),
+        (ROOT / "engine" / "solver_v29x.exe", "TesseraX v29x (Native C++17)"),
+        (ROOT / "solver_v29x", "TesseraX v29x (Native C++17)"),
+    ):
         if cand.is_file():
-            found.append({"id": "v29x_native", "label": "TesseraX v29x (Native C++17)", "path": str(cand)})
+            found.append({"id": "v29x_native", "label": label, "path": str(cand)})
             break
     # 2. WSL solver_v29x (when on Windows with WSL deployed)
     if os.name == "nt" and shutil.which("wsl"):
