@@ -5,10 +5,10 @@
 *.obj
 build/
 engine/nfp_core/build/
-solver_v35
-solver_v29x
-solver_v30
-v15_fast
+/solver_v35
+/solver_v29x
+/solver_v30
+/v15_fast
 
 # Python
 __pycache__/
